@@ -39,8 +39,9 @@
     quieras mostrar entre tres comillas de acento grave (también conocidas como comillas invertidas
     o, en inglés, <em>backticks</em>), seguido del lenguaje que se quiera mostrar (revisa el
     apartado
-    <a href="omponents/componentes-code" class="link link-primary internal">Componentes - Code</a> para
-    saber cómo agregar más lenguajes al resaltado de sintaxis).
+    <a href="{base}/components/componentes-code" class="link link-primary internal"
+      >Componentes - Code</a
+    > para saber cómo agregar más lenguajes al resaltado de sintaxis).
   </p>
 </Page>
 

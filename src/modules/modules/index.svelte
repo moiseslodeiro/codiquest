@@ -11,7 +11,7 @@
   </p>
   <h2>📚 Contenido teórico</h2>
   <p>
-    Está formado por páginas que explican conceptos mediante texto, imágenes y —si se desea—
+    Está formado por páginas que explican conceptos mediante texto, imágenes y, si se desea,
     actividades interactivas, como preguntas para completar fragmentos de código (lo que llamamos <strong
       >&quot;Fill the gap&quot;</strong
     >). Estas actividades <strong>no son obligatorias</strong>, pero ayudan a reforzar lo aprendido

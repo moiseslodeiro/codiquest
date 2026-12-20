@@ -12,7 +12,7 @@
     Cuando creábamos un módulo de <a
       href="{base}/modules/crear-un-nuevo-modulo"
       class="link link-primary internal">forma manual</a
-    >, inicialmente, exportábamos una constante <code>level</code> para disponer de un listado de
+    >, inicialmente, exportábamos una constante <code>levels</code> para disponer de un listado de
     niveles y una constante <code>questions</code> que dijimos que comentaríamos más adelante. ¡Pues
     ha llegado ese momento! 🥳
   </p>
@@ -50,6 +50,14 @@
     <Message type="IMPORTANT"
       >No te olvides de importar la plantilla correspondiente al inicio de la definición del módulo.</Message
     >
+    <p>
+      El fichero del módulo también debe importar y exportar <code>questions</code> (<code
+        >import &#123; questions &#125; from &#39;./dummy/questions.auto.js&#39;; export &#123;
+        questions &#125;;</code
+      >
+      o la constante que hayas definido a mano). Si no lo exporta, la página <code>/test</code> del módulo
+      no tendrá preguntas.
+    </p>
   </blockquote>
   <h2>Ejemplo</h2>
   <p>

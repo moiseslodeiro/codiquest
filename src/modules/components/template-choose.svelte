@@ -79,7 +79,7 @@
       múltiples respuestas.
     </li>
     <li>
-      <code>shuffle</code>:Un valor booleano (<code>true</code>/<code>false</code>) que, si es
+      <code>shuffle</code>: Un valor booleano (<code>true</code>/<code>false</code>) que, si es
       <code>true</code>, hace que el orden de las respuestas se muestre de forma aleatoria cada vez
       que se carga el componente.
     </li>

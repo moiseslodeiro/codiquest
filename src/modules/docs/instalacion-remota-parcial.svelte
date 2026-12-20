@@ -34,7 +34,7 @@
       <ul>
         <li>
           Crea una carpeta <code>raw</code>: aquí dentro irán los ficheros <code>*.module.md</code>
-          y <code>*.question.md</code>.
+          y <code>*.questions.md</code>.
         </li>
         <li>
           Si lo necesitas, crea una carpeta <code>routes</code> e incluye el contenido de los ficheros
@@ -72,7 +72,7 @@
   </File>
   <h3>Opción B - La fácil</h3>
   <p>
-    Hay un repositorio creado a modo de demo para este mismo propósido. Sólo debes clonarlo y
+    Hay un repositorio creado a modo de demo para este mismo propósito. Sólo debes clonarlo y
     empezar a jugar 🫶
   </p>
   <p>
@@ -89,7 +89,7 @@
     <li>Los recursos (imágenes, etc.) en la carpeta <strong>static</strong>.</li>
     <li>
       Módulos y cuestionarios, siguiendo el patrón de <code>*.module.md</code> y
-      <code>*.question.md</code>
+      <code>*.questions.md</code>
       en <code>src/raw/</code>.
       <ul>
         <li>

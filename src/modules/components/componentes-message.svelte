@@ -59,9 +59,10 @@
   </Code>
   <blockquote>
     <Message type="CAUTION"
-      >A pesar de ser un contenido estático y no recibir input por parte de los usuarios, estamos
-      incluyendo HTML dentro de nuestro Markdown, por lo que usa esto con cuidado para no cargar
-      contenido indebido.</Message
+      >Aunque el contenido es estático y no recibe entradas de usuarios, estás incluyendo HTML
+      dentro del Markdown. Codiquest lo limpia con una lista blanca (`src/lib/services/sanitize.js`)
+      que elimina scripts, manejadores de eventos, `iframe`, `svg` y esquemas peligrosos, pero
+      conviene usar solo etiquetas y atributos permitidos.</Message
     >
   </blockquote>
   <h2>Atributos</h2>

@@ -1,13 +1,10 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <section>
   <p>
-    ¿Listo/a para comenzar a conocer las entrañas de <code>Codi</code> para sacarle el máximo
-    partido? 🤩 En esta sección de documentación, podrás encontrar <strong>todo</strong> lo
-    necesario para tu viaje en <strong>Codiquest</strong>, empezando por aspectos tan básicos como
-    la instalación en <code>local</code>, profundizando en cómo crear módulos de forma
-    <code>manual</code>, conocer los componentes de Codiquest y cómo usarlos,
-    <code>automatizar</code> la creación de módulos a partir de Markdown, personalizar tu sitio y...
-    ¡mucho más!
+    ¿Listo/a para conocer las entrañas de <code>Codi</code> y sacarle el máximo partido? 🤩 Esta
+    sección reúne lo necesario para empezar en <strong>Codiquest</strong>: instalar el proyecto en
+    local, crear módulos a mano, usar los componentes, automatizar la creación de módulos con
+    Markdown y personalizar tu sitio. Y todavía queda alguna cosa más.
   </p>
 </section>
 

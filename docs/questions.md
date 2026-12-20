@@ -9,7 +9,7 @@ Vamos a ver cómo podemos sacarle provecho a esta funcionalidad. 😊
 
 # La constante questions
 
-Cuando creábamos un módulo de [forma manual](/modules/crear-un-nuevo-modulo), inicialmente, exportábamos una constante `level` para disponer de un listado de niveles y una constante `questions` que dijimos que comentaríamos más adelante. ¡Pues ha llegado ese momento! 🥳
+Cuando creábamos un módulo de [forma manual](/modules/crear-un-nuevo-modulo), inicialmente, exportábamos una constante `levels` para disponer de un listado de niveles y una constante `questions` que dijimos que comentaríamos más adelante. ¡Pues ha llegado ese momento! 🥳
 
 ## Estructura
 
@@ -43,6 +43,8 @@ Ahora, como habíamos comentado, la constante `questions` tendrá un `array` de 
 
 > [!IMPORTANT]
 > No te olvides de importar la plantilla correspondiente al inicio de la definición del módulo.
+>
+> El fichero del módulo también debe importar y exportar `questions` (`import { questions } from './dummy/questions.auto.js'; export { questions };` o la constante que hayas definido a mano). Si no lo exporta, la página `/test` del módulo no tendrá preguntas.
 
 ## Ejemplo
 
@@ -131,7 +133,7 @@ Si todo ha ido bien, al actualizar tu módulo `dummy`, verás que ahora aparece 
 
 # Configurador
 
-Aunque esta parte es meramente teórica, ya que no se puede hacer nada, sí me gustaría explicar cómo funciona el configurador de cuestionarios/tests (a pesar de que es bastante intuitivo). Si un módulo tiene contenido en la constante `questions`, automáticamente se habilita el apartado de _Cuestionarios_. Si hacemos clic en él, veremos algo similar a esto (adaptado, por supuesto, a cada módulo):
+Esta parte es teórica y se muestra con capturas, pero conviene explicar cómo funciona el configurador de cuestionarios/tests (a pesar de que es bastante intuitivo). Si un módulo tiene contenido en la constante `questions`, automáticamente se habilita el apartado de _Cuestionarios_. Si hacemos clic en él, veremos algo similar a esto (adaptado, por supuesto, a cada módulo):
 
 ```Browser
 ![Muestra](/static/img/install/05.png?align=center)
@@ -169,7 +171,7 @@ Vaya... creo que debo estudiar más para la próxima vez. 😮‍💨
 
 # Añadiendo todas las preguntas a los niveles
 
-Hasta ahora, hemos visto cómo podemos hacer cuestionarios con las preguntas que hemos añadido a los niveles, pero, ¿y si queremos que todas o algunas de estas preguntas formen parte de nuestro contenido teórico? ¡Vamos a ver cómo podemos hacerlo de una forma fácil y sencilla para toda la familia! 🤠
+Hasta ahora, hemos visto cómo crear cuestionarios con las preguntas de la constante `questions`. ¿Y si queremos que todas o algunas formen parte de nuestro contenido teórico? ¡Vamos a ver cómo podemos hacerlo de una forma fácil y sencilla para toda la familia! 🤠
 
 # Añadiendo preguntas manualmente
 

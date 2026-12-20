@@ -16,7 +16,7 @@
       >Si, por un casual, quieres utilizar el bloque `File` dentro de otro bloque `File` para
       mostrar cómo se vería el bloque (_inception_) y debido a incompatibilidades con los _tokens_ a
       la hora de procesar el fichero Markdown, es necesario escapar las comillas iniciales (`'`).
-      Revisa el fichero `modules_auto.md` de la carpeta `doc` para obtener más información sobre
+      Revisa el fichero `modules_auto.md` de la carpeta `docs` para obtener más información sobre
       cómo está representado esto. ⬇️</Message
     >
   </blockquote>

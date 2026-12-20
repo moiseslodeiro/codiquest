@@ -70,7 +70,7 @@
     en breve, pero en tu entorno local, para que puedas verificar que todo esté bien antes de subir el
     contenido.
   </p>
-  <h2>Publicando en Gihub</h2>
+  <h2>Publicando en GitHub</h2>
   <p>
     Ahora sí, vamos a subir nuestro contenido de la carpeta <code>build</code> a GitHub para preparar
     el entorno que luego veremos reflejado en GitHub Pages. Aquí hay varias opciones: la más manual y

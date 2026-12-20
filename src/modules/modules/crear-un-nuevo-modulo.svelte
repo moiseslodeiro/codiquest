@@ -15,13 +15,13 @@
       class="link link-primary internal">automática</a
     >
     a partir de otros medios, como la conversión de Markdown a módulos. Para ilustrarlo, vamos a crear
-    un módulo llamado <code>dummy</code>. <em>¡Allé voy!</em>
+    un módulo llamado <code>dummy</code>. <em>¡Allá voy!</em>
   </p>
   <h2>Pasos a seguir</h2>
   <ol>
     <li>
-      Genera el fichero <code>src/modules/dummy.js</code>. # O el nombre que quieras darle a tu
-      nuevo módulo 😊
+      Genera el fichero <code>src/modules/dummy.js</code> (o el nombre que quieras darle a tu nuevo módulo
+      😊).
     </li>
     <li>
       Exporta, al menos, tres elementos: <code>moduleInfo</code>, <code>levels</code> y
@@ -41,10 +41,10 @@
     >
   </blockquote>
   <p>
-    Aunque sea básico, si ya tenías en ejecución tu entorno de desarrollo y pruebas con <code
+    Aunque sea básico, si ya tenías en ejecución tu entorno de desarrollo con <code
       >pnpm run dev</code
-    >, deberías ver tu nuevo módulo en la pantalla principal, e incluso podrás entrar en él, aunque
-    lo encontrarás vacío. ¿No es maravilloso?
+    >, deberías ver tu nuevo módulo en la pantalla principal y poder entrar en él, aunque todavía
+    esté vacío.
   </p>
   <ModalImage
     src="img/install/01.png"

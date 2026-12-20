@@ -193,8 +193,8 @@
       >_</code
     >
     y, además, porque el sitio de Codiquest es un sitio compilado. <strong>Debe</strong> ir en la
-    raíz del repositorio (actualmente, está en la carpeta <code>assets</code>, pero a la hora de
-    hacer el <code>build</code> se mueve a la raíz).
+    raíz del repositorio (actualmente está en <code>static/.nojekyll</code> y, al hacer el
+    <code>build</code>, se copia a la raíz).
   </p>
 </Page>
 

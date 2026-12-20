@@ -16,6 +16,10 @@
     <li>Git instalado.</li>
     <li>Un editor de código como VSCode (no es imprescindible, pero sí recomendable).</li>
     <li>
+      <code>pnpm</code> instalado. Si no lo tienes, el comando de instalación de más abajo lo instala
+      de forma global con npm.
+    </li>
+    <li>
       Versión de Node recomendada: 22+ (probado en la 22.12.0).
       <ul>
         <li>
@@ -81,8 +85,9 @@
   </Code>
   <blockquote>
     <Message type="IMPORTANT"
-      >Si hacemos un pnpm audit podremos ver que existen 8 vulnerabilidades. No obstante estas no
-      afectan al entorno final de producción</Message
+      >Si ejecutas `pnpm audit` pueden aparecer avisos de vulnerabilidades en dependencias de
+      desarrollo. Esas dependencias no forman parte del sitio estático final, así que no afectan al
+      entorno de producción.</Message
     >
   </blockquote>
   <h2>Ejecutando Codiquest en local</h2>
@@ -154,6 +159,43 @@
       previsualización, ya que necesita volver a compilarse con `pnpm run build`.</Message
     >
   </blockquote>
+  <h2>Comprobaciones y tests</h2>
+  <p>
+    Antes de publicar cambios, puedes comprobar que el proyecto sigue en orden con estos comandos:
+  </p>
+  <ul>
+    <li><code>pnpm run lint</code>: comprueba el formato con Prettier y los errores de ESLint.</li>
+    <li><code>pnpm test</code>: ejecuta la suite de Vitest.</li>
+    <li>
+      <code>pnpm run build</code>: genera la carpeta <code>build</code> y falla si el contenido o los
+      componentes no compilan.
+    </li>
+  </ul>
+  <p>
+    Los tests viven en <code>tools/__tests__</code>, <code>tools/lib/__tests__</code> y
+    <code>src/lib/**/__tests__</code>. Si quieres formatear el código automáticamente, usa
+    <code>pnpm run format</code>.
+  </p>
+  <h2>Comandos útiles</h2>
+  <ul>
+    <li>
+      <code>pnpm run dev</code>: arranca el servidor de desarrollo y regenera los módulos cuando
+      cambian los <code>.md</code> de <code>docs/</code>.
+    </li>
+    <li>
+      <code>pnpm run build:doc</code>: regenera todos los módulos a partir de
+      <code>docs/*.md</code>.
+    </li>
+    <li>
+      <code>pnpm run module:all</code>: regenera los módulos Markdown de <code>src/raw</code>.
+    </li>
+    <li>
+      <code>pnpm run convert:all</code>: convierte los ficheros de preguntas de
+      <code>src/raw</code>.
+    </li>
+    <li><code>pnpm run newmodule &lt;nombre&gt;</code>: crea un esqueleto de módulo manual.</li>
+    <li><code>pnpm run clean:doc</code>: borra los módulos generados de documentación.</li>
+  </ul>
   <h2>¿Y Ahora?</h2>
   <p>Vamos a darle un vistazo a los módulos (vamos a la <code>Siguiente lección</code>). 🥳</p>
 </Page>

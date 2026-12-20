@@ -1,6 +1,6 @@
 # Introducción a la documentación
 
-¿Listo/a para comenzar a conocer las entrañas de `Codi` para sacarle el máximo partido? 🤩 En esta sección de documentación, podrás encontrar **todo** lo necesario para tu viaje en **Codiquest**, empezando por aspectos tan básicos como la instalación en `local`, profundizando en cómo crear módulos de forma `manual`, conocer los componentes de Codiquest y cómo usarlos, `automatizar` la creación de módulos a partir de Markdown, personalizar tu sitio y... ¡mucho más!
+¿Listo/a para conocer las entrañas de `Codi` y sacarle el máximo partido? 🤩 Esta sección reúne lo necesario para empezar en **Codiquest**: instalar el proyecto en local, crear módulos a mano, usar los componentes, automatizar la creación de módulos con Markdown y personalizar tu sitio. Y todavía queda alguna cosa más.
 
 # Instalación en local
 
@@ -11,6 +11,7 @@ En esta parte de la documentación, veremos los requisitos para poder montar Cod
 - Un sistema operativo compatible con Node (prácticamente todos).
 - Git instalado.
 - Un editor de código como VSCode (no es imprescindible, pero sí recomendable).
+- `pnpm` instalado. Si no lo tienes, el comando de instalación de más abajo lo instala de forma global con npm.
 - Versión de Node recomendada: 22+ (probado en la 22.12.0).
   - Recomiendo visitar [este enlace](https://lenguajejs.com/npm/introduccion/instalacion-node-con-nvm/) de lenguajejs.com como guía para instalar node.
 
@@ -87,7 +88,7 @@ Done in 3.9s using pnpm v10.17.0
 ```
 
 > [!IMPORTANT]
-> Si hacemos un pnpm audit podremos ver que existen 8 vulnerabilidades. No obstante estas no afectan al entorno final de producción
+> Si ejecutas `pnpm audit` pueden aparecer avisos de vulnerabilidades en dependencias de desarrollo. Esas dependencias no forman parte del sitio estático final, así que no afectan al entorno de producción.
 
 ## Ejecutando Codiquest en local
 
@@ -143,17 +144,36 @@ Este comando compilará nuestro contenido y generará una carpeta llamada `build
 
 ### Previsualización
 
-¡Oye! Pero, ¿y cómo sé si mi página se ve como debe? Lo único que debes hacer es ejecutar el siguiente comando, similar al que vimos de `pnpm  run dev`, pero con la salvedad de que, esta vez, el servidor se va a montar sobre la carpeta `build` para mostrar tus archivos estáticos.
+¡Oye! Pero, ¿y cómo sé si mi página se ve como debe? Lo único que debes hacer es ejecutar el siguiente comando, similar al que vimos de `pnpm run dev`, pero con la salvedad de que, esta vez, el servidor se va a montar sobre la carpeta `build` para mostrar tus archivos estáticos.
 
 ```bash
 pnpm run preview
 ```
 
 > [!NOTE]
-> Por defecto, el servidor (a diferencia de `pnpm  run dev`, que se ejecutaba en el puerto 5173) se ejecutará en el puerto **4173** y, posiblemente, en una ruta `/codiquest`.
+> Por defecto, el servidor (a diferencia de `pnpm run dev`, que se ejecutaba en el puerto 5173) se ejecutará en el puerto **4173** y, posiblemente, en una ruta `/codiquest`.
 
 > [!IMPORTANT]
-> Cualquier cambio que ahora hagas a nivel de código NO se mostrará automáticamente en esta previsualización, ya que necesita volver a compilarse con `pnpm  run build`.
+> Cualquier cambio que ahora hagas a nivel de código NO se mostrará automáticamente en esta previsualización, ya que necesita volver a compilarse con `pnpm run build`.
+
+## Comprobaciones y tests
+
+Antes de publicar cambios, puedes comprobar que el proyecto sigue en orden con estos comandos:
+
+- `pnpm run lint`: comprueba el formato con Prettier y los errores de ESLint.
+- `pnpm test`: ejecuta la suite de Vitest.
+- `pnpm run build`: genera la carpeta `build` y falla si el contenido o los componentes no compilan.
+
+Los tests viven en `tools/__tests__`, `tools/lib/__tests__` y `src/lib/**/__tests__`. Si quieres formatear el código automáticamente, usa `pnpm run format`.
+
+## Comandos útiles
+
+- `pnpm run dev`: arranca el servidor de desarrollo y regenera los módulos cuando cambian los `.md` de `docs/`.
+- `pnpm run build:doc`: regenera todos los módulos a partir de `docs/*.md`.
+- `pnpm run module:all`: regenera los módulos Markdown de `src/raw`.
+- `pnpm run convert:all`: convierte los ficheros de preguntas de `src/raw`.
+- `pnpm run newmodule <nombre>`: crea un esqueleto de módulo manual.
+- `pnpm run clean:doc`: borra los módulos generados de documentación.
 
 ## ¿Y Ahora?
 
@@ -167,7 +187,7 @@ En este minimódulo, veremos qué archivos son importantes para poder dejar nues
 
 ## Datos y metadatos
 
-Dentro de la carpeta `src`, encontraremos en el primer nivel el fichero `app.html`, que contiene la información y metadatos de la página. Es el punto de entrada que luego será utilizado para renderizar el contenido. Lo importante de este fichero se encuentra agrupado en un bloque entre las líneas `11` y `21`. Puedes editar cualquier referencia a Codiquest y las descripciones del contenido.
+Dentro de la carpeta `src`, encontraremos en el primer nivel el fichero `app.html`, que contiene la información y metadatos de la página. Es el punto de entrada que luego será utilizado para renderizar el contenido. Lo importante de este fichero está en el bloque marcado con `<!-- Custom -->` (entre las líneas `10` y `37`). Puedes editar cualquier referencia a Codiquest y las descripciones del contenido.
 
 ```File icon="html" route="src" name="app.html" codeLang="html"
 <!doctype html>
@@ -426,21 +446,21 @@ Pero antes de meternos en faena, vamos a repasar lo que hacían los comandos `bu
 
 ## Build y preview
 
-¿Recuerdas cuando en el módulo de [instalación local](/docs/instalacion-en-local) vimos el comando `pnpm  run build` y `pnpm  run preview`? Pues era solo un adelanto de lo que vamos a ver a continuación.
+¿Recuerdas cuando en el módulo de [instalación local](/docs/instalacion-en-local) vimos el comando `pnpm run build` y `pnpm run preview`? Pues era solo un adelanto de lo que vamos a ver a continuación.
 
 ### Build
 
-El comando `pnpm  run build` toma todo (módulos, componentes, plantillas, imágenes, etc.) que has utilizado para el desarrollo de tus módulos en Codiquest y lo compacta en una carpeta llamada `build`. Esta carpeta está aislada del resto del código; podrías moverla de directorio y, con tan solo ejecutar un servidor que sirva contenido HTML, podrías ver tu contenido estático. ¡Wow! 🤩
+El comando `pnpm run build` toma todo (módulos, componentes, plantillas, imágenes, etc.) que has utilizado para el desarrollo de tus módulos en Codiquest y lo compacta en una carpeta llamada `build`. Esta carpeta está aislada del resto del código; podrías moverla de directorio y, con tan solo ejecutar un servidor que sirva contenido HTML, podrías ver tu contenido estático. ¡Wow! 🤩
 
 Esta carpeta será la responsable de mostrar tu contenido en lo que se denomina `GitHub Pages`, que no es más que un servidor de contenido estático alojado en el propio GitHub. De esta forma, podremos mostrar el contenido generado de una forma optimizada directamente desde GitHub, sin necesidad de recurrir a un _hosting_ externo de pago.
 
 ### Preview
 
-Pero antes de subir ningún contenido, repasemos qué hace el comando `pnpm  run preview`:
+Pero antes de subir ningún contenido, repasemos qué hace el comando `pnpm run preview`:
 
-El comando `pnpm  run preview` crea un servidor local que sirve la carpeta `build` generada anteriormente. Sería el equivalente a lo que podrás ver en GitHub Pages en breve, pero en tu entorno local, para que puedas verificar que todo esté bien antes de subir el contenido.
+El comando `pnpm run preview` crea un servidor local que sirve la carpeta `build` generada anteriormente. Sería el equivalente a lo que podrás ver en GitHub Pages en breve, pero en tu entorno local, para que puedas verificar que todo esté bien antes de subir el contenido.
 
-## Publicando en Gihub
+## Publicando en GitHub
 
 Ahora sí, vamos a subir nuestro contenido de la carpeta `build` a GitHub para preparar el entorno que luego veremos reflejado en GitHub Pages. Aquí hay varias opciones: la más manual y un poco más complicada (con la que vamos a aprender y a nutrir nuestro cerebro de información) o la opción aburrida y automática. ¡Ambas opciones tendrán el mismo resultado! 🤠
 
@@ -451,7 +471,7 @@ Vamos a crear una rama `gh-pages` (el estándar de GitHub) con el contenido de l
 Para hacerlo más limpio, sin necesidad de crear directorios temporales, vamos a usar ramas sin historial para hacerlo de forma automática.
 
 > [!IMPORTANT]
-> A estas alturas, es necesario que ya hayas ejecutado `pnpm  run build` y que tengas la carpeta `build` en tu directorio. 😊
+> A estas alturas, es necesario que ya hayas ejecutado `pnpm run build` y que tengas la carpeta `build` en tu directorio. 😊
 
 > [!NOTE]
 > Se asume que tu remoto se llama, por convención, `origin` y que tu rama actual es `main`. Cámbialo según tus necesidades.
@@ -474,15 +494,15 @@ De esta forma, tendremos una rama llamada `gh-pages` en nuestro repositorio, con
 
 ### De forma automática
 
-Dentro de los comandos que pueden ejecutarse en el entorno local, se encuentra `pnpm  run publish:gh`, que, automáticamente, hará lo siguiente:
+Dentro de los comandos que pueden ejecutarse en el entorno local, se encuentra `pnpm run publish:gh`, que, automáticamente, hará lo siguiente:
 
-1. Ejecutará un `pnpm  run build` para crear la carpeta local `build`.
+1. Ejecutará un `pnpm run build` para crear la carpeta local `build`.
 2. Creará una rama llamada `gh-pages` en tu repositorio y subirá **solo** el contenido de la carpeta `build`, sin nada del contenido dinámico de tu página.
 
 Vale, es más cómodo... pero, ¿y lo bien que sienta saber lo que hace algo por dentro? 🙃
 
 > [!IMPORTANT]
-> Si la rama remota ya existe, puede que este comando dé problemas. Para asegurarte, borra la rama remota ejecutando `git push origin --delete gh-pages` antes de lanzar `pnpm  run publish:gh`.
+> Si la rama remota ya existe, puede que este comando dé problemas. Para asegurarte, borra la rama remota ejecutando `git push origin --delete gh-pages` antes de lanzar `pnpm run publish:gh`.
 
 # Compilado y publicación - Workflows
 
@@ -622,7 +642,7 @@ El contenido del fichero es el dominio en sí, sin nada más (p. ej., `www.codiq
 
 ## Fichero .nojekyll
 
-Es un fichero vacío cuya función es desactivar el procesamiento de Jekyll (el generador de sitios estáticos de GitHub). Es necesario porque pueden existir carpetas que empiecen por `_` y, además, porque el sitio de Codiquest es un sitio compilado. **Debe** ir en la raíz del repositorio (actualmente, está en la carpeta `assets`, pero a la hora de hacer el `build` se mueve a la raíz).
+Es un fichero vacío cuya función es desactivar el procesamiento de Jekyll (el generador de sitios estáticos de GitHub). Es necesario porque pueden existir carpetas que empiecen por `_` y, además, porque el sitio de Codiquest es un sitio compilado. **Debe** ir en la raíz del repositorio (actualmente está en `static/.nojekyll` y, al hacer el `build`, se copia a la raíz).
 
 # Instalación remota completa
 
@@ -653,7 +673,7 @@ Esta opción, aunque pueda parecer más óptima, puede tener algunos inconvenien
 - Crea tu propio repositorio en GitHub.
 - Crea una carpeta `static`.
 - Crea una carpeta `src`.
-  - Crea una carpeta `raw`: aquí dentro irán los ficheros `*.module.md` y `*.question.md`.
+  - Crea una carpeta `raw`: aquí dentro irán los ficheros `*.module.md` y `*.questions.md`.
   - Si lo necesitas, crea una carpeta `routes` e incluye el contenido de los ficheros que quieras sobreescribir, partiendo de los originales de Codiquest.
 - Crea una carpeta `.github/workflows` y añade el siguiente _workflow_ a tu repositorio:
 
@@ -765,7 +785,7 @@ jobs:
 
 ### Opción B - La fácil
 
-Hay un repositorio creado a modo de demo para este mismo propósido. Sólo debes clonarlo y empezar a jugar 🫶
+Hay un repositorio creado a modo de demo para este mismo propósito. Sólo debes clonarlo y empezar a jugar 🫶
 
 https://github.com/moiseslodeiro/quests/tree/partial-quest
 
@@ -774,7 +794,7 @@ https://github.com/moiseslodeiro/quests/tree/partial-quest
 Sólo ten en cuenta poner:
 
 - Los recursos (imágenes, etc.) en la carpeta **static**.
-- Módulos y cuestionarios, siguiendo el patrón de `*.module.md` y `*.question.md` en `src/raw/`.
+- Módulos y cuestionarios, siguiendo el patrón de `*.module.md` y `*.questions.md` en `src/raw/`.
   - Incluye todo aquello que quieras sobreescribir; por ejemplo, el fichero `routes/+layout.svelte`, etc. respecto al [repositorio original](https://github.com/moiseslodeiro/codiquest)
 
 # ¿Algo más?

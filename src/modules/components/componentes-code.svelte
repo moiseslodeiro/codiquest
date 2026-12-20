@@ -54,7 +54,7 @@
   </blockquote>
   <p>
     De este modo, si quieres mostrar una función, el resultado <strong>dentro</strong> del bloque
-    <code>Code</code> debería verse así::
+    <code>Code</code> debería verse así:
   </p>
   <Code codeLang="js">
     function suma(a, b) &amp;lbrace; // &lt;-- lbrace es &#123; return a + b; &amp;rbrace; // &lt;--

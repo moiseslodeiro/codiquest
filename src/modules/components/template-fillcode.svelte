@@ -46,7 +46,7 @@
       <code>text</code>: Contenido que se muestra dentro de la descripción cuando no está en modo
       &quot;examen&quot; (osea, en modo test).
     </li>
-    <li><code>title</code>:Título de la pregunta.</li>
+    <li><code>title</code>: Título de la pregunta.</li>
     <li><code>showLines</code>: Muestra (o no) el número de líneas en el bloque de código.</li>
     <li>
       <code>codeLang</code>: Lenguaje de sintaxis que se pasa a Prism para resaltar el código

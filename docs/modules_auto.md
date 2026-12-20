@@ -82,13 +82,13 @@ node tools/module.js </ruta/entrada.md> [nombre] [público]
 ```
 
 > [!TIP]
-> Aunque no es necesario, sí es recomendable establecer los ficheros markdown en la carpeta /src/raw con un formato de <modulo>.module.md para si luego quieres usar la instalación parcial o ejecutar el comando node run module:all lo tengas todo compilado y actualizado de una 😉
+> Aunque no es necesario, sí es recomendable establecer los ficheros markdown en la carpeta `/src/raw` con un formato de `<modulo>.module.md` para si luego quieres usar la instalación parcial o ejecutar el comando `pnpm run module:all` lo tengas todo compilado y actualizado de una 😉
 
 Siendo los parámetros:
 
 - `ruta de entrada`: Obligatorio. Indica la ruta al fichero Markdown que se va a convertir en un módulo de Codiquest.
 - `nombre`: Opcional. Por defecto, el módulo tomará el nombre del fichero Markdown, salvo que le especifiques lo contrario.
-- `público`: Opcional (public|private). Por defecto, un módulo será público, salvo que se indique lo contrario.
+- `público`: Opcional. Si escribes `public`, el módulo se crea con `public: true`; si lo omites (o pasas cualquier otra cosa), se crea con `public: false`. También puedes activarlo con la variable de entorno `PUBLIC=true`. En cualquier caso, luego puedes editar `moduleInfo.public` en el fichero del módulo.
 
 > [!IMPORTANT]
 > El _parser_ no es perfecto; he tenido que lidiar con algunas (muchas) excepciones y me he encontrado con muchos problemas por el camino. Es un kraken de 1000 cabezas, sin arquitectura hexagonal, ni microservicios (what?), ni nada. Pero es mi kraken, y funciona en mayor o menor medida. Se pide paciencia y, si algo no funciona, por favor, abre un _issue_ en el repositorio. :-)
@@ -172,7 +172,7 @@ import { questions } from './ejemplo_auto/questions.auto.js'; // <-- Aquí impor
 export { levels, questions };
 ```
 
-El nombre de los ficheros, tanto de niveles como de preguntas, es `levels.auto.js` y `questions.auto.js`, lo que indica que es un fichero que se ha generado automáticamente, por lo que **no** debe editarse manualmente, ya que, si se vuelve a ejecutar el comando de convertir (ya sea mediante un _workflow_ de GitHub, de forma automatizada o por otra vía), **los cambios se perderán**.
+El nombre de los ficheros, tanto de niveles como de preguntas, es `levels.auto.js` y `questions.auto.js`, lo que indica que es un fichero que se ha generado automáticamente, por lo que **no** debe editarse manualmente, ya que, si se vuelve a ejecutar el comando de convertir (ya sea mediante un _workflow_ de GitHub, de forma automatizada o por otra vía), **los cambios se perderán**. El generador también crea `levels.meta.json` y `questions.meta.json`, que usa `svelte.config.js` para preparar las rutas de prerender. Tampoco se editan a mano.
 
 Ahora bien, _¿Qué pasa con el fichero `ejemplo_auto.js` de `src/modules`?_ En este caso, el fichero es estático e inmutable (desde el punto de vista del _parser_) una vez que se crea. Lo que implica que ese fichero sí puedes modificarlo a tu antojo para, por ejemplo, cambiar los atributos de `moduleInfo` u organizar los niveles de una forma diferente, sin necesidad del fichero `levels.auto.js` (o su equivalente para las preguntas). 😄
 
@@ -327,14 +327,14 @@ for(let i = 0; i < 10; i++) {
 
 ---
 
-La sintaxis de este bloque de código es bastante sencilla: se incluye el segmento de código que quieras mostrar entre tres comillas de acento grave (también conocidas como comillas invertidas o, en inglés, _backticks_), seguido del lenguaje que se quiera mostrar (revisa el apartado [Componentes - Code](omponents/componentes-code) para saber cómo agregar más lenguajes al resaltado de sintaxis).
+La sintaxis de este bloque de código es bastante sencilla: se incluye el segmento de código que quieras mostrar entre tres comillas de acento grave (también conocidas como comillas invertidas o, en inglés, _backticks_), seguido del lenguaje que se quiera mostrar (revisa el apartado [Componentes - Code](/components/componentes-code) para saber cómo agregar más lenguajes al resaltado de sintaxis).
 
 # Bloques extendidos - File
 
 El bloque `File` sí que es «único», ya que no es un formato que pueda representar, por ejemplo, la sintaxis extendida de GitHub. Si quieres representar un fichero de texto o de código, puedes hacerlo con el bloque `File`.
 
 > [!IMPORTANT]
-> Si, por un casual, quieres utilizar el bloque `File` dentro de otro bloque `File` para mostrar cómo se vería el bloque (_inception_) y debido a incompatibilidades con los _tokens_ a la hora de procesar el fichero Markdown, es necesario escapar las comillas iniciales (`'`). Revisa el fichero `modules_auto.md` de la carpeta `doc` para obtener más información sobre cómo está representado esto. ⬇️
+> Si, por un casual, quieres utilizar el bloque `File` dentro de otro bloque `File` para mostrar cómo se vería el bloque (_inception_) y debido a incompatibilidades con los _tokens_ a la hora de procesar el fichero Markdown, es necesario escapar las comillas iniciales (`'`). Revisa el fichero `modules_auto.md` de la carpeta `docs` para obtener más información sobre cómo está representado esto. ⬇️
 
 ```File icon="markdown" route="src" name="test.md" codeLang="md"
 
@@ -513,7 +513,7 @@ Hagamos un pequeño repaso de este módulo, que ha sido intenso:
   - Convierte las preguntas en código con `node tools/convert.js <tufichero.md> <tuModulo>`.
     - Esto creará el módulo en caso de que no exista.
 
-Con todo esto, ya tendremos nuestro módulo funcionando y automatizado con Markdown. ¿No es maravilloso? 🤸‍♂️
+Con todo esto, ya tendremos nuestro módulo funcionando y automatizado con Markdown. 🤸‍♂️
 
 # ¿Qué sigue?
 

@@ -6,7 +6,7 @@ Un módulo se compone principalmente de dos partes: el contenido **teórico** y 
 
 ## 📚 Contenido teórico
 
-Está formado por páginas que explican conceptos mediante texto, imágenes y —si se desea— actividades interactivas, como preguntas para completar fragmentos de código (lo que llamamos **"Fill the gap"**). Estas actividades **no son obligatorias**, pero ayudan a reforzar lo aprendido sin tener que releer todo el contenido de nuevo.
+Está formado por páginas que explican conceptos mediante texto, imágenes y, si se desea, actividades interactivas, como preguntas para completar fragmentos de código (lo que llamamos **"Fill the gap"**). Estas actividades **no son obligatorias**, pero ayudan a reforzar lo aprendido sin tener que releer todo el contenido de nuevo.
 
 ## 🧪 Contenido práctico
 
@@ -20,11 +20,11 @@ Y todo esto sin necesidad de saber programar, ¡basta con conocer un poquito de 
 
 # Crear un nuevo módulo
 
-Hay varias formas de crear un módulo. Empezaremos por la forma manual para que luego puedas entender cómo funciona la creación [automática](/modules_auto) a partir de otros medios, como la conversión de Markdown a módulos. Para ilustrarlo, vamos a crear un módulo llamado `dummy`. _¡Allé voy!_
+Hay varias formas de crear un módulo. Empezaremos por la forma manual para que luego puedas entender cómo funciona la creación [automática](/modules_auto) a partir de otros medios, como la conversión de Markdown a módulos. Para ilustrarlo, vamos a crear un módulo llamado `dummy`. _¡Allá voy!_
 
 ## Pasos a seguir
 
-1. Genera el fichero `src/modules/dummy.js`. # O el nombre que quieras darle a tu nuevo módulo 😊
+1. Genera el fichero `src/modules/dummy.js` (o el nombre que quieras darle a tu nuevo módulo 😊).
 2. Exporta, al menos, tres elementos: `moduleInfo`, `levels` y `questions`.
 
 Ejemplo de cómo debería verse tu fichero:
@@ -44,7 +44,7 @@ export const questions = [];
 > [!TIP]
 > Puedes cambiar la descripción y el título si quieres. Para el ejemplo, hemos quitado el módulo de Documentación.
 
-Aunque sea básico, si ya tenías en ejecución tu entorno de desarrollo y pruebas con `pnpm  run dev`, deberías ver tu nuevo módulo en la pantalla principal, e incluso podrás entrar en él, aunque lo encontrarás vacío. ¿No es maravilloso?
+Aunque sea básico, si ya tenías en ejecución tu entorno de desarrollo con `pnpm run dev`, deberías ver tu nuevo módulo en la pantalla principal y poder entrar en él, aunque todavía esté vacío.
 
 ![Visualización de nuestro módulo dummy en Codiquest](/static/img/install/01.png?align=center&size=w-2/3)
 
@@ -203,7 +203,7 @@ export const levels = [
 Mucho mejor, ¿no? Ahora podemos crear páginas de una manera jerárquica con nuestros módulos e incluso añadirle un título que nos sirva como referencia dentro del propio módulo.
 
 > [!TIP]
-> Hay un comando dentro del proyecto que es `pnpm  run newmodule <nombre>` para crear módulos con mayor facilidad 😇 (igual debí haber puesto esto antes...).
+> Hay un comando dentro del proyecto que es `pnpm run newmodule <nombre>` para crear módulos con mayor facilidad 😇 (igual debí haber puesto esto antes...).
 
 > [!IMPORTANT]
 > Por limitaciones de la propia app y de cómo se hace el prerrenderizado estático, solo sería posible establecer un nivel de jerarquía. Es decir, `src/modules/dummy/basic/helloworld` sí es posible, mientras que `src/modules/dummy/basic/otronivel/helloworld` no.
@@ -249,9 +249,9 @@ Si bien se puede meter todo el contenido directamente en un fichero `.md` y util
 
 # Añadiendo etiquetas
 
-¿Has visto la barra superior junto a la sección **Documentación** (o si la ves en móvil, la lupa en la parte superior)? Eso es una **barra de búsqueda** que nos ayuda a **localizar el contenido** de manera rápida y sencilla. Su funcionamiento es sencillo: busca en los **títulos** de los niveles y páginas las palabras que introduzcas.
+¿Has visto la barra superior junto a la sección **Documentación** (o si la ves en móvil, la lupa en la parte superior)? Eso es una **barra de búsqueda** que nos ayuda a **localizar el contenido** de manera rápida y sencilla. Su funcionamiento es sencillo: busca las palabras que introduzcas en los **títulos** de los niveles y páginas, en el **nombre o slug del módulo**, en el **slug de la página** y en las **etiquetas** (`labels`).
 
-**¿Y eso es todo?** No, todavía hay más. En cada nivel podemos incluir un campo llamado `labels`, que permite añadir **palabras clave o etiquetas** relacionadas con ese contenido. Esto facilita que la búsqueda sea más precisa y efectiva, ya que no solo busca en los títulos, sino también en estas etiquetas extras. De este modo, el contenido es mucho más **accesible** y **fácil de encontrar**. ¿No es fantástico? 🤗
+**¿Y eso es todo?** No, todavía hay más. En cada nivel podemos incluir un campo llamado `labels`, que permite añadir **palabras clave o etiquetas** relacionadas con ese contenido. Con las etiquetas, la búsqueda encuentra el contenido por palabras clave además de por título y nombre de módulo. Así cuesta menos llegar a una página concreta. 🤗
 
 ```File icon="js" route="src,modules" name="dummy.js" codeLang="js"
 export const moduleInfo = {

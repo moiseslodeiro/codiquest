@@ -9,8 +9,8 @@
 ## 🔧 Instalación rápida en local
 
 1. Clona este repositorio con `git clone git@github.com:moiseslodeiro/codiquest.git`
-2. Instala las dependencias con `pnpm  install` (se recomienda Node 22 o superior)
-3. Ejecuta `pnpm  run dev` para lanzar el entorno de desarrollo y abre la web que por defecto estará en `http://localhost:5173/`
+2. Instala las dependencias con `pnpm install` (se recomienda Node 22 o superior)
+3. Ejecuta `pnpm run dev` para lanzar el entorno de desarrollo y abre la web que por defecto estará en `http://localhost:5173/`
 
 Consulta la guía de [instalación en local](https://demo.codiquest.com/docs/instalacion-en-local) para más detalles y el apartado `Guías de uso` de esta misma página
 
@@ -29,7 +29,7 @@ Consulta la guía de [instalación en local](https://demo.codiquest.com/docs/ins
 - [Componentes](docs/components.md)
 - [Añadiendo cuestionarios](docs/questions.md)
 - [Automatizando módulos con Markdown](docs/modules_auto.md)
-- [Automatizando cuestionarios con Markdown](modules_auto.md#automatización-de-preguntas)
+- [Automatizando cuestionarios con Markdown](docs/modules_auto.md#automatización-de-preguntas)
 - [Personalizando tu Codiquest](docs/docs.md#personalizando-codiquest)
 - [Publicando la build en Github](docs/docs.md#publicando-la-build-en-github)
 - [Compilando y publicación con Workflows](docs/docs.md#compilado-y-publicación---workflows)
@@ -43,7 +43,7 @@ Este proyecto se distribuye bajo los términos de la licencia MIT. Puedes consul
 
 ## 🛡️ Auditoría de seguridad
 
-Se han revisado todas las vulnerabilidades reportadas por `pnpm  audit` a fecha de **septiembre de 2025**
+Se han revisado todas las vulnerabilidades reportadas por `pnpm audit` a fecha de **septiembre de 2025**
 
 - Todas las vulnerabilidades de nivel **high** o **critical** han sido mitigadas
 - Las advertencias restantes son de nivel **moderate o low**, y afectan únicamente a herramientas de desarrollo como:
@@ -51,7 +51,7 @@ Se han revisado todas las vulnerabilidades reportadas por `pnpm  audit` a fecha 
   - Las vulnerabilidades XSS asociadas a `@sveltejs/kit` solo afectan al entorno de **desarrollo (dev)** y no a producción.
 - No hay impacto real en el entorno de producción, ya que estas dependencias no se ejecutan fuera del entorno local o de pruebas.
 
-Estas vulverabilidades deberían estar solventadas actualizando a una versión superior de vite y svelte (en este caso), pero no sólo es el propio módulo de npm sino que esto implica cambios en el código. Si alguien se anima a actualizarlo, ¡bienvenid@ sea ese fork! :-)
+Estas vulnerabilidades deberían estar solventadas actualizando a una versión superior de vite y svelte (en este caso), pero no sólo es el propio módulo de npm sino que esto implica cambios en el código. Si alguien se anima a actualizarlo, ¡bienvenid@ sea ese fork! :-)
 
 ## 🐵 Autor
 

@@ -25,9 +25,9 @@
   <blockquote>
     <Message type="TIP"
       >Aunque no es necesario, sí es recomendable establecer los ficheros markdown en la carpeta
-      /src/raw con un formato de &lt;modulo&gt;.module.md para si luego quieres usar la instalación
-      parcial o ejecutar el comando node run module:all lo tengas todo compilado y actualizado de
-      una 😉</Message
+      `/src/raw` con un formato de `&lt;modulo&gt;.module.md` para si luego quieres usar la
+      instalación parcial o ejecutar el comando `pnpm run module:all` lo tengas todo compilado y
+      actualizado de una 😉</Message
     >
   </blockquote>
   <p>Siendo los parámetros:</p>
@@ -41,8 +41,11 @@
       salvo que le especifiques lo contrario.
     </li>
     <li>
-      <code>público</code>: Opcional (public|private). Por defecto, un módulo será público, salvo
-      que se indique lo contrario.
+      <code>público</code>: Opcional. Si escribes <code>public</code>, el módulo se crea con
+      <code>public: true</code>; si lo omites (o pasas cualquier otra cosa), se crea con
+      <code>public: false</code>. También puedes activarlo con la variable de entorno
+      <code>PUBLIC=true</code>. En cualquier caso, luego puedes editar
+      <code>moduleInfo.public</code> en el fichero del módulo.
     </li>
   </ul>
   <blockquote>
@@ -128,7 +131,9 @@
     <code>questions.auto.js</code>, lo que indica que es un fichero que se ha generado
     automáticamente, por lo que <strong>no</strong> debe editarse manualmente, ya que, si se vuelve
     a ejecutar el comando de convertir (ya sea mediante un <em>workflow</em> de GitHub, de forma
-    automatizada o por otra vía), <strong>los cambios se perderán</strong>.
+    automatizada o por otra vía), <strong>los cambios se perderán</strong>. El generador también
+    crea <code>levels.meta.json</code> y <code>questions.meta.json</code>, que usa
+    <code>svelte.config.js</code> para preparar las rutas de prerender. Tampoco se editan a mano.
   </p>
   <p>
     Ahora bien, <em

@@ -45,10 +45,7 @@
       </ul>
     </li>
   </ul>
-  <p>
-    Con todo esto, ya tendremos nuestro módulo funcionando y automatizado con Markdown. ¿No es
-    maravilloso? 🤸‍♂️
-  </p>
+  <p>Con todo esto, ya tendremos nuestro módulo funcionando y automatizado con Markdown. 🤸‍♂️</p>
 </Page>
 
 <style>

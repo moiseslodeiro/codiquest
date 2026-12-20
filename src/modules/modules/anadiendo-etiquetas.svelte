@@ -9,15 +9,16 @@
     ¿Has visto la barra superior junto a la sección <strong>Documentación</strong> (o si la ves en
     móvil, la lupa en la parte superior)? Eso es una <strong>barra de búsqueda</strong> que nos
     ayuda a <strong>localizar el contenido</strong> de manera rápida y sencilla. Su funcionamiento
-    es sencillo: busca en los <strong>títulos</strong> de los niveles y páginas las palabras que introduzcas.
+    es sencillo: busca las palabras que introduzcas en los <strong>títulos</strong> de los niveles y
+    páginas, en el <strong>nombre o slug del módulo</strong>, en el
+    <strong>slug de la página</strong>
+    y en las <strong>etiquetas</strong> (<code>labels</code>).
   </p>
   <p>
     <strong>¿Y eso es todo?</strong> No, todavía hay más. En cada nivel podemos incluir un campo
-    llamado <code>labels</code>, que permite añadir <strong>palabras clave o etiquetas</strong>
-    relacionadas con ese contenido. Esto facilita que la búsqueda sea más precisa y efectiva, ya que
-    no solo busca en los títulos, sino también en estas etiquetas extras. De este modo, el contenido
-    es mucho más <strong>accesible</strong> y <strong>fácil de encontrar</strong>. ¿No es
-    fantástico? 🤗
+    llamado <code>labels</code>, que permite añadir <strong>palabras clave o etiquetas</strong> relacionadas
+    con ese contenido. Con las etiquetas, la búsqueda encuentra el contenido por palabras clave además
+    de por título y nombre de módulo. Así cuesta menos llegar a una página concreta. 🤗
   </p>
   <File icon="js" route="src,modules" name="dummy.js" codeLang="js">
     export const moduleInfo = &#123; title: 'Instalando Codiquest', shortDescription: 'Este es mi

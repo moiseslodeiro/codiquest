@@ -41,7 +41,7 @@ Si ahora recargamos nuestra página, podremos ver el código que acabamos de pon
 > [!IMPORTANT]
 > Hasta la fecha, solo es necesario reemplazar `{` por `&#123;` o `&lbrace;`, `}` por `&#125;` o `&rbrace;`, `<` por `&#60;` o `&lt;` y `>` por `&#62;` o `&gt;`. Si algún otro carácter causa problemas, habría que encontrar una solución similar.
 
-De este modo, si quieres mostrar una función, el resultado **dentro** del bloque `Code` debería verse así::
+De este modo, si quieres mostrar una función, el resultado **dentro** del bloque `Code` debería verse así:
 
 ```js
 function suma(a, b) &lbrace; // <-- lbrace es {
@@ -720,7 +720,7 @@ export const levels = [
 ];
 ```
 
-> [!Note]
+> [!NOTE]
 > Aunque suene repetitivo, no hay que olvidar escapar las llaves (`{}` y `}`) y los símbolos de menor/mayor que (`<` y `>`).
 
 ## Atributos
@@ -799,7 +799,7 @@ Cuyo resultado sería
 ```
 
 > [!CAUTION]
-> A pesar de ser un contenido estático y no recibir input por parte de los usuarios, estamos incluyendo HTML dentro de nuestro Markdown, por lo que usa esto con cuidado para no cargar contenido indebido.
+> Aunque el contenido es estático y no recibe entradas de usuarios, estás incluyendo HTML dentro del Markdown. Codiquest lo limpia con una lista blanca (`src/lib/services/sanitize.js`) que elimina scripts, manejadores de eventos, `iframe`, `svg` y esquemas peligrosos, pero conviene usar solo etiquetas y atributos permitidos.
 
 ## Atributos
 
@@ -998,7 +998,7 @@ Es lo que conocemos como un `test` o `cuestionario`. Es una plantilla que hace u
 ## Parámetros
 
 - `text`: Contenido que se muestra dentro de la descripción cuando no está en modo "examen" (osea, en modo test).
-- `title`:Título de la pregunta.
+- `title`: Título de la pregunta.
 - `showLines`: Muestra (o no) el número de líneas en el bloque de código.
 - `codeLang`: Lenguaje de sintaxis que se pasa a Prism para resaltar el código (consulta el [componente code](/components/componentes-code) para más información).
 - `shuffle`: Determina si las opciones de respuesta se mezclan aleatoriamente (true/false).
@@ -1085,7 +1085,7 @@ Además de crear preguntas de una sola respuesta, la plantilla `Choose` se puede
   - `text`: Texto de la opción.
   - `correct`: Un valor booleano (`true`/`false`) que indica si esa respuesta es correcta.
 - `checkboxes`: Un valor booleano (`true`/`false`). Aunque su nombre es `checkboxes`, su función principal es determinar si se pueden seleccionar múltiples respuestas.
-- `shuffle`:Un valor booleano (`true`/`false`) que, si es `true`, hace que el orden de las respuestas se muestre de forma aleatoria cada vez que se carga el componente.
+- `shuffle`: Un valor booleano (`true`/`false`) que, si es `true`, hace que el orden de las respuestas se muestre de forma aleatoria cada vez que se carga el componente.
 - `inTestMode`: Un valor booleano que cambia la apariencia y el comportamiento del componente. Si es `true`, se muestra de una forma más simple, ideal para un examen o test. Si es `false` (el valor por defecto), se muestra con pestañas ("Pregunta" y "Recursos") y botones para comprobar la solución, ideal para un modo de aprendizaje. Aunque es un parámetro, no se suele usar de manera directa en el componente.
 - `showCorrectAnswers`: Un valor booleano que, cuando está en _modo test_ (`inTestMode`), se usa para resaltar visualmente cuáles eran las respuestas correctas.
 - `questionNumber`: Un número que sirve como identificador único para la pregunta, útil para agrupar los botones de tipo `radio` y que funcionen correctamente.

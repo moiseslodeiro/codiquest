@@ -6,11 +6,11 @@
 
 <Page>
   <p>
-    Aunque esta parte es meramente teórica, ya que no se puede hacer nada, sí me gustaría explicar
-    cómo funciona el configurador de cuestionarios/tests (a pesar de que es bastante intuitivo). Si
-    un módulo tiene contenido en la constante <code>questions</code>, automáticamente se habilita el
-    apartado de <em>Cuestionarios</em>. Si hacemos clic en él, veremos algo similar a esto
-    (adaptado, por supuesto, a cada módulo):
+    Esta parte es teórica y se muestra con capturas, pero conviene explicar cómo funciona el
+    configurador de cuestionarios/tests (a pesar de que es bastante intuitivo). Si un módulo tiene
+    contenido en la constante <code>questions</code>, automáticamente se habilita el apartado de
+    <em>Cuestionarios</em>. Si hacemos clic en él, veremos algo similar a esto (adaptado, por
+    supuesto, a cada módulo):
   </p>
   <Code codeLang="Browser">
     &lt;ModalImage src="img/install/05.png" alignment="center" width="" alt="Muestra" modal="false"

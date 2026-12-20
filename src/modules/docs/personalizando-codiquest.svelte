@@ -17,9 +17,11 @@
   <p>
     Dentro de la carpeta <code>src</code>, encontraremos en el primer nivel el fichero
     <code>app.html</code>, que contiene la información y metadatos de la página. Es el punto de
-    entrada que luego será utilizado para renderizar el contenido. Lo importante de este fichero se
-    encuentra agrupado en un bloque entre las líneas <code>11</code> y <code>21</code>. Puedes
-    editar cualquier referencia a Codiquest y las descripciones del contenido.
+    entrada que luego será utilizado para renderizar el contenido. Lo importante de este fichero
+    está en el bloque marcado con <code>&lt;!-- Custom --&gt;</code> (entre las líneas
+    <code>10</code>
+    y <code>37</code>). Puedes editar cualquier referencia a Codiquest y las descripciones del
+    contenido.
   </p>
   <File icon="html" route="src" name="app.html" codeLang="html">
     &lt;!doctype html&gt; &lt;html lang="es" class="scroll-smooth" data-theme="light"
