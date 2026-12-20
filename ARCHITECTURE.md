@@ -116,8 +116,8 @@ reales están en el contenido y en el build:
 ## Roadmap de refactorización
 
 1. Documento de arquitectura y dominio de navegación con tests.
-2. Herramientas: extraer las transformaciones puras de `tools/module.js` y
-   `tools/convert.js` a `tools/lib/`, con tests unitarios y CLIs delgadas.
+2. Herramientas: extraer los parsers (hecho) y los renderers (pendiente) de `tools/module.js`
+   y `tools/convert.js` a `tools/lib/`, con tests unitarios y CLIs delgadas.
 3. Servicio de carga de módulos y búsqueda: centralizar importaciones dinámicas y
    `import.meta.glob`, y sacar el filtrado de `Search.svelte` a una función pura.
 4. Manifiesto de build: generar un manifiesto por módulo para que `svelte.config.js`

@@ -22,6 +22,10 @@ export function createSandbox() {
   for (const script of ['module.js', 'convert.js']) {
     cpSync(join(repoRoot, 'tools', script), join(root, 'tools', script));
   }
+  cpSync(join(repoRoot, 'tools', 'lib'), join(root, 'tools', 'lib'), {
+    recursive: true,
+    filter: (source) => !source.includes('__tests__')
+  });
   symlinkSync(join(repoRoot, 'node_modules'), join(root, 'node_modules'), 'dir');
 
   return {
