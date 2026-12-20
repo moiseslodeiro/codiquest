@@ -92,9 +92,15 @@ for (const [i, section] of contentSections.entries()) {
     const enhanced = parseImagesToModal(
       parseMessageBlocks(parseBrowserBlocks(removeResourcesSection(raw)))
     );
-    const safeHtml = marked
+    const resolveExpressions = [];
+    const protectedHtml = marked
       .parse(enhanced)
       .trim()
+      .replace(/\{resolve\('(?:[^'\\]|\\.)*'\)\}/g, (match) => {
+        resolveExpressions.push(match);
+        return `:::RESOLVE_EXPR_${resolveExpressions.length - 1}:::`;
+      });
+    const safeHtml = protectedHtml
       .replaceAll(/(?<!\\)\{/g, '&#123;')
       .replaceAll(/(?<!\\)\}/g, '&#125;')
       .replaceAll(/:::FILE_HASH:::/g, '#')
@@ -113,7 +119,8 @@ for (const [i, section] of contentSections.entries()) {
       .replaceAll('<br>:::_BROWSER:::</p>', '</p></Browser>')
       .replaceAll(/<Browser>(.*)?<\/p>/g, '<Browser><p>$1</p>')
       .replaceAll('&#123;base&#125;', '{base}')
-      .replaceAll('\u2009', '&#8201;');
+      .replaceAll('\u2009', '&#8201;')
+      .replace(/:::RESOLVE_EXPR_(\d+):::/g, (_, index) => resolveExpressions[Number(index)]);
 
     parsed = renderPageFile({ safeHtml, resources });
   }

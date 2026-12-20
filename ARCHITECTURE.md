@@ -30,8 +30,8 @@ services/                              carga de módulos, búsqueda, sanitizado
 domain/                                lógica pura y testeable
 ```
 
-- `domain/` no importa `svelte`, `$app`, `$lib/components`, `$lib/templates` ni
-  `$lib/services`.
+- `domain/` no importa `svelte`, `$app`, `#lib/components`, `#lib/templates` ni
+  `#lib/services`.
 - `services/` puede importar `domain/` y las APIs del entorno (`$app`, `import.meta.glob`).
 - La presentación importa `domain/` y `services/`.
 - `tools/lib/` es código Node puro para parsear y renderizar Markdown. No importa

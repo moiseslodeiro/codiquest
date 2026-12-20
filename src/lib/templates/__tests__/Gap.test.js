@@ -1,9 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/svelte';
-import { readable } from 'svelte/store';
 
-vi.mock('$app/stores', () => ({
-  page: readable({ params: {}, url: new URL('http://localhost/') })
+vi.mock('$app/state', () => ({
+  page: { params: {}, url: new URL('http://localhost/') }
 }));
 
 import Gap from '../../components/Gap.svelte';

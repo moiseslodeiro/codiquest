@@ -34,14 +34,14 @@ describe('tools/module.js', () => {
     expect(result.stderr).toContain('fixtures/missing.md');
   });
 
-  it('imports base in index.svelte when the intro contains an internal link', () => {
+  it('imports resolve in index.svelte when the intro contains an internal link', () => {
     writeModuleFixture('# Módulo de prueba\n\nConsulta la [guía](/docs).\n');
 
     sandbox.run('module.js', ['fixtures/test.module.md', 'modulo_prueba']);
 
     const index = sandbox.readFile('src/modules/modulo_prueba/index.svelte');
-    expect(index).toContain("import { base } from '$app/paths';");
-    expect(index).toContain('href="{base}/docs"');
+    expect(index).toContain("import { resolve } from '$app/paths';");
+    expect(index).toContain("href={resolve('/docs')}");
     expect(index).toContain('class="link link-primary internal"');
     expect(index).toContain('>guía</a');
   });
@@ -68,7 +68,7 @@ const x = { a: 1 };
     );
     const section = sandbox.readFile('src/modules/modulo_prueba/seccion-simple.svelte');
     expect(section).toContain('&#123;llaves&#125;');
-    expect(section).toContain('href="{base}/docs"');
+    expect(section).toContain("href={resolve('/docs')}");
     expect(section).toContain('class="link link-primary internal"');
     expect(section).toContain('<Code codeLang="js">\nconst x = &#123; a: 1 &#125;;\n</Code>');
   });
@@ -176,7 +176,7 @@ Intro.
     sandbox.run('module.js', ['fixtures/test.module.md', 'modulo_prueba']);
 
     const page = sandbox.readFile('src/modules/modulo_prueba/pregunta.svelte');
-    expect(page).toContain("import Choose from '$lib/templates/Choose.svelte';");
+    expect(page).toContain("import Choose from '#lib/templates/Choose.svelte';");
     expect(page).toContain('const quiz_0 = {');
     expect(page).toContain('text: `¿Cuál es correcta?`,');
     expect(page).toContain('{ text: `Correcta`, correct: true },');
@@ -204,7 +204,7 @@ const n = $numero$;
     sandbox.run('module.js', ['fixtures/test.module.md', 'modulo_prueba']);
 
     const page = sandbox.readFile('src/modules/modulo_prueba/rellenar.svelte');
-    expect(page).toContain("import FillCode from '$lib/templates/FillCode.svelte';");
+    expect(page).toContain("import FillCode from '#lib/templates/FillCode.svelte';");
     expect(page).toContain("const title = 'Rellenar';");
     expect(page).toContain("const codeLang = 'js';");
     expect(page).toContain('const codeBlock = `const n = $numero$;`;');

@@ -1,22 +1,25 @@
 <script>
   import { onMount } from 'svelte';
-  import { sanitize } from '$lib/services/sanitize.js';
-  import { decodeHtmlEntities, highlightCode, waitForPrism } from '$lib/services/prism.js';
-  import { base } from '$app/paths';
+  import { sanitize } from '#lib/services/sanitize.js';
+  import { decodeHtmlEntities, highlightCode, waitForPrism } from '#lib/services/prism.js';
+  import { base } from '#lib/services/paths.js';
 
-  import '$lib/third/prism/prism.css';
-  import '$lib/third/prism/prism.js';
+  import '#lib/third/prism/prism.css';
+  import '#lib/third/prism/prism.js';
 
-  export let showLines = true;
-  export let codeLang = 'hcl';
-  export let codeBlock = ``;
-  export let icon = 'list';
-  export let route;
-  export let name;
+  let {
+    showLines = true,
+    codeLang = 'hcl',
+    codeBlock = ``,
+    icon = 'list',
+    route,
+    name,
+    children
+  } = $props();
 
-  let data;
-  let prismBlock = '';
-  let isReady = false;
+  let data = $state();
+  let prismBlock = $state('');
+  let isReady = $state(false);
   async function render(code) {
     await waitForPrism();
     prismBlock = highlightCode(code, { codeLang, showLines });
@@ -31,12 +34,13 @@
       return;
     }
 
-    if ($$slots.default) {
+    if (children) {
       const interval = setInterval(async () => {
         if (data?.innerHTML?.trim()) {
           const raw = data.innerHTML
             .replace(/^<div[^>]*>/, '')
             .replace(/<\/div>$/, '')
+            .replaceAll('<!---->', '')
             .trim();
           const decoded = decodeHtmlEntities(raw);
           await render(decoded);
@@ -47,13 +51,13 @@
   });
 </script>
 
-<div class="hidden" bind:this={data}><slot /></div>
+<div class="hidden" bind:this={data}>{@render children?.()}</div>
 
 {#if isReady}
-  <div translate="no" class="mockup-file overflow-x-auto bg-slate-900 rounded-sm mb-2">
+  <div translate="no" class="mockup-file overflow-x-auto bg-slate-900 rounded-xs mb-2">
     {#if name || (route && route.length > 0)}
       <div
-        class="bg-slate-950 text-slate-100 flex items-center px-4 py-2 border-t-2 border-amber-500 rounded-t-sm"
+        class="bg-slate-950 text-slate-100 flex items-center px-4 py-2 border-t-2 border-amber-500 rounded-t-xs"
       >
         <img class="h-4 mr-2" alt="Icono de {icon}" src="{base}/icons/{icon}.svg" />
         <span class="text-cyan-300 text-sm font-semibold">{name || 'file'}</span>
@@ -94,8 +98,8 @@
   pre {
     background-color: #1b1825;
     white-space: pre;
+    padding: 0.5rem 1rem;
     margin: 0 0 10 0;
-    overflow-x: auto;
   }
 
   pre code {
@@ -105,32 +109,32 @@
     font-size: 0.875rem;
     line-height: 1.25rem;
     display: block;
-    margin-bottom: 10px;
   }
 
   :global(.line) {
-    padding-left: 1rem;
-    position: relative;
+    display: flex;
+    align-items: flex-start;
   }
 
-  :global(.line)::before {
-    content: attr(data-line-number);
+  :global(.line-number) {
     position: sticky;
     left: 0;
-    width: 2rem;
-    display: inline-block;
-    text-align: right;
+    flex: 0 0 2.25rem;
+    width: 2.25rem;
     padding-right: 0.5rem;
+    box-sizing: border-box;
+    text-align: right;
     background-color: #1b1825;
-    margin-left: -2rem;
     color: #999;
     user-select: none;
     font-variant-numeric: tabular-nums;
     z-index: 1;
   }
 
-  :global(.line > span:first-child) {
-    margin-left: 1rem;
+  :global(.line-content) {
+    flex: 1;
+    min-width: max-content;
+    padding-left: 0.5rem;
   }
 
   .breadcrumbs ul {

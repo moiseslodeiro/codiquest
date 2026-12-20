@@ -1,9 +1,9 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
 </script>
 
 <Page>
@@ -14,8 +14,8 @@
   <!-- prettier-ignore -->
   <Code codeLang="js">
 &lt;script&gt;
-import File from '$lib/components/File.svelte';
-import Page from '$lib/templates/Page.svelte';
+import File from '#lib/components/File.svelte';
+import Page from '#lib/templates/Page.svelte';
 const codeBlock = `export let moduleInfo = &#123;
   title: 'Instalando Codiquest',
   shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
@@ -63,10 +63,10 @@ export const levels = [
 ];
 </File>
   <blockquote>
-    <Message type="NOTE"
-      >Aunque suene repetitivo, no hay que olvidar escapar las llaves (`&#123;&#125;` y `&#125;`) y
-      los símbolos de menor/mayor que (`&lt;` y `&gt;`).</Message
-    >
+    <Message type="NOTE">
+      Aunque suene repetitivo, no hay que olvidar escapar las llaves (`&#123;&#125;` y `&#125;`) y
+      los símbolos de menor/mayor que (`&lt;` y `&gt;`).
+    </Message>
   </blockquote>
   <h2>Atributos</h2>
   <ul>

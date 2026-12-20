@@ -1,15 +1,15 @@
 <script>
-  import Error from '$lib/components/Error.svelte';
-  import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
-  import { page } from '$app/stores';
-  import { findLevelIndexBySlug } from '$lib/domain/navigation.js';
-  import { loadModule, loadPageComponent } from '$lib/services/modules.js';
+  import Error from '#lib/components/Error.svelte';
+  import BreadCrumbs from '#lib/components/BreadCrumbs.svelte';
+  import { page } from '$app/state';
+  import { findLevelIndexBySlug } from '#lib/domain/navigation.js';
+  import { loadModule, loadPageComponent } from '#lib/services/modules.js';
 
-  export let tech = $page.params.path;
-  export let levelParam = $page.params.pageid;
-  export let subpage = $page.params.subpage;
+  const tech = page.params.path;
+  const levelParam = page.params.pageid;
+  const subpage = page.params.subpage;
 
-  let levelIndex = null;
+  let levelIndex = $state(null);
 
   const modulePromise = loadModule(tech).then((mod) => {
     if (!isNaN(levelParam)) {

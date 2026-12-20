@@ -1,36 +1,39 @@
 <script>
-  import { base } from '$app/paths';
+  import { base } from '#lib/services/paths.js';
+  import { resolve } from '$app/paths';
   import { fly } from 'svelte/transition';
   import '../app.css';
-  export let data;
+  let { data, children } = $props();
 
   // Partials
-  import HeaderMessage from '$lib/partials/HeaderMessage.svelte';
-  import SearchBar from '$lib/components/Search.svelte';
+  import HeaderMessage from '#lib/partials/HeaderMessage.svelte';
+  import SearchBar from '#lib/components/Search.svelte';
   import MenuList from '../lib/components/MenuList.svelte';
 
   // Config
   const menuItems = [
-    { href: `${base}/docs`, label: 'Documentación' },
-    { href: `${base}/about`, label: 'Acerca de' }
+    { href: '/docs', label: 'Documentación' },
+    { href: '/about', label: 'Acerca de' }
   ];
 </script>
 
 <nav class="navbar bg-base-100" data-theme="synthwave">
-  <div class="container md:mx-auto max-w-5xl">
-    <div class="flex-1">
-      <a class="btn btn-ghost text-xl" href="{base}/">
+  <div class="container md:mx-auto max-w-5xl flex items-center">
+    <div class="flex flex-1 items-center justify-start">
+      <a class="btn btn-ghost text-xl" href={resolve('/')}>
         <img src="{base}/favicon.png" alt="¡Hola! Soy Codi :-)" width="32" height="32" />
         <span class="max-md:hidden">CodiQuest</span>
         <div class="badge badge-secondary">Beta</div>
       </a>
     </div>
 
-    <div class="flex-1 justify-center">
+    <div class="flex min-w-0 flex-1 items-center justify-center">
       <SearchBar />
     </div>
 
-    <MenuList items={menuItems} />
+    <div class="flex flex-1 items-center justify-end">
+      <MenuList items={menuItems} />
+    </div>
   </div>
 </nav>
 
@@ -43,12 +46,14 @@
       in:fly={{ x: -200, duration: 300, delay: 300 }}
       out:fly={{ duration: 300 }}
     >
-      <slot />
+      {@render children?.()}
     </div>
   {/key}
 </main>
 
-<footer class="footer items-center p-4 bg-neutral text-neutral-content sticky top-[100vh] mt-5">
+<footer
+  class="footer footer-horizontal items-center p-4 bg-neutral text-neutral-content sticky top-[100vh] mt-5"
+>
   <div class="flex items-center justify-between w-full container md:mx-auto max-w-5xl">
     <div class="flex items-center">
       <img src="/img/codi/favicon.webp" alt="It's a me! Codi!" class="h-4 w-4" />
@@ -56,9 +61,12 @@
         Basado en <a
           href="https://github.com/moiseslodeiro/codiquest"
           target="_blank"
-          data-svelte-h="svelte-1nqafas">CodiQuest</a
+          data-svelte-h="svelte-1nqafas"
         >
-        - <a href="/LICENSE" target="_blank" data-svelte-h="svelte-7quxjq">Licencia MIT</a>
+          CodiQuest
+        </a>
+        -
+        <a href={resolve('/LICENSE')} target="_blank" data-svelte-h="svelte-7quxjq">Licencia MIT</a>
       </p>
     </div>
 

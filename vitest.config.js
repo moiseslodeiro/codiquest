@@ -5,12 +5,11 @@ import { fileURLToPath } from 'node:url';
 export default defineConfig({
   plugins: [sveltekit()],
   resolve: {
+    conditions: ['browser'],
     alias: [
       {
-        find: /^svelte$/,
-        replacement: fileURLToPath(
-          new URL('./node_modules/svelte/src/runtime/index.js', import.meta.url)
-        )
+        find: /^prettier$/,
+        replacement: fileURLToPath(new URL('./node_modules/prettier/index.mjs', import.meta.url))
       }
     ]
   },

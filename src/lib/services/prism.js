@@ -38,9 +38,9 @@ export function highlightCode(code, { codeLang = 'hcl', showLines = true, prism 
     return cleanedLines
       .map((line, idx) => {
         const html = highlighter.highlight(line || ' ', lang, codeLang);
-        return `<span class="line" data-line-number="${idx + 1}"><span>${html}</span></span>`;
+        return `<span class="line" data-line-number="${idx + 1}"><span class="line-number">${idx + 1}</span><span class="line-content">${html}</span></span>`;
       })
-      .join('\n');
+      .join('');
   }
   return highlighter.highlight(cleanedLines.join('\n'), lang, codeLang);
 }

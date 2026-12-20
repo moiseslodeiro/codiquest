@@ -1,9 +1,9 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
 </script>
 
 <Page>
@@ -14,8 +14,8 @@
   <!-- prettier-ignore -->
   <File icon="svelte" route="src,modules,dummy,basic" name="helloworld.svelte" codeLang="html">
 &lt;script&gt;
-  import ModalImage from '$lib/components/ModalImage.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import ModalImage from '#lib/components/ModalImage.svelte';
+  import Page from '#lib/templates/Page.svelte';
 &lt;/script&gt;
 &lt;Page&gt;
   &lt;p&gt;Aquí vemos cómo quedaría Codiquest recién instalado 🤭&lt;/p&gt;
@@ -26,10 +26,10 @@
     alignment="center" width="w-1/2" alt="Mi descripcion" modal="false" /&gt;
   </Code>
   <blockquote>
-    <Message type="CAUTION"
-      >El componente no está optimizado, por lo que las imágenes se cargarán a su tamaño original.
-      Evita usar imágenes muy grandes.</Message
-    >
+    <Message type="CAUTION">
+      El componente no está optimizado, por lo que las imágenes se cargarán a su tamaño original.
+      Evita usar imágenes muy grandes.
+    </Message>
   </blockquote>
   <h2>Atributos</h2>
   <ul>
@@ -48,8 +48,10 @@
         href="https://tailwindcss.com/docs/width"
         class="link link-primary external"
         target="_blank"
-        rel="noopener noreferrer">parámetros</a
-      >.
+        rel="noopener noreferrer"
+      >
+        parámetros
+      </a>.
       <ul>
         <li>Ejemplo: <code>w-[500px]</code>, <code>w-1/2</code>, etc.</li>
       </ul>

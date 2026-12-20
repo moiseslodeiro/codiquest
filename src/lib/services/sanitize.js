@@ -53,7 +53,8 @@ const ALLOWED_TAGS = new Set([
 
 const ALLOWED_ATTRIBUTES = {
   a: new Set(['href', 'name', 'target', 'rel', 'class', 'title']),
-  img: new Set(['src', 'alt', 'title', 'width', 'height', 'class'])
+  img: new Set(['src', 'alt', 'title', 'width', 'height', 'class']),
+  span: new Set(['data-line-number'])
 };
 
 const GLOBAL_ATTRIBUTES = new Set(['class', 'id', 'title']);

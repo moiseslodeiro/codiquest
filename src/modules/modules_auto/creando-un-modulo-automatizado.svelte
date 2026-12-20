@@ -1,10 +1,10 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import ModalImage from '$lib/components/ModalImage.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import ModalImage from '#lib/components/ModalImage.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
 </script>
 
 <Page>
@@ -26,12 +26,12 @@
 node tools/module.js &lt;/ruta/entrada.md&gt; [nombre] [público]
 </Code>
   <blockquote>
-    <Message type="TIP"
-      >Aunque no es necesario, sí es recomendable establecer los ficheros markdown en la carpeta
+    <Message type="TIP">
+      Aunque no es necesario, sí es recomendable establecer los ficheros markdown en la carpeta
       `/src/raw` con un formato de `&lt;modulo&gt;.module.md` para si luego quieres usar la
       instalación parcial o ejecutar el comando `pnpm run module:all` lo tengas todo compilado y
-      actualizado de una 😉</Message
-    >
+      actualizado de una 😉
+    </Message>
   </blockquote>
   <p>Siendo los parámetros:</p>
   <ul>
@@ -52,13 +52,13 @@ node tools/module.js &lt;/ruta/entrada.md&gt; [nombre] [público]
     </li>
   </ul>
   <blockquote>
-    <Message type="IMPORTANT"
-      >El _parser_ no es perfecto; he tenido que lidiar con algunas (muchas) excepciones y me he
+    <Message type="IMPORTANT">
+      El _parser_ no es perfecto; he tenido que lidiar con algunas (muchas) excepciones y me he
       encontrado con muchos problemas por el camino. Es un kraken de 1000 cabezas, sin arquitectura
       hexagonal, ni microservicios (what?), ni nada. Pero es mi kraken, y funciona en mayor o menor
       medida. Se pide paciencia y, si algo no funciona, por favor, abre un _issue_ en el
-      repositorio. :-)</Message
-    >
+      repositorio. :-)
+    </Message>
   </blockquote>
   <p>
     Para ponerlo a prueba, vamos a partir de este fragmento de un fichero de ejemplo, sacado
@@ -71,9 +71,9 @@ node tools/module.js &lt;/ruta/entrada.md&gt; [nombre] [público]
     <li>Crea este fichero en <code>src/raw/test.md</code> (o donde quieras, en realidad).</li>
     <li>Copia el contenido de aquí abajo.</li>
     <li>
-      Ejecuta, desde tu directorio de trabajo, <code
-        >node tools/module.js src/raw/test.md ejemplo_auto public</code
-      >.
+      Ejecuta, desde tu directorio de trabajo, <code>
+        node tools/module.js src/raw/test.md ejemplo_auto public
+      </code>.
     </li>
   </ol>
   <!-- prettier-ignore -->
@@ -92,8 +92,8 @@ La primera forma es usar el bloque `Code`, indicando el lenguaje que queramos re
 
 ```js
 &lt;script&gt;
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
 &lt;/script&gt;
 
 &lt;Page&gt;
@@ -163,12 +163,12 @@ export &#123; levels, questions &#125;;
     a ejecutar el comando de convertir (ya sea mediante un <em>workflow</em> de GitHub, de forma
     automatizada o por otra vía), <strong>los cambios se perderán</strong>. El generador también
     crea <code>levels.meta.json</code> y <code>questions.meta.json</code>, que usa
-    <code>svelte.config.js</code> para preparar las rutas de prerender. Tampoco se editan a mano.
+    <code>vite.config.js</code> para preparar las rutas de prerender. Tampoco se editan a mano.
   </p>
   <p>
-    Ahora bien, <em
-      >¿Qué pasa con el fichero <code>ejemplo_auto.js</code> de <code>src/modules</code>?</em
-    >
+    Ahora bien, <em>
+      ¿Qué pasa con el fichero <code>ejemplo_auto.js</code> de <code>src/modules</code>?
+    </em>
     En este caso, el fichero es estático e inmutable (desde el punto de vista del <em>parser</em>)
     una vez que se crea. Lo que implica que ese fichero sí puedes modificarlo a tu antojo para, por
     ejemplo, cambiar los atributos de <code>moduleInfo</code> u organizar los niveles de una forma
@@ -176,25 +176,25 @@ export &#123; levels, questions &#125;;
     😄
   </p>
   <blockquote>
-    <Message type="IMPORTANT"
-      >La herramienta `tools/module.js` solo actualiza el contenido del módulo y el fichero
+    <Message type="IMPORTANT">
+      La herramienta `tools/module.js` solo actualiza el contenido del módulo y el fichero
       `levels.auto.js`, no el `questions.auto.js`. Para eso, ya veremos el equivalente para las
       preguntas. De esta forma, siempre que quieras actualizar el contenido de tu módulo, podrás
-      usar `tools/module.js` como herramienta sin temor a modificar el resto.</Message
-    >
+      usar `tools/module.js` como herramienta sin temor a modificar el resto.
+    </Message>
   </blockquote>
   <hr />
   <h2>A considerar</h2>
   <blockquote>
-    <Message type="CAUTION"
-      >Es **muy** importante que cada sección tenga un **nombre diferente**. Es decir, no es válido
-      tener dos secciones (`#`) con el mismo nombre (por ejemplo, `Variables`).</Message
-    >
+    <Message type="CAUTION">
+      Es **muy** importante que cada sección tenga un **nombre diferente**. Es decir, no es válido
+      tener dos secciones (`#`) con el mismo nombre (por ejemplo, `Variables`).
+    </Message>
   </blockquote>
   <p>
-    ❌ Este ejemplo estaría <strong>mal</strong>, ya que tiene dos apartados con el mismo nombre (<code
-      ># Componentes</code
-    >).
+    ❌ Este ejemplo estaría <strong>mal</strong>, ya que tiene dos apartados con el mismo nombre (<code>
+      # Componentes
+    </code>).
   </p>
   <!-- prettier-ignore -->
   <File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown">

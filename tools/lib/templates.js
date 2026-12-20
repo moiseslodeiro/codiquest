@@ -115,21 +115,24 @@ function renderStyleBlock(rules) {
 export function renderPageFile({ safeHtml, resources }) {
   const imports = [];
   if (/<Alert[\s>]/.test(safeHtml))
-    imports.push("import Alert from '$lib/components/Alert.svelte';");
-  if (/<Code[\s>]/.test(safeHtml)) imports.push("import Code from '$lib/components/Code.svelte';");
+    imports.push("import Alert from '#lib/components/Alert.svelte';");
+  if (/<Code[\s>]/.test(safeHtml)) imports.push("import Code from '#lib/components/Code.svelte';");
   if (/<Message[\s>]/.test(safeHtml)) {
-    imports.push("import Message from '$lib/components/Message.svelte';");
+    imports.push("import Message from '#lib/components/Message.svelte';");
   }
   if (/<ModalImage[\s>]/.test(safeHtml)) {
-    imports.push("import ModalImage from '$lib/components/ModalImage.svelte';");
+    imports.push("import ModalImage from '#lib/components/ModalImage.svelte';");
   }
-  imports.push("import Page from '$lib/templates/Page.svelte';");
-  if (/<File[\s>]/.test(safeHtml)) imports.push("import File from '$lib/components/File.svelte';");
+  imports.push("import Page from '#lib/templates/Page.svelte';");
+  if (/<File[\s>]/.test(safeHtml)) imports.push("import File from '#lib/components/File.svelte';");
   if (/<Browser[\s>]/.test(safeHtml)) {
-    imports.push("import Browser from '$lib/components/Browser.svelte';");
+    imports.push("import Browser from '#lib/components/Browser.svelte';");
   }
   if (safeHtml.includes('{base}')) {
-    imports.push("import { base } from '$app/paths';");
+    imports.push("import { base } from '#lib/services/paths.js';");
+  }
+  if (safeHtml.includes('{resolve(')) {
+    imports.push("import { resolve } from '$app/paths';");
   }
 
   let resourcesDeclaration = '';
@@ -151,9 +154,13 @@ ${styleBlock}`.trim();
 }
 
 export function renderIndexFile({ introBody }) {
-  const introBaseImport = introBody.includes('{base}')
+  const introImports = [];
+  if (introBody.includes('{base}'))
+    introImports.push("import { base } from '#lib/services/paths.js';");
+  if (introBody.includes('{resolve(')) introImports.push("import { resolve } from '$app/paths';");
+  const introBaseImport = introImports.length
     ? `<script>
-  import { base } from '$app/paths';
+  ${introImports.join('\n  ')}
 </script>
 `
     : '';
@@ -173,9 +180,12 @@ ${styleBlock}`.trim();
 }
 
 export function renderFillCodeFile({ title, codeLang, codeBlock, before, after }) {
-  const imports = ["import FillCode from '$lib/templates/FillCode.svelte';"];
+  const imports = ["import FillCode from '#lib/templates/FillCode.svelte';"];
   if (/<Message[\s>]/.test(`${before}\n${after}`)) {
-    imports.push("import Message from '$lib/components/Message.svelte';");
+    imports.push("import Message from '#lib/components/Message.svelte';");
+  }
+  if (`${before}\n${after}`.includes('{resolve(')) {
+    imports.push("import { resolve } from '$app/paths';");
   }
   const used = detectUsedStyles(`${before}\n${after}`);
   const rules = renderListStyles(used);

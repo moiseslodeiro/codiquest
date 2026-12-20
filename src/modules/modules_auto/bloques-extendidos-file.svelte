@@ -1,8 +1,8 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
 </script>
 
 <Page>
@@ -12,13 +12,13 @@
     código, puedes hacerlo con el bloque <code>File</code>.
   </p>
   <blockquote>
-    <Message type="IMPORTANT"
-      >Si, por un casual, quieres utilizar el bloque `File` dentro de otro bloque `File` para
-      mostrar cómo se vería el bloque (_inception_) y debido a incompatibilidades con los _tokens_ a
-      la hora de procesar el fichero Markdown, es necesario escapar las comillas iniciales (`'`).
-      Revisa el fichero `modules_auto.md` de la carpeta `docs` para obtener más información sobre
-      cómo está representado esto. ⬇️</Message
-    >
+    <Message type="IMPORTANT">
+      Si, por un casual, quieres utilizar el bloque `File` dentro de otro bloque `File` para mostrar
+      cómo se vería el bloque (_inception_) y debido a incompatibilidades con los _tokens_ a la hora
+      de procesar el fichero Markdown, es necesario escapar las comillas iniciales (`'`). Revisa el
+      fichero `modules_auto.md` de la carpeta `docs` para obtener más información sobre cómo está
+      representado esto. ⬇️
+    </Message>
   </blockquote>
   <!-- prettier-ignore -->
   <File icon="markdown" route="src" name="test.md" codeLang="md">
@@ -41,10 +41,10 @@ for(let i = 0; i &lt; 10; i++) &#123;
 )
 </File>
   <blockquote>
-    <Message type="NOTE"
-      >Es el bloque más inestable; puede que, si le falta alguno de los parámetros, como `codeLang`,
-      `name`, `route` o `icon`, falle y no se visualice bien.</Message
-    >
+    <Message type="NOTE">
+      Es el bloque más inestable; puede que, si le falta alguno de los parámetros, como `codeLang`,
+      `name`, `route` o `icon`, falle y no se visualice bien.
+    </Message>
   </blockquote>
 </Page>
 

@@ -51,8 +51,8 @@ Ahora, como habíamos comentado, la constante `questions` tendrá un `array` de 
 Vamos a definir tres preguntas: una de tipo `Choose` simple, otra de `Choose` múltiple y otra de rellenar código.
 
 ```File icon="js" name="dummy.js" route="src,modules" codeLang="js"
-import Choose from '$lib/templates/Choose.svelte'; // No te olvides de importar esto.
-import FillCode from '$lib/templates/FillCode.svelte'; // Y esto.
+import Choose from '#lib/templates/Choose.svelte'; // No te olvides de importar esto.
+import FillCode from '#lib/templates/FillCode.svelte'; // Y esto.
 
 export const moduleInfo = {
   title: 'Instalando Codiquest',
@@ -189,8 +189,8 @@ En este caso, queremos introducir un ejercicio de rellenar los huecos del códig
 De forma que nuestro módulo **dummy.js** quedaría así:
 
 ```File icon="js" name="dummy.js" route="src,modules" codeLang="js"
-import Choose from '$lib/templates/Choose.svelte';
-import FillCode from '$lib/templates/FillCode.svelte';
+import Choose from '#lib/templates/Choose.svelte';
+import FillCode from '#lib/templates/FillCode.svelte';
 
 export const moduleInfo = {
   title: 'Instalando Codiquest',
@@ -271,8 +271,8 @@ questions.forEach((_, i) => levels.push({ question: i, title: `Pregunta ${i + 1}
 de forma que quedaría algo así:
 
 ```File icon="js" name="dummy.js" route="src,modules" codeLang="js"
-import Choose from '$lib/templates/Choose.svelte';
-import FillCode from '$lib/templates/FillCode.svelte';
+import Choose from '#lib/templates/Choose.svelte';
+import FillCode from '#lib/templates/FillCode.svelte';
 
 export const moduleInfo = {
   title: 'Instalando Codiquest',

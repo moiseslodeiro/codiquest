@@ -40,51 +40,40 @@ Si todo ha ido bien, deberías ver algo así:
 
 ```bash
 codi@local:~/Workspaces/codiquest$ pnpm install
- WARN  deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
- WARN  8 deprecated subdependencies found: @humanwhocodes/config-array@0.13.0, @humanwhocodes/object-schema@2.0.3, abab@2.0.6, domexception@4.0.0, glob@7.2.3, inflight@1.0.6, rimraf@2.7.1, rimraf@3.0.2
-Packages: +473
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-Progress: resolved 536, reused 473, downloaded 0, added 473, done
+Packages: +397
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 397, reused 397, downloaded 0, added 397, done
 
 dependencies:
 + @rollup/plugin-dynamic-import-vars 2.1.5
 + gh-pages 6.3.0
-+ marked 12.0.2 (16.3.0 is available)
-+ sanitize-html 2.17.0
++ marked 12.0.2
 
 devDependencies:
-+ @sveltejs/adapter-auto 2.1.1 (6.1.0 is available)
-+ @sveltejs/adapter-static 2.0.3 (3.0.9 is available)
-+ @sveltejs/kit 1.30.4 (2.42.1 is available)
-+ @tailwindcss/typography 0.5.16
-+ @testing-library/svelte 5.2.8
-+ autoprefixer 10.4.21
++ @eslint/js 9.39.5
++ @sveltejs/adapter-static 4.0.1
++ @sveltejs/kit 3.5.3
++ @sveltejs/vite-plugin-svelte 7.3.3
++ @tailwindcss/typography 0.5.20
++ @tailwindcss/vite 4.3.5
++ @testing-library/svelte 5.4.2
 + chokidar-cli 3.0.0
 + concurrently 9.2.1
-+ daisyui 4.12.24 (5.1.13 is available)
-+ eslint 8.57.1 (9.35.0 is available) deprecated
-+ eslint-config-prettier 9.1.2 (10.1.8 is available)
-+ eslint-plugin-svelte 2.46.1 (3.12.3 is available)
-+ glob 10.4.5 (11.0.3 is available)
-+ jsdom 22.1.0 (27.0.0 is available)
-+ postcss 8.5.6
-+ preline 2.7.0 (3.2.3 is available)
-+ prettier 3.6.2
-+ prettier-plugin-svelte 3.4.0
-+ svelte 4.2.20 (5.39.2 is available)
-+ svelte-preprocess 5.1.4 (6.0.3 is available)
-+ tailwindcss 3.4.17 (4.1.13 is available)
-+ vite 4.5.14 (7.1.6 is available)
-+ vitest 1.6.1 (3.2.4 is available)
++ daisyui 5.8.3
++ eslint 9.39.5
++ eslint-config-prettier 10.2.0
++ eslint-plugin-svelte 3.24.1
++ glob 10.4.5
++ globals 17.15.0
++ jsdom 31.3.0
++ prettier 3.10.3
++ prettier-plugin-svelte 4.2.0
++ svelte 5.62.0
++ tailwindcss 4.3.5
++ vite 8.4.4
++ vitest 5.1.2
 
-╭ Warning ───────────────────────────────────────────────────────────────────────────────────╮
-│                                                                                            │
-│   Ignored build scripts: @sveltejs/kit, esbuild, svelte-preprocess.                        │
-│   Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.   │
-│                                                                                            │
-╰────────────────────────────────────────────────────────────────────────────────────────────╯
-
-Done in 3.9s using pnpm v10.17.0
+Done in 2.1s using pnpm v10.17.0
 ```
 
 > [!IMPORTANT]
@@ -114,14 +103,10 @@ codi@local:~/Workspaces/codiquest$ pnpm run dev
 [1] [i] NODE_ENV development
 [1]
 [1]
-[1]   VITE v4.5.14  ready in 913 ms
+[1]   VITE v8.4.4  ready in 913 ms
 [1]
 [1]   ➜  Local:   http://localhost:5173/
 [1]   ➜  Network: use --host to expose
-[1]
-[1] 🌼   daisyUI 4.12.24
-[1] ├─ ✔︎ 4 themes added         https://daisyui.com/docs/themes
-[1] ╰─ ❤︎ Support daisyUI project:       https://opencollective.com/daisyui
 
 (...)
 ```
@@ -225,13 +210,15 @@ Dentro de la carpeta `src`, encontraremos en el primer nivel el fichero `app.htm
 También dentro de la carpeta `src` encontrarás el fichero `app.css`, que contiene unos estilos básicos extendidos de `tailwind` con alguna configuración particular. Estos estilos se aplican dentro del fichero `+layout.svelte`.
 
 ```File icon="css" route="src" name="app.css" codeLang="css"
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-@tailwind typography;
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@plugin 'daisyui' {
+  themes: light --default, dark --prefersdark, corporate, synthwave;
+}
 
-:root {
-    --rounded-box: 0.2rem;
+:root,
+[data-theme] {
+  --radius-box: 0.2rem;
 }
 
 a.link.external::after,
@@ -307,13 +294,13 @@ En la cabecera (parte superior de la página), podemos encontrar un pequeño log
 
 ```File icon="html" route="src,routes" name="+layout.svelte" codeLang="html"
 <script>
-  import { base } from '$app/paths';
+  import { base } from '#lib/services/paths.js';
   import { fly } from 'svelte/transition';
   import '../app.css';
   export let data;
 
   // Partials
-  import HeaderMessage from '$lib/partials/HeaderMessage.svelte';
+  import HeaderMessage from '#lib/partials/HeaderMessage.svelte';
 </script>
 
 <nav class="navbar bg-base-100" data-theme="synthwave">
@@ -336,7 +323,7 @@ En la cabecera (parte superior de la página), podemos encontrar un pequeño log
 ```
 
 > [!TIP]
-> Por defecto, el tema que trae precargado Codiquest es `synthwave` de DaisyUI. Puedes modificarlo tanto en el propio fichero `app.html` (a nivel de cabecera) como en el fichero `tailwind.config.js`. Consulta la documentación de DaisyUI para más información.
+> Por defecto, el tema que trae precargado Codiquest es `synthwave` de DaisyUI. Puedes modificarlo tanto en el propio fichero `app.html` (a nivel de cabecera) como en la configuración de DaisyUI en `app.css`. Consulta la documentación de DaisyUI para más información.
 
 ### Animación de entrada
 
@@ -386,7 +373,7 @@ En proyectos de código o sitios web, también se puede usar para mostrar agrade
 <Message icon="codi" iconSize="10" label="Plsss" colorClass="bg-stone-50 border-pink-800 text-lime-950">Por favor, no elimines ni modifiques este pie de página. Ayuda a dar visibilidad y a apoyar el proyecto CodiQuest. 🫶</Message>
 
 ```File icon="html" route="src" name="app.html" codeLang="html"
-<footer class="footer items-center p-4 bg-neutral text-neutral-content sticky top-[100vh] mt-5">
+<footer class="footer footer-horizontal items-center p-4 bg-neutral text-neutral-content sticky top-[100vh] mt-5">
   <div class="flex items-center justify-between w-full container md:mx-auto max-w-5xl">
     <div class="flex items-center">
       <img src="/img/codi/favicon.webp" alt="It's a me! Codi!" class="h-4 w-4" />
@@ -541,7 +528,7 @@ Cuando estés haciendo cambios y subas los `commits` a tu rama:
 ---
 
 1. Es la pestaña de acciones de GitHub. Aquí podemos ver qué acciones automatizadas, flujos de trabajo o _workflows_ hemos llevado a cabo en nuestro repositorio.
-2. Haz clic sobre la acción que quieras visualizar. En este caso, sobre `Process Module Files and Publish`. Esta acción servirá para inspeccionar **todos** los ficheros dentro de `src/raw` con el patrón antes mencionado (en este caso, _<nombre_modulo>.module.md_).
+2. Haz clic sobre la acción que quieras visualizar. En este caso, sobre `Process Module Files and Publish`. Esta acción servirá para inspeccionar **todos** los ficheros dentro de `src/raw` con el patrón antes mencionado (en este caso, `<nombre_modulo>.module.md`).
 3. Por último, selecciona la rama desde la que quieres ejecutar el _workflow_ (por defecto, será `main`, `develop` o aquella donde subieras los cambios).
 
 Esto disparará un flujo que transformará tu contenido de Markdown a formato HTML y publicará una rama `gh-pages` (aunque se puede cambiar el nombre) en tu repositorio. Así, el contenido de la carpeta `build` quedará listo para ser servido más adelante. 😊

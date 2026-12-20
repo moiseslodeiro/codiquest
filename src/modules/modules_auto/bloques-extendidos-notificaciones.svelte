@@ -1,19 +1,21 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import { base } from '$app/paths';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
+  import { resolve } from '$app/paths';
 </script>
 
 <Page>
   <p>
     Aunque ya se explicó en el apartado de <a
-      href="{base}/components/componentes-message"
-      class="link link-primary internal">componentes</a
-    >, los bloques de notificaciones forman parte de la estructura del lenguaje Markdown extendido
-    por GitHub y sirven para mostrar cuadros de diálogo con un mensaje. En este caso, no haremos uso
-    de un bloque HTML, sino que lo pondremos directamente con Markdown.
+      href={resolve('/components/componentes-message')}
+      class="link link-primary internal"
+    >
+      componentes
+    </a>, los bloques de notificaciones forman parte de la estructura del lenguaje Markdown
+    extendido por GitHub y sirven para mostrar cuadros de diálogo con un mensaje. En este caso, no
+    haremos uso de un bloque HTML, sino que lo pondremos directamente con Markdown.
   </p>
   <p>Toma como ejemplo este fichero Markdown:</p>
   <!-- prettier-ignore -->
