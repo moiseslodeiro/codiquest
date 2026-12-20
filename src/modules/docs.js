@@ -1,3 +1,5 @@
+import { questions } from './docs/questions.auto.js';
+
 export const moduleInfo = {
   title: 'Instalación y Documentación',
   shortDescription:
@@ -61,3 +63,5 @@ export const levels = [
     page: 'algo-mas'
   }
 ];
+
+export { questions };

@@ -14,7 +14,7 @@
   let finalQuestionsIds = [];
   onMount(async () => {
     const questions = await loadModule(tech);
-    const questionsWithIds = withRealIds(questions.questions);
+    const questionsWithIds = withRealIds(questions.questions ?? []);
 
     finalQuestions = pickRandomQuestions(questionsWithIds, num);
     finalQuestionsIds = finalQuestions.map((o) => o.realId);

@@ -14,7 +14,7 @@
 </nav>
 
 <div class="dropdown dropdown-end md:hidden">
-  <div tabindex="0" role="button" class="btn btn-ghost rounded-btn">☰</div>
+  <button type="button" class="btn btn-ghost rounded-btn" aria-label="Abrir menú">☰</button>
   <ul
     class="menu dropdown-content bg-base-100 rounded-box z-[1] mt-4 w-52 p-2 shadow"
     aria-label={ariaLabel}

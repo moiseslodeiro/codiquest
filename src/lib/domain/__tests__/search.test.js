@@ -53,6 +53,18 @@ describe('searchModules', () => {
     expect(searchModules(items, 'local')).toEqual([items[1]]);
   });
 
+  it('matches the module name case-insensitively', () => {
+    expect(searchModules(items, 'documentación')).toEqual([items[0], items[1]]);
+  });
+
+  it('matches the page slug case-insensitively', () => {
+    expect(searchModules(items, 'intro')).toEqual([items[2]]);
+  });
+
+  it('matches the module path slug case-insensitively', () => {
+    expect(searchModules(items, 'docs')).toEqual([items[0], items[1]]);
+  });
+
   it('requires every word of a multi-word query to match title or labels', () => {
     expect(searchModules(items, 'crear test')).toEqual([items[2]]);
   });

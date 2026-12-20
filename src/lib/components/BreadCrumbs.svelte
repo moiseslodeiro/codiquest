@@ -5,7 +5,7 @@
 
   export let tech;
   export let title;
-  export let subpage;
+  export let subpage = undefined;
   export let linksTo = '#';
 
   let techIcon = 'list';
@@ -31,13 +31,13 @@
   <ul>
     <li>
       <span class="inline-flex gap-2 items-center">
-        <a href="{base}/">~</a>
+        <a class="inline-flex items-center justify-center min-h-6 min-w-6 px-1" href="{base}/">~</a>
       </span>
     </li>
 
     {#if tech !== undefined}
       <li>
-        <a href="{base}/{tech}">
+        <a class="inline-flex items-center min-h-6 px-1" href="{base}/{tech}">
           <span class="inline-flex gap-2 items-center">
             <img
               src="{base}/icons/{techIcon}.svg"
@@ -54,7 +54,7 @@
 
     {#if title !== undefined}
       <li>
-        <a href={linksTo}>
+        <a class="inline-flex items-center min-h-6 px-1" href={linksTo}>
           <span class="inline-flex gap-2 items-center">
             {@html sanitize(title)
               .split('-')
@@ -70,7 +70,7 @@
 
     {#if subpage !== undefined}
       <li>
-        <a href={linksTo}>
+        <a class="inline-flex items-center min-h-6 px-1" href={linksTo}>
           <span class="inline-flex gap-2 items-center">
             {@html sanitize(subpage)
               .split('-')

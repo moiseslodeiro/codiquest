@@ -62,7 +62,13 @@
       </p>
     </div>
 
-    <a target="_blank" aria-label="Visítanos en X!" href="https://twitter.com/codiquest">
+    <a
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Visítanos en X!"
+      class="inline-flex items-center justify-center min-w-6 min-h-6"
+      href="https://twitter.com/codiquest"
+    >
       <svg alt="Twitter/X" class="h-4 w-4" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
         <path
           fill="currentColor"

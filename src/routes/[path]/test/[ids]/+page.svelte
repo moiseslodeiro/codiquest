@@ -21,7 +21,7 @@
   <span class="loading loading-spinner loading-md m-5"></span>
 {:then module}
   <div class="flex flex-col w-full border-opacity-50">
-    <QuestionTest questions={selectQuestionsByIds(module.questions, ids)} />
+    <QuestionTest questions={selectQuestionsByIds(module.questions ?? [], ids)} />
     <div class="divider">O</div>
     <div class="grid h-20 card bg-base-300 rounded-box place-items-center">
       <a class="btn btn-lg btn-accent btn-block" href="/{tech}/test/random/10"

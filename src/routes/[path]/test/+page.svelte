@@ -27,7 +27,7 @@
 
   onMount(async () => {
     const _tech = await loadModule(tech);
-    questionsNumber = _tech.questions.length;
+    questionsNumber = _tech.questions?.length ?? 0;
   });
 
   function toggleSelectedQuestion(id) {
@@ -41,7 +41,7 @@
 {#await loadModule(tech)}
   <span class="loading loading-spinner loading-md m-5"></span>
 {:then module}
-  <h3 class="font-bold text-lg">Cuestionarios módulo <span class="text-primary">{tech}</span></h3>
+  <h1 class="font-bold text-lg">Cuestionarios módulo <span class="text-primary">{tech}</span></h1>
 
   <article class="mt-2">
     El módulo {tech} dispone de {questionsNumber} preguntas. Puedes personalizar el cuestionario (y compartirlo
@@ -138,7 +138,7 @@
             </tr>
           </thead>
           <tbody>
-            {#each module.questions as question, id}
+            {#each module.questions ?? [] as question, id}
               <tr>
                 <td class="badge badge-secondary badge-outline mt-4">#{id + 1}</td>
                 <td><p class="select-none">{formatQuestionPreview(question.content.text)}</p></td>

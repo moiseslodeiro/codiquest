@@ -2,7 +2,7 @@
   import { base } from '$app/paths';
 </script>
 
-<h1 class="text-2xl mt-2">Hello world!</h1>
+<h1 class="text-2xl mt-2">Aprende con Codi</h1>
 <article class="mt-2 leading-relaxed text-lg">
   <p>
     <strong>¡Hola a tod@s!</strong> ¡Bienvenidos a CodiQuest! Acompaña a Codi en su aprendizaje,

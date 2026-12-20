@@ -64,6 +64,7 @@
 {#await modulePromise}
   <span class="loading loading-spinner loading-md m-5"></span>
 {:then data}
+  <h1 class="sr-only">{data.title || tech}</h1>
   {#if data.componentToRender}
     <BreadCrumbs {tech} title={data.title} />
     <svelte:component this={data.componentToRender} {...data.module?.levels?.[data.levelIndex]} />

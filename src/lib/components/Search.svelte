@@ -99,6 +99,7 @@
       type="text"
       class="grow"
       placeholder="Buscar…"
+      aria-label="Buscar"
       bind:value={searchTerm}
       on:focus={() => (dropdownOpen = !!searchTerm.trim())}
     />
@@ -168,7 +169,7 @@
     transform: translateX(-50%);
     width: 95vw;
     max-width: 600px;
-    height: 45vh; /* estándar: 50% de altura */
+    max-height: 45vh;
     border-radius: 0.75rem;
     margin: 0;
     overflow: hidden;
@@ -178,10 +179,15 @@
   >
     <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
     <!-- Stops click propagation from the modal content to the backdrop -->
-    <form method="dialog" class="modal-box flex flex-col p-4 h-full" on:click|stopPropagation>
+    <form
+      method="dialog"
+      class="modal-box flex flex-col p-4 max-h-full min-h-0"
+      on:click|stopPropagation
+    >
       <button
         type="button"
         class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+        aria-label="Cerrar búsqueda"
         on:click={closeSearchModal}
       >
         ✕
@@ -195,6 +201,7 @@
           type="text"
           class="grow"
           placeholder="Buscar…"
+          aria-label="Buscar"
           bind:value={searchTerm}
           on:input={() => (dropdownOpen = true)}
           autocomplete="off"
