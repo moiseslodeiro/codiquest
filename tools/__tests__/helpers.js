@@ -26,6 +26,7 @@ export function createSandbox() {
     recursive: true,
     filter: (source) => !source.includes('__tests__')
   });
+  cpSync(join(repoRoot, '.prettierrc'), join(root, '.prettierrc'));
   symlinkSync(join(repoRoot, 'node_modules'), join(root, 'node_modules'), 'dir');
 
   return {

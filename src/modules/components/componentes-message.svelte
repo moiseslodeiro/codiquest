@@ -1,17 +1,13 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Alert from '$lib/components/Alert.svelte';
   import Code from '$lib/components/Code.svelte';
   import Message from '$lib/components/Message.svelte';
-  import ModalImage from '$lib/components/ModalImage.svelte';
   import Page from '$lib/templates/Page.svelte';
   import File from '$lib/components/File.svelte';
-  import Browser from '$lib/components/Browser.svelte';
-  import { base } from '$app/paths';
 </script>
 
-<Page
-  ><p>
+<Page>
+  <p>
     El componente <code>Message</code>, o en su equivalencia al Markdown
     <a
       href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts"
@@ -37,24 +33,12 @@
   </File>
   <p>El resultado, al ser procesado, sería:</p>
   <hr />
-  <Browser
-    ><p>¡Ahora veremos cómo funcionan estos mensajes!</p>
-    <blockquote>
-      <Message type="TIP">Este es un mensaje de tipo TIP</Message>
-    </blockquote>
-    <blockquote>
-      <Message type="NOTE">Este es un mensaje de tipo NOTE</Message>
-    </blockquote>
-    <blockquote>
-      <Message type="IMPORTANT">Este es un mensaje de tipo IMPORTANT</Message>
-    </blockquote>
-    <blockquote>
-      <Message type="WARNING">Este es un mensaje de tipo WARNING</Message>
-    </blockquote>
-    <blockquote>
-      <Message type="CAUTION">Este es un mensaje de tipo CAUTION</Message>
-    </blockquote></Browser
-  >
+  <Code codeLang="Browser">
+    ¡Ahora veremos cómo funcionan estos mensajes! &gt; [!TIP] &gt; Este es un mensaje de tipo TIP
+    &gt; [!NOTE] &gt; Este es un mensaje de tipo NOTE &gt; [!IMPORTANT] &gt; Este es un mensaje de
+    tipo IMPORTANT &gt; [!WARNING] &gt; Este es un mensaje de tipo WARNING &gt; [!CAUTION] &gt; Este
+    es un mensaje de tipo CAUTION
+  </Code>
   <p>
     Cabe destacar que estos componentes, tal y como se mencionó, son compatibles con el Markdown de
     GitHub y su diseño es muy similar, por lo que no habrá problemas a la hora de utilizarlos en tu
@@ -65,15 +49,14 @@
     de la siguiente manera
   </p>
   <Code codeLang="html">
+    &lt;Message icon="quote" label="Cita" colorClass="bg-amber-100 border-amber-900 text-amber-950"
+    &gt;Un libro es un sueño que tienes en tus manos - Neil Gaiman&lt;/Message &gt;
+  </Code>
+  <p>Cuyo resultado sería</p>
+  <Code codeLang="Browser">
     &lt;Message icon="quote" label="Cita" colorClass="bg-amber-100 border-amber-900
     text-amber-950"&gt;Un libro es un sueño que tienes en tus manos - Neil Gaiman&lt;/Message&gt;
   </Code>
-  <p>Cuyo resultado sería</p>
-  <Browser
-    ><Message icon="quote" label="Cita" colorClass="bg-amber-100 border-amber-900 text-amber-950"
-      >Un libro es un sueño que tienes en tus manos - Neil Gaiman</Message
-    ><br /></Browser
-  >
   <blockquote>
     <Message type="CAUTION"
       >A pesar de ser un contenido estático y no recibir input por parte de los usuarios, estamos
@@ -107,20 +90,10 @@
 </Page>
 
 <style>
-  ul,
-  ol {
+  ul {
     padding-left: 1.5rem;
     margin-left: 0;
     margin-bottom: 10px;
-  }
-
-  ul > li,
-  ol > li {
-    #list-style-position: inside;
-  }
-
-  ol > li {
-    list-style-type: decimal-leading-zero;
   }
 
   ul {
@@ -131,16 +104,6 @@
   ul ul {
     padding-left: 1.25rem;
     list-style-type: circle;
-  }
-
-  ul ul ul {
-    padding-left: 1.25rem;
-    list-style-type: square;
-  }
-
-  ul ul ul ul {
-    padding-left: 1.25rem;
-    list-style-type: disc;
   }
 
   hr {

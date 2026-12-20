@@ -125,7 +125,7 @@ reales están en el contenido y en el build:
 5. Lógica de cuestionarios fuera de las plantillas: puntuación, tiempo y selección de
    preguntas como funciones puras.
 6. Higiene del generador: importar solo los componentes usados, compartir estilos y
-   formatear la salida para retirar los overrides de ESLint.
+   formatear la salida para retirar los overrides de ESLint (hecho).
 7. Aplicar `unslop-anything` al refactorizar componentes de UI, sin mezclar cambios
    visuales con cambios estructurales.
 8. Seguridad: sustituir el sanitizado por regex por `sanitize-html` con lista blanca y

@@ -52,19 +52,19 @@ const x = $valor$;
     expect(output).toContain('// | •⩊• | < codiquest importer!');
     expect(output).toContain("import Choose from '$lib/templates/Choose.svelte';");
     expect(output).toContain("import FillCode from '$lib/templates/FillCode.svelte';");
-    expect(output).toContain(
-      'export const moduleInfo = { "title":"Título del módulo","shortDescription":"","image":"","icon":"list.svg","public":false,"linksTo":"" };'
-    );
+    expect(output).toContain('export const moduleInfo = {');
+    expect(output).toContain("title: 'Título del módulo',");
+    expect(output).toContain("icon: 'list.svg',");
     expect(output).toContain('export const levels = [{}];');
     expect(output).toContain('type: Choose,');
-    expect(output).toContain('text: "¿Pregunta de opción?",');
-    expect(output).toContain('text: "Correcta",\n          correct: true');
-    expect(output).toContain('text: "Incorrecta",\n          correct: false');
+    expect(output).toContain("text: '¿Pregunta de opción?',");
+    expect(output).toContain("text: 'Correcta',\n          correct: true");
+    expect(output).toContain("text: 'Incorrecta',\n          correct: false");
     expect(output).toContain('type: FillCode,');
-    expect(output).toContain('title: "Descripción",');
-    expect(output).toContain('text: "Rellena el código",');
-    expect(output).toContain('codeBlock: "const x = $valor$;",');
-    expect(output).toContain('codeLang: "js",');
+    expect(output).toContain("title: 'Descripción',");
+    expect(output).toContain("text: 'Rellena el código',");
+    expect(output).toContain("codeBlock: 'const x = $valor$;',");
+    expect(output).toContain("codeLang: 'js',");
   });
 
   it('creates the main module file, empty levels.auto.js and questions.auto.js for a converted module', () => {

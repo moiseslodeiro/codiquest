@@ -1,14 +1,9 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Alert from '$lib/components/Alert.svelte';
   import Code from '$lib/components/Code.svelte';
   import Message from '$lib/components/Message.svelte';
   import ModalImage from '$lib/components/ModalImage.svelte';
   import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import Browser from '$lib/components/Browser.svelte';
-  import { base } from '$app/paths';
-
   const resources = [
     {
       title: 'Configurar un dominio personalizado para tu sitio de Páginas de GitHub',
@@ -21,8 +16,8 @@
   ];
 </script>
 
-<Page {resources}
-  ><p>
+<Page {resources}>
+  <p>
     ¡Nos adentramos en la recta final! 🥳 Vamos a ver qué consideraciones debemos tener para poder
     publicar nuestra página en GitHub Pages.
   </p>
@@ -204,20 +199,10 @@
 </Page>
 
 <style>
-  ul,
-  ol {
+  ul {
     padding-left: 1.5rem;
     margin-left: 0;
     margin-bottom: 10px;
-  }
-
-  ul > li,
-  ol > li {
-    #list-style-position: inside;
-  }
-
-  ol > li {
-    list-style-type: decimal-leading-zero;
   }
 
   ul {
@@ -233,16 +218,6 @@
   ul ul ul {
     padding-left: 1.25rem;
     list-style-type: square;
-  }
-
-  ul ul ul ul {
-    padding-left: 1.25rem;
-    list-style-type: disc;
-  }
-
-  hr {
-    margin: 10px 0 10px 0;
-    clear: both;
   }
 
   code {

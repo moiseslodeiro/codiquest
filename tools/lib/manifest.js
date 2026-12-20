@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { formatGenerated } from './format.js';
 
 const LEVELS_META_FILE = 'levels.meta.json';
 const QUESTIONS_META_FILE = 'questions.meta.json';
@@ -12,16 +13,14 @@ export function questionsMetaContent(count) {
   return JSON.stringify({ count }, null, 2) + '\n';
 }
 
-export function writeLevelsMeta(moduleFolder, levels) {
-  fs.writeFileSync(path.join(moduleFolder, LEVELS_META_FILE), levelsMetaContent(levels), 'utf-8');
+export async function writeLevelsMeta(moduleFolder, levels) {
+  const file = path.join(moduleFolder, LEVELS_META_FILE);
+  fs.writeFileSync(file, await formatGenerated(file, levelsMetaContent(levels)), 'utf-8');
 }
 
-export function writeQuestionsMeta(moduleFolder, count) {
-  fs.writeFileSync(
-    path.join(moduleFolder, QUESTIONS_META_FILE),
-    questionsMetaContent(count),
-    'utf-8'
-  );
+export async function writeQuestionsMeta(moduleFolder, count) {
+  const file = path.join(moduleFolder, QUESTIONS_META_FILE);
+  fs.writeFileSync(file, await formatGenerated(file, questionsMetaContent(count)), 'utf-8');
 }
 
 export function readLevelsMeta(moduleFolder) {

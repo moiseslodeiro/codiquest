@@ -1,17 +1,14 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Alert from '$lib/components/Alert.svelte';
   import Code from '$lib/components/Code.svelte';
   import Message from '$lib/components/Message.svelte';
   import ModalImage from '$lib/components/ModalImage.svelte';
   import Page from '$lib/templates/Page.svelte';
   import File from '$lib/components/File.svelte';
-  import Browser from '$lib/components/Browser.svelte';
-  import { base } from '$app/paths';
 </script>
 
-<Page
-  ><p>
+<Page>
+  <p>
     Ahora que hemos repasado qué es el formato Markdown y algunas de sus propiedades, vamos a hacer
     una prueba de conversión de <code>.md</code> a módulo. Dentro del entorno de Codiquest, existe
     una herramienta (un <em>parser</em>) de Markdown que se encarga de:
@@ -50,10 +47,10 @@
   </ul>
   <blockquote>
     <Message type="IMPORTANT"
-      >El *parser* no es perfecto; he tenido que lidiar con algunas (muchas) excepciones y me he
+      >El _parser_ no es perfecto; he tenido que lidiar con algunas (muchas) excepciones y me he
       encontrado con muchos problemas por el camino. Es un kraken de 1000 cabezas, sin arquitectura
       hexagonal, ni microservicios (what?), ni nada. Pero es mi kraken, y funciona en mayor o menor
-      medida. Se pide paciencia y, si algo no funciona, por favor, abre un *issue* en el
+      medida. Se pide paciencia y, si algo no funciona, por favor, abre un _issue_ en el
       repositorio. :-)</Message
     >
   </blockquote>
@@ -121,7 +118,7 @@
   <Code codeLang="js">
     export const moduleInfo = &#123; title: 'Ejemplo_auto', shortDescription: 'Welcome to my
     ejemplo_auto module!', public: true, linksTo: 'ejemplo_auto', image: 'codibg.webp', tags:
-    ["ejemplo_auto"], isNew: true &#125;; import &#123; levels &#125; from
+    ['ejemplo_auto'], isNew: true &#125;; import &#123; levels &#125; from
     './ejemplo_auto/levels.auto.js'; // &lt;-- Aquí importamos los niveles import &#123; questions
     &#125; from './ejemplo_auto/questions.auto.js'; // &lt;-- Aquí importamos las preguntas export
     &#123; levels, questions &#125;;
@@ -164,43 +161,20 @@
       ># Componentes</code
     >).
   </p>
-  <File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown">
-    # Componentes Codiquest se planteó, en sus inicios, como una herramienta para enseñar
-    programación de forma dinámica y divertida. El primer módulo que se creó fue el de `Code`
-    (código), para poder ilustrar ejemplos en cualquier lenguaje. Vamos a ir paso a paso por los que
-    están disponibles actualmente, con ejemplos breves. # Componentes - Code Para hacer uso del
-    elemento `Code`, podemos importarlo directamente desde la carpeta de componentes y hacer uso del
-    componente de diferentes maneras, tal y como podemos ver a continuación: # Componentes (...)
-  </File>
-  <h2>Labels automáticas</h2>
-  <p>
-    Cuando los títulos contienen <code>::</code> (al final), seguidos de etiquetas separadas por
-    comas, como <code>:: a,b,c</code>, los niveles correspondientes de los módulos se generan
-    automáticamente asignando esas palabras como <strong>labels</strong> o
-    <strong>etiquetas</strong>.
-  </p>
-  <p>
-    Esto permite crear niveles con etiquetas vinculadas directamente desde el título, facilitando la
-    organización y búsqueda del contenido de forma automática a partir de esta sintaxis simple e
-    intuitiva.
-  </p>
-  <File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown">
-    # Componentes :: A,B,C En este bloque trataremos los temas A, B y C. No aparecen directamente en
-    el título pero se puede usar el buscador para buscar por las labels A, B o C
-  </File>
+  <File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown"></File>
 </Page>
 
 <style>
-  ul,
-  ol {
+  ul {
     padding-left: 1.5rem;
     margin-left: 0;
     margin-bottom: 10px;
   }
 
-  ul > li,
-  ol > li {
-    #list-style-position: inside;
+  ol {
+    padding-left: 1.5rem;
+    margin-left: 0;
+    margin-bottom: 10px;
   }
 
   ol > li {
@@ -210,21 +184,6 @@
   ul {
     list-style-type: disc;
     margin-bottom: 10px;
-  }
-
-  ul ul {
-    padding-left: 1.25rem;
-    list-style-type: circle;
-  }
-
-  ul ul ul {
-    padding-left: 1.25rem;
-    list-style-type: square;
-  }
-
-  ul ul ul ul {
-    padding-left: 1.25rem;
-    list-style-type: disc;
   }
 
   hr {

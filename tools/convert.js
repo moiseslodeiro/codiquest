@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import { parseQuestionFile, renderQuestionsModule } from './lib/questions.js';
 import { writeLevelsMeta, writeQuestionsMeta } from './lib/manifest.js';
 import { renderLevelsFile, renderMainModuleFile } from './lib/templates.js';
+import { formatGenerated } from './lib/format.js';
 
 if (process.argv.length <= 2 || process.argv.length > 4) {
   console.error('Use: node convert.js <input.md>');
@@ -26,8 +27,12 @@ fs.mkdirSync(moduleFolder, { recursive: true });
 
 const parsedQuestions = parseQuestionFile(fs.readFileSync(inputFilePath, 'utf-8'));
 const questionsPath = moduleFolder + '/questions.auto.js';
-fs.writeFileSync(questionsPath, renderQuestionsModule(parsedQuestions), 'utf-8');
-writeQuestionsMeta(moduleFolder, parsedQuestions[0].levels.length);
+fs.writeFileSync(
+  questionsPath,
+  await formatGenerated(questionsPath, renderQuestionsModule(parsedQuestions)),
+  'utf-8'
+);
+await writeQuestionsMeta(moduleFolder, parsedQuestions[0].levels.length);
 
 const mainModulePath = path.join(moduleBaseDir, `${moduleName}.js`);
 if (!fs.existsSync(mainModulePath)) {
@@ -36,13 +41,13 @@ if (!fs.existsSync(mainModulePath)) {
     isPublic: args[2] === 'public'
   });
 
-  fs.writeFileSync(mainModulePath, moduleJsContent, 'utf-8');
+  fs.writeFileSync(mainModulePath, await formatGenerated(mainModulePath, moduleJsContent), 'utf-8');
 }
 
 const levelsPath = path.join(moduleFolder, 'levels.auto.js');
 if (!fs.existsSync(levelsPath)) {
-  fs.writeFileSync(levelsPath, renderLevelsFile([]), 'utf-8');
-  writeLevelsMeta(moduleFolder, []);
+  fs.writeFileSync(levelsPath, await formatGenerated(levelsPath, renderLevelsFile([])), 'utf-8');
+  await writeLevelsMeta(moduleFolder, []);
 } else {
   console.info(
     `[+] File ` +

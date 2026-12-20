@@ -30,19 +30,19 @@ describe('manifest metadata', () => {
     expect(questionsMetaContent(3)).toBe('{\n  "count": 3\n}\n');
   });
 
-  it('writes and reads levels metadata for a module folder', () => {
+  it('writes and reads levels metadata for a module folder', async () => {
     folder = mkdtempSync(join(tmpdir(), 'codiquest-meta-'));
     const levels = [{ page: 'index' }];
 
-    writeLevelsMeta(folder, levels);
+    await writeLevelsMeta(folder, levels);
 
     expect(readLevelsMeta(folder)).toEqual(levels);
   });
 
-  it('writes and reads questions metadata for a module folder', () => {
+  it('writes and reads questions metadata for a module folder', async () => {
     folder = mkdtempSync(join(tmpdir(), 'codiquest-meta-'));
 
-    writeQuestionsMeta(folder, 2);
+    await writeQuestionsMeta(folder, 2);
 
     expect(readQuestionsMeta(folder)).toBe(2);
   });

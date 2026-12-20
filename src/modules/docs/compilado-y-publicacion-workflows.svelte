@@ -1,14 +1,8 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Alert from '$lib/components/Alert.svelte';
-  import Code from '$lib/components/Code.svelte';
   import Message from '$lib/components/Message.svelte';
   import ModalImage from '$lib/components/ModalImage.svelte';
   import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import Browser from '$lib/components/Browser.svelte';
-  import { base } from '$app/paths';
-
   const resources = [
     {
       title: 'Límites de ejecución',
@@ -17,8 +11,8 @@
   ];
 </script>
 
-<Page {resources}
-  ><p>
+<Page {resources}>
+  <p>
     Este apartado solo es válido si utilizas GitHub (porque aún no he tenido tiempo de meterme con
     los ficheros para otras plataformas, como <code>Gitlab</code>).
   </p>
@@ -32,7 +26,7 @@
   </p>
   <blockquote>
     <Message type="NOTE"
-      >Para que te hagas una idea, el *workflow* que he preparado no debería tardar más de 1 minuto
+      >Para que te hagas una idea, el _workflow_ que he preparado no debería tardar más de 1 minuto
       en ejecutarse (aproximadamente).</Message
     >
   </blockquote>
@@ -110,16 +104,16 @@
 </Page>
 
 <style>
-  ul,
-  ol {
+  ul {
     padding-left: 1.5rem;
     margin-left: 0;
     margin-bottom: 10px;
   }
 
-  ul > li,
-  ol > li {
-    #list-style-position: inside;
+  ol {
+    padding-left: 1.5rem;
+    margin-left: 0;
+    margin-bottom: 10px;
   }
 
   ol > li {
@@ -129,21 +123,6 @@
   ul {
     list-style-type: disc;
     margin-bottom: 10px;
-  }
-
-  ul ul {
-    padding-left: 1.25rem;
-    list-style-type: circle;
-  }
-
-  ul ul ul {
-    padding-left: 1.25rem;
-    list-style-type: square;
-  }
-
-  ul ul ul ul {
-    padding-left: 1.25rem;
-    list-style-type: disc;
   }
 
   hr {

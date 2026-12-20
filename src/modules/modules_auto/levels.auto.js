@@ -15,8 +15,33 @@ export const levels = [
     labels: []
   },
   {
+    page: 'componentes',
+    title: 'Componentes',
+    labels: []
+  },
+  {
+    page: 'componentes-code',
+    title: 'Componentes - Code',
+    labels: []
+  },
+  {
+    page: 'componentes',
+    title: 'Componentes',
+    labels: []
+  },
+  {
+    page: 'componentes',
+    title: 'Componentes',
+    labels: ['A', 'B', 'C']
+  },
+  {
     page: 'recursos',
     title: 'Recursos',
+    labels: []
+  },
+  {
+    page: 'bloque-principal',
+    title: 'Bloque principal',
     labels: []
   },
   {
@@ -42,6 +67,11 @@ export const levels = [
   {
     page: 'automatizacion-de-preguntas',
     title: 'Automatización de preguntas',
+    labels: []
+  },
+  {
+    page: 'demo-test',
+    title: 'Demo test',
     labels: []
   },
   {

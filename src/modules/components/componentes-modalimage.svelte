@@ -1,17 +1,13 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Alert from '$lib/components/Alert.svelte';
   import Code from '$lib/components/Code.svelte';
   import Message from '$lib/components/Message.svelte';
-  import ModalImage from '$lib/components/ModalImage.svelte';
   import Page from '$lib/templates/Page.svelte';
   import File from '$lib/components/File.svelte';
-  import Browser from '$lib/components/Browser.svelte';
-  import { base } from '$app/paths';
 </script>
 
-<Page
-  ><p>
+<Page>
+  <p>
     El componente <code>ModalImage</code> sirve para mostrar una imagen que, al hacer clic sobre ella,
     se abrirá en un tamaño superior (modal).
   </p>
@@ -20,15 +16,10 @@
     '$lib/templates/Page.svelte'; &lt;/script&gt; &lt;Page&gt; &lt;p&gt;Aquí vemos cómo quedaría
     Codiquest recién instalado 🤭&lt;/p&gt; &lt;ModalImage src="img/install/01.png" alt="Mi
     descripcion" modal="true" /&gt; &lt;/Page&gt;
-  </File><Browser
-    >Aquí vemos cómo quedaría Codiquest recién instalado 🤭<br /><ModalImage
-      src="img/install/03.png"
-      alignment="center"
-      width="w-1/2"
-      alt="Mi descripcion"
-      modal="false"
-    /><br /></Browser
-  >
+  </File><Code codeLang="Browser">
+    Aquí vemos cómo quedaría Codiquest recién instalado 🤭 &lt;ModalImage src="img/install/03.png"
+    alignment="center" width="w-1/2" alt="Mi descripcion" modal="false" /&gt;
+  </Code>
   <blockquote>
     <Message type="CAUTION"
       >El componente no está optimizado, por lo que las imágenes se cargarán a su tamaño original.
@@ -70,20 +61,10 @@
 </Page>
 
 <style>
-  ul,
-  ol {
+  ul {
     padding-left: 1.5rem;
     margin-left: 0;
     margin-bottom: 10px;
-  }
-
-  ul > li,
-  ol > li {
-    #list-style-position: inside;
-  }
-
-  ol > li {
-    list-style-type: decimal-leading-zero;
   }
 
   ul {
@@ -94,21 +75,6 @@
   ul ul {
     padding-left: 1.25rem;
     list-style-type: circle;
-  }
-
-  ul ul ul {
-    padding-left: 1.25rem;
-    list-style-type: square;
-  }
-
-  ul ul ul ul {
-    padding-left: 1.25rem;
-    list-style-type: disc;
-  }
-
-  hr {
-    margin: 10px 0 10px 0;
-    clear: both;
   }
 
   code {

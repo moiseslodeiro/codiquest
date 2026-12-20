@@ -1,4 +1,5 @@
 import { marked } from 'marked';
+import { renderFillCodeFile } from './templates.js';
 
 export function parseBrowserBlocks(content) {
   return content.replace(/````[ \t]*Browser[^\n]*\n([\s\S]*?)````/g, (_, inner) => {
@@ -117,80 +118,7 @@ export function parseFillCodeBlock(content, title) {
   const before = marked.parse(parseImagesToModal(parseMessageBlocks(rawBefore.trim()))).trim();
   const after = marked.parse(parseImagesToModal(parseMessageBlocks(rawAfter.trim()))).trim();
 
-  return `
-<!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
-<script>
-  import FillCode from '$lib/templates/FillCode.svelte';
-  import Message from '$lib/components/Message.svelte';
-
-  const title = ${JSON.stringify(title)};
-  const codeLang = ${JSON.stringify(codeLang)};
-  const shuffle = true;
-  const codeBlock = \`${codeBlock.replace(/`/g, '\\`')}\`;
-  const before = \`${before}\`;
-  const after = \`${after}\`;
-</script>
-
-${before}
-<FillCode {codeLang} {codeBlock} {shuffle} {after} />
-<style>
-ul,
-ol {
-  padding-left: 1.5rem;
-  margin-left: 0;
-  margin-bottom: 10px;
-}
-
-ul > li,
-ol > li {
-  #list-style-position: inside;
-}
-
-ol > li {
-  list-style-type: decimal-leading-zero;
-}
-
-ul {
-  list-style-type: disc;
-  margin-bottom: 10px;
-}
-
-ul ul {
-  padding-left: 1.25rem;
-  list-style-type: circle;
-}
-
-ul ul ul {
-  padding-left: 1.25rem;
-  list-style-type: square;
-}
-
-ul ul ul ul {
-  padding-left: 1.25rem;
-  list-style-type: disc;
-}
-
-hr {
-  margin: 10px 0 10px 0;
-  clear: both;
-}
-
-code {
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 0.9rem;
-  background-color: #f5f5f5;
-  padding: 0.2rem 0.4rem;
-  border-radius: 4px;
-}
-
-p {
-  line-height: 1.625;
-  margin-bottom: 0.5rem;
-}
-
-${after}
-</style>
-`.trim();
+  return renderFillCodeFile({ title, codeLang, codeBlock, before, after });
 }
 
 export function extractResourcesSection(markdown) {

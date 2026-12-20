@@ -1,17 +1,13 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Alert from '$lib/components/Alert.svelte';
   import Code from '$lib/components/Code.svelte';
   import Message from '$lib/components/Message.svelte';
   import ModalImage from '$lib/components/ModalImage.svelte';
   import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import Browser from '$lib/components/Browser.svelte';
-  import { base } from '$app/paths';
 </script>
 
-<Page
-  ><p>
+<Page>
+  <p>
     En esta parte de la documentación, veremos los requisitos para poder montar Codiquest en local.
   </p>
   <h2>Prerequisitos</h2>
@@ -59,11 +55,11 @@
   <Code codeLang="bash">cd codiquest npm install -g pnpm pnpm install</Code>
   <p>Si todo ha ido bien, deberías ver algo así:</p>
   <Code codeLang="bash">
-    codi@local:~/Workspaces/codiquest$ pnpm install  WARN  deprecated eslint@8.57.1: This version is
-    no longer supported. Please see https://eslint.org/version-support for other options.  WARN  8
-    deprecated subdependencies found: @humanwhocodes/config-array@0.13.0,
-    @humanwhocodes/object-schema@2.0.3, abab@2.0.6, domexception@4.0.0, glob@7.2.3, inflight@1.0.6,
-    rimraf@2.7.1, rimraf@3.0.2 Packages: +473
+    codi@local:~/Workspaces/codiquest$ pnpm install &#8201;WARN&#8201; deprecated eslint@8.57.1:
+    This version is no longer supported. Please see https://eslint.org/version-support for other
+    options. &#8201;WARN&#8201; 8 deprecated subdependencies found:
+    @humanwhocodes/config-array@0.13.0, @humanwhocodes/object-schema@2.0.3, abab@2.0.6,
+    domexception@4.0.0, glob@7.2.3, inflight@1.0.6, rimraf@2.7.1, rimraf@3.0.2 Packages: +473
     ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     Progress: resolved 536, reused 473, downloaded 0, added 473, done dependencies: +
     @rollup/plugin-dynamic-import-vars 2.1.5 + gh-pages 6.3.0 + marked 12.0.2 (16.3.0 is available)
@@ -163,20 +159,10 @@
 </Page>
 
 <style>
-  ul,
-  ol {
+  ul {
     padding-left: 1.5rem;
     margin-left: 0;
     margin-bottom: 10px;
-  }
-
-  ul > li,
-  ol > li {
-    #list-style-position: inside;
-  }
-
-  ol > li {
-    list-style-type: decimal-leading-zero;
   }
 
   ul {
@@ -187,21 +173,6 @@
   ul ul {
     padding-left: 1.25rem;
     list-style-type: circle;
-  }
-
-  ul ul ul {
-    padding-left: 1.25rem;
-    list-style-type: square;
-  }
-
-  ul ul ul ul {
-    padding-left: 1.25rem;
-    list-style-type: disc;
-  }
-
-  hr {
-    margin: 10px 0 10px 0;
-    clear: both;
   }
 
   code {

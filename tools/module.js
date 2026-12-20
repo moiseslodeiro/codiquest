@@ -17,6 +17,7 @@ import {
   removeResourcesSection
 } from './lib/markdown.js';
 import { configureMarked } from './lib/markdown-renderer.js';
+import { formatGenerated } from './lib/format.js';
 import { writeLevelsMeta, writeQuestionsMeta } from './lib/manifest.js';
 import {
   buildLevelsArray,
@@ -27,6 +28,10 @@ import {
   renderPageFile,
   renderPrerenderPage
 } from './lib/templates.js';
+
+async function writeGenerated(filePath, content) {
+  fs.writeFileSync(filePath, await formatGenerated(filePath, content), 'utf-8');
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -73,7 +78,7 @@ const moduleFolder = path.join(moduleBaseDir, moduleName);
 fs.mkdirSync(moduleFolder, { recursive: true });
 const outputDir = moduleFolder;
 
-contentSections.forEach((section, i) => {
+for (const [i, section] of contentSections.entries()) {
   const raw = section.content.trim();
   const resources = extractResourcesSection(raw);
 
@@ -107,37 +112,39 @@ contentSections.forEach((section, i) => {
       .replaceAll('<p><Browser>', '<Browser><p>')
       .replaceAll('<br>:::_BROWSER:::</p>', '</p></Browser>')
       .replaceAll(/<Browser>(.*)?<\/p>/g, '<Browser><p>$1</p>')
-      .replaceAll('&#123;base&#125;', '{base}');
+      .replaceAll('&#123;base&#125;', '{base}')
+      .replaceAll('\u2009', '&#8201;');
 
     parsed = renderPageFile({ safeHtml, resources });
   }
 
   const outPath = path.join(outputDir, `${section.slug}.svelte`);
-  fs.writeFileSync(outPath, parsed, 'utf-8');
-});
+  await writeGenerated(outPath, parsed);
+}
 
 // index.svelte
 const introRaw = introSection.content.trim();
 const enhancedIntro = parseImagesToModal(parseMessageBlocks(introRaw));
-const parsedIntro = renderIndexFile({ introBody: marked.parse(enhancedIntro).trim() });
+const parsedIntroBody = marked.parse(enhancedIntro).trim().replaceAll('\u2009', '&#8201;');
+const parsedIntro = renderIndexFile({ introBody: parsedIntroBody });
 const indexPath = path.join(outputDir, 'index.svelte');
-fs.writeFileSync(indexPath, parsedIntro, 'utf-8');
+await writeGenerated(indexPath, parsedIntro);
 
 // +page.js
 const prerenderPagePath = path.join(moduleFolder, '+page.js');
-fs.writeFileSync(prerenderPagePath, renderPrerenderPage(), 'utf-8');
+await writeGenerated(prerenderPagePath, renderPrerenderPage());
 
 // levels.auto.js
 const levelsArray = buildLevelsArray(sections);
 const levelsJsPath = path.join(moduleFolder, 'levels.auto.js');
-fs.writeFileSync(levelsJsPath, renderLevelsFile(levelsArray), 'utf-8');
-writeLevelsMeta(moduleFolder, levelsArray);
+await writeGenerated(levelsJsPath, renderLevelsFile(levelsArray));
+await writeLevelsMeta(moduleFolder, levelsArray);
 
 // questions.auto.js
 const questionsJsPath = path.join(moduleFolder, 'questions.auto.js');
 if (!fs.existsSync(questionsJsPath)) {
-  fs.writeFileSync(questionsJsPath, renderEmptyQuestionsFile(), 'utf-8');
-  writeQuestionsMeta(moduleFolder, 0);
+  await writeGenerated(questionsJsPath, renderEmptyQuestionsFile());
+  await writeQuestionsMeta(moduleFolder, 0);
 } else {
   console.info(
     `[+] File ` +
@@ -154,5 +161,5 @@ if (!fs.existsSync(mainModulePath)) {
     headerSuffix: ','
   });
 
-  fs.writeFileSync(mainModulePath, moduleJsContent, 'utf-8');
+  await writeGenerated(mainModulePath, moduleJsContent);
 }
