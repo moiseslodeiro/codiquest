@@ -8,10 +8,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const args = process.argv.slice(2);
-console.log(process.argv)
+console.log(process.argv);
 
 if (args.length === 0) {
-  console.log(`
+  console.log(
+    `
 Codiquest markdown module parser
 
 Usage:
@@ -21,7 +22,8 @@ Example:
   node tools/module.js docs/modules
   node tools/module.js docs/publish publicar
   node tools/module.js docs/publish publicar private
-  `.trim());
+  `.trim()
+  );
   process.exit(0);
 }
 
@@ -33,31 +35,24 @@ if (!fs.existsSync(fullPath)) {
   process.exit(1);
 }
 
-
 // Functions
 function parseBrowserBlocks(content) {
-  return content.replace(
-    /````[ \t]*Browser[^\n]*\n([\s\S]*?)````/g,
-    (_, inner) => {
-      return `:::BROWSER:::\n${inner.trim()}\n:::_BROWSER:::`;
-    }
-  );
+  return content.replace(/````[ \t]*Browser[^\n]*\n([\s\S]*?)````/g, (_, inner) => {
+    return `:::BROWSER:::\n${inner.trim()}\n:::_BROWSER:::`;
+  });
 }
 
 function maskHashesInFileBlocks(content) {
-  return content.replace(
-    /````\s*File\b([^\n]*)\n([\s\S]*?)\n````/g,
-    (match, props, body) => {
-      let maskedBody = body
-        .replaceAll(/^# /gm, ':::FILE_HASH::: ')
-        .replaceAll(/^#{2}/gm, ':::FILE_2HASH::: ')
-        .replaceAll(/^#{3}/gm, ':::FILE_3HASH::: ')
-        .replaceAll(/^#{4}/gm, ':::FILE_4HASH::: ')
-        .replaceAll(/\$/gm, ':::DOLLAR:::')
-        .replaceAll(/!\[/g, ':::FILE_IMG:::');
-      return `\`\`\`\` File${props}\n${maskedBody}\n\`\`\`\``;
-    }
-  );
+  return content.replace(/````\s*File\b([^\n]*)\n([\s\S]*?)\n````/g, (match, props, body) => {
+    let maskedBody = body
+      .replaceAll(/^# /gm, ':::FILE_HASH::: ')
+      .replaceAll(/^#{2}/gm, ':::FILE_2HASH::: ')
+      .replaceAll(/^#{3}/gm, ':::FILE_3HASH::: ')
+      .replaceAll(/^#{4}/gm, ':::FILE_4HASH::: ')
+      .replaceAll(/\$/gm, ':::DOLLAR:::')
+      .replaceAll(/!\[/g, ':::FILE_IMG:::');
+    return `\`\`\`\` File${props}\n${maskedBody}\n\`\`\`\``;
+  });
 }
 
 function slugify(text, maxLength = 100) {
@@ -82,12 +77,12 @@ function parseMessageBlocks(content) {
 function parseImagesToModal(content) {
   const re = /!\[(.*?)\]\(([^)\s]+)\)/g;
   return content.replaceAll(re, (match, alt, rawPath) => {
-    const [srcRaw, query = ""] = rawPath.split("?");
-    const src = srcRaw.replace(/^\/?static\//, "");
+    const [srcRaw, query = ''] = rawPath.split('?');
+    const src = srcRaw.replace(/^\/?static\//, '');
     const params = new URLSearchParams(query);
-    const size = params.get("s") || params.get("size") || "";
-    const align = params.get("align") || "";
-    const modal = params.get("modal") || "false";
+    const size = params.get('s') || params.get('size') || '';
+    const align = params.get('align') || '';
+    const modal = params.get('modal') || 'false';
     return `<ModalImage src="${src}" alignment="${align}" width="${size}" alt="${alt}" modal="${modal}" />`;
   });
 }
@@ -116,13 +111,15 @@ function parseTestBlock(content, index) {
   const lines = content.trim().split('\n').filter(Boolean);
   const [text, ...answerLines] = lines;
   const resources = extractResourcesSection(content);
-  const answers = answerLines.map(line => {
-    const match = line.match(/^\[(x| )\] (.+)/i);
-    if (!match) return null;
-    const correct = match[1].toLowerCase() === 'x';
-    const answerText = match[2].trim();
-    return `{ text: \`${answerText}\`, correct: ${correct} }`;
-  }).filter(Boolean);
+  const answers = answerLines
+    .map((line) => {
+      const match = line.match(/^\[(x| )\] (.+)/i);
+      if (!match) return null;
+      const correct = match[1].toLowerCase() === 'x';
+      const answerText = match[2].trim();
+      return `{ text: \`${answerText}\`, correct: ${correct} }`;
+    })
+    .filter(Boolean);
 
   return `
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
@@ -290,7 +287,7 @@ markdown = maskHashesInFileBlocks(markdown);
 const renderer = new marked.Renderer();
 
 renderer.code = (code, language = '') => {
-  const escapeHtml = str =>
+  const escapeHtml = (str) =>
     str
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -302,7 +299,7 @@ renderer.code = (code, language = '') => {
   if (componentMatch) {
     const [, component, props] = componentMatch;
 
-    const escapeSlotContent = str =>
+    const escapeSlotContent = (str) =>
       str
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -324,14 +321,10 @@ ${escaped}
 };
 
 renderer.link = (href, title, text) => {
-  const escapeHtml = str =>
-    str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+  const escapeHtml = (str) =>
+    str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-  const safeHref = ((href.startsWith('/')) ? '{base}' : '') + escapeHtml(href);
+  const safeHref = (href.startsWith('/') ? '{base}' : '') + escapeHtml(href);
   const safeTitle = title ? ` title="${escapeHtml(title)}"` : '';
   const safeText = escapeHtml(text);
   const url = new URL(href, 'https://codiquest.com'); // fallback url
@@ -356,7 +349,7 @@ renderer.link = (href, title, text) => {
   } else if (hostname.includes('codiquest.com') || hostname.startsWith('/')) {
     domainClass = 'internal';
   } else {
-    console.log(hostname)
+    console.log(hostname);
   }
 
   const rel = /^https?:/.test(href) ? ' rel="noopener noreferrer"' : '';
@@ -364,7 +357,6 @@ renderer.link = (href, title, text) => {
 
   return `<a href="${safeHref}" class="link link-primary ${domainClass}"${safeTitle}${target}${rel}>${safeText}</a>`;
 };
-
 
 marked.setOptions({ gfm: true, breaks: true, renderer });
 
@@ -464,8 +456,12 @@ contentSections.forEach((section, i) => {
   } else if (isFillCodeBlock(raw)) {
     parsed = parseFillCodeBlock(raw, section.title, i);
   } else {
-    const enhanced = parseImagesToModal(parseMessageBlocks(parseBrowserBlocks(removeResourcesSection(raw))));
-    const safeHtml = marked.parse(enhanced).trim()
+    const enhanced = parseImagesToModal(
+      parseMessageBlocks(parseBrowserBlocks(removeResourcesSection(raw)))
+    );
+    const safeHtml = marked
+      .parse(enhanced)
+      .trim()
       .replaceAll(/(?<!\\)\{/g, '&#123;')
       .replaceAll(/(?<!\\)\}/g, '&#125;')
       .replaceAll(/:::FILE_HASH:::/g, '#')
@@ -496,7 +492,7 @@ contentSections.forEach((section, i) => {
   import File from '$lib/components/File.svelte';
   import Browser from '$lib/components/Browser.svelte';
   import { base } from '$app/paths';
-`
+`;
 
     if (resources.length > 0) {
       parsed += `
@@ -505,7 +501,9 @@ contentSections.forEach((section, i) => {
 
     parsed += `</script>`.trim();
     const pageOpenTag = resources.length > 0 ? '<Page {resources}>' : '<Page>';
-    parsed += pageOpenTag + `
+    parsed +=
+      pageOpenTag +
+      `
 ${safeHtml}
 </Page>
 <style>
@@ -613,7 +611,7 @@ const levelsArray = sections.map((section, i) => {
     if (section.title.includes('::')) {
       const parts = section.title.split('::');
       title = parts[0].trim();
-      labels = parts[1].split(',').map(label => label.trim())
+      labels = parts[1].split(',').map((label) => label.trim());
     } else {
       title = section.title.trim();
       labels = [];
@@ -638,7 +636,11 @@ const questionsContent =
 if (!fs.existsSync(questionsJsPath)) {
   fs.writeFileSync(questionsJsPath, questionsContent, 'utf-8');
 } else {
-  console.info(`[+] File ` + questionsJsPath + ` already exists, skipping creation. If you want to recreate it, delete the file first or use convert.js script to parse the module questions`);
+  console.info(
+    `[+] File ` +
+      questionsJsPath +
+      ` already exists, skipping creation. If you want to recreate it, delete the file first or use convert.js script to parse the module questions`
+  );
 }
 
 const mainModulePath = path.join(moduleBaseDir, `${moduleName}.js`);
@@ -650,7 +652,7 @@ if (!fs.existsSync(mainModulePath)) {
 export const moduleInfo = {
   title: '${moduleName[0].toUpperCase() + moduleName.slice(1)}',
   shortDescription: 'Welcome to my ${moduleName} module!',
-  public: ${(args[2] === 'public' || process.env.PUBLIC === 'true') ? 'true' : 'false'},
+  public: ${args[2] === 'public' || process.env.PUBLIC === 'true' ? 'true' : 'false'},
   linksTo: '${moduleName}',
   image: 'codibg.webp',
   tags: ["${moduleName}"],

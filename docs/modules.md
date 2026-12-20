@@ -1,6 +1,6 @@
 # Guía de desarrollo de módulos
 
-Los **módulos** en *Codiquest* son el corazón del contenido que compartimos. En ellos, organizamos todo lo necesario para aprender de forma **estructurada y práctica**.
+Los **módulos** en _Codiquest_ son el corazón del contenido que compartimos. En ellos, organizamos todo lo necesario para aprender de forma **estructurada y práctica**.
 
 Un módulo se compone principalmente de dos partes: el contenido **teórico** y el contenido **práctico**.
 
@@ -12,15 +12,15 @@ Está formado por páginas que explican conceptos mediante texto, imágenes y �
 
 Los módulos también pueden incluir **cuestionarios** de tipo test, a modo de examen. Por hacer un símil,
 
-- La parte teórica es como el **libro de texto** de toda la vida (sí, ese que usábamos cuando *aún no teníamos canas* 😄).
+- La parte teórica es como el **libro de texto** de toda la vida (sí, ese que usábamos cuando _aún no teníamos canas_ 😄).
 - Y los cuestionarios serían como la clásica **batería de ejercicios** que venía al final del tema.
-Lo mejor es que ambas partes pueden existir por separado: puedes tener cuestionarios sin «temario» o temario sin preguntas.
+  Lo mejor es que ambas partes pueden existir por separado: puedes tener cuestionarios sin «temario» o temario sin preguntas.
 
 Y todo esto sin necesidad de saber programar, ¡basta con conocer un poquito de **[Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)**!. 😉
 
 # Crear un nuevo módulo
 
-Hay varias formas de crear un módulo. Empezaremos por la forma manual para que luego puedas entender cómo funciona la creación [automática](/modules_auto) a partir de otros medios, como la conversión de Markdown a módulos. Para ilustrarlo, vamos a crear un módulo llamado `dummy`. *¡Allé voy!*
+Hay varias formas de crear un módulo. Empezaremos por la forma manual para que luego puedas entender cómo funciona la creación [automática](/modules_auto) a partir de otros medios, como la conversión de Markdown a módulos. Para ilustrarlo, vamos a crear un módulo llamado `dummy`. _¡Allé voy!_
 
 ## Pasos a seguir
 
@@ -38,7 +38,7 @@ export const moduleInfo = {
 };
 
 export const levels = [{}];
-export const questions = []
+export const questions = [];
 ```
 
 > [!TIP]
@@ -102,7 +102,7 @@ export const levels = [
 Si recargamos y accedemos a nuestro módulo, podremos ver una breve descripción a modo de cabecera del módulo y, además, un Nivel 1 que, si entramos, veremos el texto "Esta es mi primera página". ¡Genial! ¿No? Pero igual es un poco engorroso estar definiendo todo el contenido HTML dentro del fichero JavaScript en lugar de tenerlo modularizado. Pero ¡no te preocupes!, ahora veremos cómo mejorarlo.
 
 > [!NOTE]
-> Recuerda: La etiqueta `html` está pensada para *pequeños* mensajes (pequeñísimos) o por si no quieres disponer de un fichero `index.svelte` para la página principal por un motivo u otro.
+> Recuerda: La etiqueta `html` está pensada para _pequeños_ mensajes (pequeñísimos) o por si no quieres disponer de un fichero `index.svelte` para la página principal por un motivo u otro.
 
 ![Visualización del contenido del módulo](/static/img/install/02.png?align=center&size=w-1/3)
 
@@ -121,8 +121,7 @@ export const prerender = true;
 ### 📄 src/modules/dummy/index.svelte
 
 ```html
-<b>¡Mi primer módulo!</b>
-<br><br>
+<b>¡Mi primer módulo!</b> <br /><br />
 Aquí va la introducción a lo que será mi módulo. Puedes usar contenido html pero nada más.
 ```
 
@@ -153,14 +152,14 @@ Aunque no es lo recomendable, es posible crear páginas dinámicas dentro de un 
 
 Ejemplo:
 
-```` File icon="svelte" route="src,modules,dummy" name="demo.svelte" codeLang="html"
+```File icon="svelte" route="src,modules,dummy" name="demo.svelte" codeLang="html"
 <script>
   import Page from '$lib/templates/Page.svelte';
 </script>
 <Page>
   <p>Esta página no se mostraría en el índice de niveles pero es accesible 🫥</p>
 </Page>
-````
+```
 
 Ahora, ve a la URL de tu módulo `dummy` (`localhost:5173/dummy/demo`) para poder visualizar el contenido.
 
@@ -215,7 +214,7 @@ Aparte del contenido `html` que habíamos comentado en la constante `levels`, he
 
 Supongamos que tenemos otro módulo llamado `chuchu` y queremos enlazarlo en nuestro índice (es decir, dentro de la lista de niveles del módulo `dummy`). Bastaría con hacerlo de la siguiente manera:
 
-```` File icon="js" route="src,modules" name="test.md" codeLang="js"
+```File icon="js" route="src,modules" name="test.md" codeLang="js"
 export const moduleInfo = {
   title: 'Instalando Codiquest',
   shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
@@ -234,7 +233,7 @@ export const levels = [
     module: 'chuchu' // <-- Enlace al módulo chuchu
   }
 ];
-````
+```
 
 De esta forma, podemos segmentar un poco más nuestros contenidos y crear vínculos entre ellos. Un ejemplo de esto es el módulo de `Documentación` de este mismo curso. Si te das cuenta, en el índice existen varios enlaces de tipo `module`.
 
@@ -254,8 +253,7 @@ Si bien se puede meter todo el contenido directamente en un fichero `.md` y util
 
 **¿Y eso es todo?** No, todavía hay más. En cada nivel podemos incluir un campo llamado `labels`, que permite añadir **palabras clave o etiquetas** relacionadas con ese contenido. Esto facilita que la búsqueda sea más precisa y efectiva, ya que no solo busca en los títulos, sino también en estas etiquetas extras. De este modo, el contenido es mucho más **accesible** y **fácil de encontrar**. ¿No es fantástico? 🤗
 
-
-```` File icon="js" route="src,modules" name="dummy.js" codeLang="js"
+```File icon="js" route="src,modules" name="dummy.js" codeLang="js"
 export const moduleInfo = {
   title: 'Instalando Codiquest',
   shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
@@ -278,7 +276,7 @@ export const levels = [
     ]
   }
 ];
-````
+```
 
 De esta forma, además de poder encontrar la página por palabras sueltas como "enlace", "módulo" o "chuchu", también podremos localizarla mediante las etiquetas "etiquetaA" y "etiquetaB". Estas etiquetas aparecerán visibles en el listado general cuando se muestre el módulo, facilitando la búsqueda y haciendo el contenido más accesible y fácil de encontrar.
 
@@ -288,4 +286,4 @@ De esta forma, además de poder encontrar la página por palabras sueltas como "
 
 **¡Wow!** ¡Ese módulo pinta muy bien!
 
- Ahora, es el momento de dar un paso adelante y de echarle un vistazo a los [componentes](/components/) de Codiquest. Seguiremos con el ejemplo de `dummy`, pero explicando de una forma práctica cómo sacarle partido a nuestro módulo.
+Ahora, es el momento de dar un paso adelante y de echarle un vistazo a los [componentes](/components/) de Codiquest. Seguiremos con el ejemplo de `dummy`, pero explicando de una forma práctica cómo sacarle partido a nuestro módulo.

@@ -2,36 +2,36 @@
 
 export const levels = [
   {
-    "page": "index"
+    page: 'index'
   },
   {
-    "page": "la-constante-questions",
-    "title": "La constante questions",
-    "labels": []
+    page: 'la-constante-questions',
+    title: 'La constante questions',
+    labels: []
   },
   {
-    "page": "configurador",
-    "title": "Configurador",
-    "labels": []
+    page: 'configurador',
+    title: 'Configurador',
+    labels: []
   },
   {
-    "page": "anadiendo-todas-las-preguntas-a-los-niveles",
-    "title": "Añadiendo todas las preguntas a los niveles",
-    "labels": []
+    page: 'anadiendo-todas-las-preguntas-a-los-niveles',
+    title: 'Añadiendo todas las preguntas a los niveles',
+    labels: []
   },
   {
-    "page": "anadiendo-preguntas-manualmente",
-    "title": "Añadiendo preguntas manualmente",
-    "labels": []
+    page: 'anadiendo-preguntas-manualmente',
+    title: 'Añadiendo preguntas manualmente',
+    labels: []
   },
   {
-    "page": "anadiendo-todas-las-preguntas",
-    "title": "Añadiendo todas las preguntas",
-    "labels": []
+    page: 'anadiendo-todas-las-preguntas',
+    title: 'Añadiendo todas las preguntas',
+    labels: []
   },
   {
-    "page": "que-sigue",
-    "title": "¿Qué sigue?",
-    "labels": []
+    page: 'que-sigue',
+    title: '¿Qué sigue?',
+    labels: []
   }
 ];

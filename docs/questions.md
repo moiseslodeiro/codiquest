@@ -15,7 +15,7 @@ Cuando creábamos un módulo de [forma manual](/modules/crear-un-nuevo-modulo), 
 
 La estructura de la constante `questions` es muy similar a la de los niveles, pero, en este caso, define el tipo de pregunta y la pregunta en sí. Sigamos con el ejemplo del módulo `dummy` que habíamos empezado.
 
-```` File icon="js" name="dummy.js" route="src,modules" codeLang="js"
+```File icon="js" name="dummy.js" route="src,modules" codeLang="js"
 export const moduleInfo = {
   title: 'Instalando Codiquest',
   shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
@@ -32,7 +32,7 @@ export const levels = [
 ];
 
 export const questions = []; // <-- Hemos añadido esta constante
-````
+```
 
 Ahora, como habíamos comentado, la constante `questions` tendrá un `array` de `objetos` con los siguientes atributos:
 
@@ -48,7 +48,7 @@ Ahora, como habíamos comentado, la constante `questions` tendrá un `array` de 
 
 Vamos a definir tres preguntas: una de tipo `Choose` simple, otra de `Choose` múltiple y otra de rellenar código.
 
-```` File icon="js" name="dummy.js" route="src,modules" codeLang="js"
+```File icon="js" name="dummy.js" route="src,modules" codeLang="js"
 import Choose from '$lib/templates/Choose.svelte'; // No te olvides de importar esto.
 import FillCode from '$lib/templates/FillCode.svelte'; // Y esto.
 
@@ -120,7 +120,7 @@ resource "google_compute_instance" "codivm" {
     }
   }
 ];
-````
+```
 
 Si todo ha ido bien, al actualizar tu módulo `dummy`, verás que ahora aparece una nueva pestaña, "**Cuestionarios**", tal y como vemos a continuación:
 
@@ -131,19 +131,19 @@ Si todo ha ido bien, al actualizar tu módulo `dummy`, verás que ahora aparece 
 
 # Configurador
 
-Aunque esta parte es meramente teórica, ya que no se puede hacer nada, sí me gustaría explicar cómo funciona el configurador de cuestionarios/tests (a pesar de que es bastante intuitivo). Si un módulo tiene contenido en la constante `questions`, automáticamente se habilita el apartado de *Cuestionarios*. Si hacemos clic en él, veremos algo similar a esto (adaptado, por supuesto, a cada módulo):
+Aunque esta parte es meramente teórica, ya que no se puede hacer nada, sí me gustaría explicar cómo funciona el configurador de cuestionarios/tests (a pesar de que es bastante intuitivo). Si un módulo tiene contenido en la constante `questions`, automáticamente se habilita el apartado de _Cuestionarios_. Si hacemos clic en él, veremos algo similar a esto (adaptado, por supuesto, a cada módulo):
 
-```` Browser
+```Browser
 ![Muestra](/static/img/install/05.png?align=center)
-````
+```
 
 ## (1) Personalizar
 
 En este apartado, podremos personalizar cómo queremos hacer nuestros tests (3), seleccionando de manera manual aquellas preguntas que queramos repasar o realizar e, incluso, configurar si queremos disponer de un tiempo límite en horas y minutos. Además, tendremos la posibilidad de mostrar o no las respuestas correctas.
 
-```` Browser
+```Browser
 ![Muestra](/static/img/install/06.png?align=center)
-````
+```
 
 ---
 
@@ -151,9 +151,9 @@ En este apartado, podremos personalizar cómo queremos hacer nuestros tests (3),
 
 El modo aleatorio es incluso más fácil de configurar: solo debes acceder a dicha sección, configurar el número de preguntas aleatorias que quieres que tenga tu cuestionario, marcar el tiempo (opcional) y ¡listo! 🎉 (Y darle al botón de empezar, claro...).
 
-```` Browser
+```Browser
 ![Muestra](/static/img/install/07.png?align=center)
-````
+```
 
 ---
 
@@ -161,9 +161,9 @@ El modo aleatorio es incluso más fácil de configurar: solo debes acceder a dic
 
 Una vez dentro, solo tendrás que completar las preguntas y, una vez que hayas finalizado, darle al botón de comprobar el resultado. 😀
 
-```` Browser
+```Browser
 ![Muestra](/static/img/install/08.png?align=center)
-````
+```
 
 Vaya... creo que debo estudiar más para la próxima vez. 😮‍💨
 
@@ -175,7 +175,7 @@ Hasta ahora, hemos visto cómo podemos hacer cuestionarios con las preguntas que
 
 Para añadir preguntas de forma manual a nuestra lista de niveles, solo debes saber el índice (es decir, el número de la pregunta) que quieres agregar (sí, igual esto puede ser un poco tedioso). Además, puedes añadir un título descriptivo de lo que la persona se va a encontrar al abrir ese apartado del módulo. ¡Veámoslo con un ejemplo!
 
-En este caso, queremos introducir un ejercicio de rellenar los huecos del código (*fill the gap*) entre el nivel 1 y el 3. Para ello, localizamos el índice del array de nuestra constante `questions` (recuerda que empieza en **0**) e ingresaremos un bloque como el que vemos a continuación dentro de nuestra constante `levels`:
+En este caso, queremos introducir un ejercicio de rellenar los huecos del código (_fill the gap_) entre el nivel 1 y el 3. Para ello, localizamos el índice del array de nuestra constante `questions` (recuerda que empieza en **0**) e ingresaremos un bloque como el que vemos a continuación dentro de nuestra constante `levels`:
 
 ```js
 {
@@ -186,7 +186,7 @@ En este caso, queremos introducir un ejercicio de rellenar los huecos del códig
 
 De forma que nuestro módulo **dummy.js** quedaría así:
 
-```` File icon="js" name="dummy.js" route="src,modules" codeLang="js"
+```File icon="js" name="dummy.js" route="src,modules" codeLang="js"
 import Choose from '$lib/templates/Choose.svelte';
 import FillCode from '$lib/templates/FillCode.svelte';
 
@@ -254,7 +254,7 @@ export const questions = [
     }
   }
 ];
-````
+```
 
 Haciendo esto, podemos dar un poco más de dinamismo al contenido meramente teórico, metiendo alguna preguntilla por el medio. 🫣
 
@@ -268,7 +268,7 @@ questions.forEach((_, i) => levels.push({ question: i, title: `Pregunta ${i + 1}
 
 de forma que quedaría algo así:
 
-```` File icon="js" name="dummy.js" route="src,modules" codeLang="js"
+```File icon="js" name="dummy.js" route="src,modules" codeLang="js"
 import Choose from '$lib/templates/Choose.svelte';
 import FillCode from '$lib/templates/FillCode.svelte';
 
@@ -325,7 +325,7 @@ export const questions = [
 
 // Código nuevo añadido.
 for(let i = 0; i < questions.length; i++) { levels.push({ question: i }) }
-````
+```
 
 Esto nos puede servir siempre que queramos repasar todas las preguntas de un módulo de forma secuencial. 🤠. Justo a continuación, veremos cómo podemos automatizar módulos, niveles y preguntas haciendo uso de Markdown (con su explicación incluida).
 

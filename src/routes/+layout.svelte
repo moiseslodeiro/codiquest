@@ -35,8 +35,6 @@
 </nav>
 
 <main class="container md:mx-auto py-2 md:max-w-5xl sm:px-3">
-
-
   <HeaderMessage />
 
   {#key data.url}

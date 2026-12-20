@@ -38,7 +38,6 @@
   }
 
   function clearText(text, cut = 200) {
-
     text = text || 'Pregunta sin enunciado';
 
     let cleanText = text.replace(/<[^>]*>/g, '');

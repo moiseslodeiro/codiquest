@@ -2,46 +2,46 @@
 
 export const levels = [
   {
-    "page": "index"
+    page: 'index'
   },
   {
-    "page": "instalacion-en-local",
-    "title": "Instalación en local",
-    "labels": []
+    page: 'instalacion-en-local',
+    title: 'Instalación en local',
+    labels: []
   },
   {
-    "page": "personalizando-codiquest",
-    "title": "Personalizando Codiquest",
-    "labels": []
+    page: 'personalizando-codiquest',
+    title: 'Personalizando Codiquest',
+    labels: []
   },
   {
-    "page": "publicando-la-build-en-github",
-    "title": "Publicando la build en Github",
-    "labels": []
+    page: 'publicando-la-build-en-github',
+    title: 'Publicando la build en Github',
+    labels: []
   },
   {
-    "page": "compilado-y-publicacion-workflows",
-    "title": "Compilado y publicación - Workflows",
-    "labels": []
+    page: 'compilado-y-publicacion-workflows',
+    title: 'Compilado y publicación - Workflows',
+    labels: []
   },
   {
-    "page": "configurando-github-pages",
-    "title": "Configurando Github pages",
-    "labels": []
+    page: 'configurando-github-pages',
+    title: 'Configurando Github pages',
+    labels: []
   },
   {
-    "page": "instalacion-remota-completa",
-    "title": "Instalación remota completa",
-    "labels": []
+    page: 'instalacion-remota-completa',
+    title: 'Instalación remota completa',
+    labels: []
   },
   {
-    "page": "instalacion-remota-parcial",
-    "title": "Instalación remota parcial",
-    "labels": []
+    page: 'instalacion-remota-parcial',
+    title: 'Instalación remota parcial',
+    labels: []
   },
   {
-    "page": "algo-mas",
-    "title": "¿Algo más?",
-    "labels": []
+    page: 'algo-mas',
+    title: '¿Algo más?',
+    labels: []
   }
 ];

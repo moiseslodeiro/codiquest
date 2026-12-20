@@ -9,12 +9,12 @@ Markdown es el lenguaje que usamos en Codiquest para escribir textos con formato
 - Poner títulos usando `#`.
 - Poner subtítulos (y consecutivos) usando `##`, `###`, etc.
 - Poner listas numéricas o normales con `-` o `*`.
-- Resaltar cosas en **negrita** o *cursiva* con `**negrita**` y `*cursiva*`, respectivamente.
+- Resaltar cosas en **negrita** o _cursiva_ con `**negrita**` y `*cursiva*`, respectivamente.
 - E, incluso, meter enlaces, imágenes o bloques de código personalizados.
 
 Aunque a estas alturas ya puedas suponerlo, todos los módulos que puedes ver en la documentación de Codiquest se han hecho así, partiendo de un fichero Markdown. A continuación, se muestra un ejemplo básico de un fichero `.md`:
 
-```` File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown"
+````File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown"
 # Título Principal
 
 Este es un archivo Markdown básico. A continuación se muestran algunos ejemplos de sintaxis comunes (más adelante veremos sintaxis extendida)
@@ -70,7 +70,7 @@ console.log(sum(1, 2)));
 
 # Creando un módulo automatizado
 
-Ahora que hemos repasado qué es el formato Markdown y algunas de sus propiedades, vamos a hacer una prueba de conversión de `.md` a módulo. Dentro del entorno de Codiquest, existe una herramienta (un *parser*) de Markdown que se encarga de:
+Ahora que hemos repasado qué es el formato Markdown y algunas de sus propiedades, vamos a hacer una prueba de conversión de `.md` a módulo. Dentro del entorno de Codiquest, existe una herramienta (un _parser_) de Markdown que se encarga de:
 
 1. Crear el módulo (si no existe).
 2. Crear los ficheros `.js` y `.svelte` requeridos.
@@ -85,12 +85,13 @@ node tools/module.js </ruta/entrada.md> [nombre] [público]
 > Aunque no es necesario, sí es recomendable establecer los ficheros markdown en la carpeta /src/raw con un formato de <modulo>.module.md para si luego quieres usar la instalación parcial o ejecutar el comando node run module:all lo tengas todo compilado y actualizado de una 😉
 
 Siendo los parámetros:
+
 - `ruta de entrada`: Obligatorio. Indica la ruta al fichero Markdown que se va a convertir en un módulo de Codiquest.
 - `nombre`: Opcional. Por defecto, el módulo tomará el nombre del fichero Markdown, salvo que le especifiques lo contrario.
 - `público`: Opcional (public|private). Por defecto, un módulo será público, salvo que se indique lo contrario.
 
 > [!IMPORTANT]
-> El *parser* no es perfecto; he tenido que lidiar con algunas (muchas) excepciones y me he encontrado con muchos problemas por el camino. Es un kraken de 1000 cabezas, sin arquitectura hexagonal, ni microservicios (what?), ni nada. Pero es mi kraken, y funciona en mayor o menor medida. Se pide paciencia y, si algo no funciona, por favor, abre un *issue* en el repositorio. :-)
+> El _parser_ no es perfecto; he tenido que lidiar con algunas (muchas) excepciones y me he encontrado con muchos problemas por el camino. Es un kraken de 1000 cabezas, sin arquitectura hexagonal, ni microservicios (what?), ni nada. Pero es mi kraken, y funciona en mayor o menor medida. Se pide paciencia y, si algo no funciona, por favor, abre un _issue_ en el repositorio. :-)
 
 Para ponerlo a prueba, vamos a partir de este fragmento de un fichero de ejemplo, sacado directamente de la documentación de Codiquest. Porque sí, como adelantábamos en el módulo anterior, toda la documentación se ha creado en base a la misma premisa que los módulos, haciendo uso de Markdown para aprovechar la compatibilidad con visores como el de GitHub. 🥳
 
@@ -100,7 +101,7 @@ Para ponerlo a prueba, vamos a partir de este fragmento de un fichero de ejemplo
 2. Copia el contenido de aquí abajo.
 3. Ejecuta, desde tu directorio de trabajo, `node tools/module.js src/raw/test.md ejemplo_auto public`.
 
-```` File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown"
+````File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown"
 # Componentes
 
 Codiquest se planteó, en sus inicios, como una herramienta para enseñar programación de forma dinámica y divertida. El primer módulo que se creó fue el de `Code` (código), para poder ilustrar ejemplos en cualquier lenguaje. Vamos a ir paso a paso por los que están disponibles actualmente, con ejemplos breves.
@@ -152,17 +153,16 @@ Si todo ha ido bien, deberías ver algo así en tu árbol de directorios y un nu
 
 ## Peculiaridades del parser
 
-Hay que tener en cuenta unas cuantas cosas del *parser*. Como te habrás dado cuenta, la estructura de directorios es prácticamente igual a la que hemos usado al crear un módulo manualmente, con la salvedad de que, en este caso, tenemos un `import` dentro del fichero de ejemplo `ejemplo_auto.js`.
+Hay que tener en cuenta unas cuantas cosas del _parser_. Como te habrás dado cuenta, la estructura de directorios es prácticamente igual a la que hemos usado al crear un módulo manualmente, con la salvedad de que, en este caso, tenemos un `import` dentro del fichero de ejemplo `ejemplo_auto.js`.
 
 ```js
-
 export const moduleInfo = {
   title: 'Ejemplo_auto',
   shortDescription: 'Welcome to my ejemplo_auto module!',
   public: true,
   linksTo: 'ejemplo_auto',
   image: 'codibg.webp',
-  tags: ["ejemplo_auto"],
+  tags: ['ejemplo_auto'],
   isNew: true
 };
 
@@ -172,9 +172,9 @@ import { questions } from './ejemplo_auto/questions.auto.js'; // <-- Aquí impor
 export { levels, questions };
 ```
 
-El nombre de los ficheros, tanto de niveles como de preguntas, es `levels.auto.js` y `questions.auto.js`, lo que indica que es un fichero que se ha generado automáticamente, por lo que **no** debe editarse manualmente, ya que, si se vuelve a ejecutar el comando de convertir (ya sea mediante un *workflow* de GitHub, de forma automatizada o por otra vía), **los cambios se perderán**.
+El nombre de los ficheros, tanto de niveles como de preguntas, es `levels.auto.js` y `questions.auto.js`, lo que indica que es un fichero que se ha generado automáticamente, por lo que **no** debe editarse manualmente, ya que, si se vuelve a ejecutar el comando de convertir (ya sea mediante un _workflow_ de GitHub, de forma automatizada o por otra vía), **los cambios se perderán**.
 
-Ahora bien, *¿Qué pasa con el fichero `ejemplo_auto.js` de `src/modules`?* En este caso, el fichero es estático e inmutable (desde el punto de vista del *parser*) una vez que se crea. Lo que implica que ese fichero sí puedes modificarlo a tu antojo para, por ejemplo, cambiar los atributos de `moduleInfo` u organizar los niveles de una forma diferente, sin necesidad del fichero `levels.auto.js` (o su equivalente para las preguntas). 😄
+Ahora bien, _¿Qué pasa con el fichero `ejemplo_auto.js` de `src/modules`?_ En este caso, el fichero es estático e inmutable (desde el punto de vista del _parser_) una vez que se crea. Lo que implica que ese fichero sí puedes modificarlo a tu antojo para, por ejemplo, cambiar los atributos de `moduleInfo` u organizar los niveles de una forma diferente, sin necesidad del fichero `levels.auto.js` (o su equivalente para las preguntas). 😄
 
 > [!IMPORTANT]
 > La herramienta `tools/module.js` solo actualiza el contenido del módulo y el fichero `levels.auto.js`, no el `questions.auto.js`. Para eso, ya veremos el equivalente para las preguntas. De esta forma, siempre que quieras actualizar el contenido de tu módulo, podrás usar `tools/module.js` como herramienta sin temor a modificar el resto.
@@ -188,7 +188,7 @@ Ahora bien, *¿Qué pasa con el fichero `ejemplo_auto.js` de `src/modules`?* En 
 
 ❌ Este ejemplo estaría **mal**, ya que tiene dos apartados con el mismo nombre (`# Componentes`).
 
-```` File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown"
+```File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown"
 # Componentes
 
 Codiquest se planteó, en sus inicios, como una herramienta para enseñar programación de forma dinámica y divertida. El primer módulo que se creó fue el de `Code` (código), para poder ilustrar ejemplos en cualquier lenguaje. Vamos a ir paso a paso por los que están disponibles actualmente, con ejemplos breves.
@@ -199,7 +199,7 @@ Para hacer uso del elemento `Code`, podemos importarlo directamente desde la car
 
 # Componentes
 (...)
-````
+```
 
 ## Labels automáticas
 
@@ -207,13 +207,12 @@ Cuando los títulos contienen `::` (al final), seguidos de etiquetas separadas p
 
 Esto permite crear niveles con etiquetas vinculadas directamente desde el título, facilitando la organización y búsqueda del contenido de forma automática a partir de esta sintaxis simple e intuitiva.
 
-```` File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown"
+```File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown"
 # Componentes :: A,B,C
 
 En este bloque trataremos los temas A, B y C. No aparecen directamente en el título pero se puede usar el buscador para buscar por las labels A, B o C
 
-````
-
+```
 
 # Recursos
 
@@ -221,7 +220,7 @@ Los recursos son enlaces externos a Codiquest que pueden ser de utilidad en cada
 
 Para que esto se pueda realizar mediante el procesamiento de Markdown, se ha ideado que, dentro de cada sección (`#`), puede haber un subbloque (`##`) llamado **Recursos** o **Resources** que únicamente debe contener un **listado de enlaces**, tal y como se muestra a continuación.
 
-```` File icon="markdown" route="src,raw,demo" name="test.md" codeLang="markdown"
+```File icon="markdown" route="src,raw,demo" name="test.md" codeLang="markdown"
 
 # Bloque principal
 
@@ -231,9 +230,9 @@ Minions ipsum bee do bee do bee do jiji para tú wiiiii pepete potatoooo. La bod
 
 - [Minions ipsum](https://www.minionsipsum.com/)
 - [Lorem Ipsum](https://www.lipsum.com/)
-````
+```
 
-Esto dará como resultado que, a la hora de ejecutar el *parser* y transformar el contenido en HTML, el `##` de recursos se transforme en una pestaña dentro de la página. 😃
+Esto dará como resultado que, a la hora de ejecutar el _parser_ y transformar el contenido en HTML, el `##` de recursos se transforme en una pestaña dentro de la página. 😃
 
 # Bloques extendidos
 
@@ -250,7 +249,7 @@ Aunque ya se explicó en el apartado de [componentes](/components/componentes-me
 
 Toma como ejemplo este fichero Markdown:
 
-```` File icon="markdown" route="src,foo" name="test.md" codeLang="markdown"
+```File icon="markdown" route="src,foo" name="test.md" codeLang="markdown"
 ¡Ahora veremos cómo funcionan estos mensajes!
 
 > [!TIP]
@@ -267,13 +266,13 @@ Toma como ejemplo este fichero Markdown:
 
 > [!CAUTION]
 > Este es un mensaje de tipo CAUTION
-````
+```
 
 El resultado, al ser procesado, sería:
 
 ---
 
-```` Browser
+```Browser
 ¡Ahora veremos cómo funcionan estos mensajes!
 
 > [!TIP]
@@ -290,7 +289,7 @@ El resultado, al ser procesado, sería:
 
 > [!CAUTION]
 > Este es un mensaje de tipo CAUTION
-````
+```
 
 ---
 
@@ -302,7 +301,7 @@ En la introducción a los [componentes](/componentes/componentes-code), pudimos 
 
 Dicho de otra manera, si tenemos un fichero Markdown con un contenido similar a este:
 
-```` File icon="markdown" route="src,foo" name="test.md" codeLang="markdown"
+````File icon="markdown" route="src,foo" name="test.md" codeLang="markdown"
 ¡Y ahora vamos a imprimir los números del 0 al 9 haciendo uso de javascript vanilla!
 
 ```js
@@ -316,7 +315,7 @@ El resultado sería:
 
 ---
 
-```` Browser
+````Browser
 ¡Y ahora vamos a imprimir los números del 0 al 9 haciendo uso de javascript vanilla!
 
 ```js
@@ -328,16 +327,16 @@ for(let i = 0; i < 10; i++) {
 
 ---
 
-La sintaxis de este bloque de código es bastante sencilla: se incluye el segmento de código que quieras mostrar entre tres comillas de acento grave (también conocidas como comillas invertidas o, en inglés, *backticks*), seguido del lenguaje que se quiera mostrar (revisa el apartado [Componentes - Code](omponents/componentes-code) para saber cómo agregar más lenguajes al resaltado de sintaxis).
+La sintaxis de este bloque de código es bastante sencilla: se incluye el segmento de código que quieras mostrar entre tres comillas de acento grave (también conocidas como comillas invertidas o, en inglés, _backticks_), seguido del lenguaje que se quiera mostrar (revisa el apartado [Componentes - Code](omponents/componentes-code) para saber cómo agregar más lenguajes al resaltado de sintaxis).
 
 # Bloques extendidos - File
 
 El bloque `File` sí que es «único», ya que no es un formato que pueda representar, por ejemplo, la sintaxis extendida de GitHub. Si quieres representar un fichero de texto o de código, puedes hacerlo con el bloque `File`.
 
 > [!IMPORTANT]
-> Si, por un casual, quieres utilizar el bloque `File` dentro de otro bloque `File` para mostrar cómo se vería el bloque (*inception*) y debido a incompatibilidades con los *tokens* a la hora de procesar el fichero Markdown, es necesario escapar las comillas iniciales (`'`). Revisa el fichero `modules_auto.md` de la carpeta `doc` para obtener más información sobre cómo está representado esto. ⬇️
+> Si, por un casual, quieres utilizar el bloque `File` dentro de otro bloque `File` para mostrar cómo se vería el bloque (_inception_) y debido a incompatibilidades con los _tokens_ a la hora de procesar el fichero Markdown, es necesario escapar las comillas iniciales (`'`). Revisa el fichero `modules_auto.md` de la carpeta `doc` para obtener más información sobre cómo está representado esto. ⬇️
 
-```` File icon="markdown" route="src" name="test.md" codeLang="md"
+```File icon="markdown" route="src" name="test.md" codeLang="md"
 
 ¡Ahora veremos cómo imprimir los valores del 0 al 9 en javascript!
 
@@ -348,7 +347,7 @@ for(let i = 0; i < 10; i++) {
 
 \`\`\`\`
 
-````
+```
 
 Esto daría como resultado:
 
@@ -356,11 +355,11 @@ Esto daría como resultado:
 
 ¡Ahora veremos cómo imprimir los valores del 0 al 9 en javascript!
 
-```` File icon="js" route="src,foo" name="test.js" codeLang="js"
+```File icon="js" route="src,foo" name="test.js" codeLang="js"
 for(let i = 0; i < 10; i++) {
   console.log(i);
 )
-````
+```
 
 > [!NOTE]
 > Es el bloque más inestable; puede que, si le falta alguno de los parámetros, como `codeLang`, `name`, `route` o `icon`, falle y no se visualice bien.
@@ -371,7 +370,7 @@ Hace un par de niveles, vimos [Creando un módulo automatizado](/modules_auto/cr
 
 Vamos a partir del siguiente bloque de código, un fichero que llamaremos `demo.md`, para, primero, explicar la estructura de las preguntas y, después, ver cómo hacer uso de la herramienta de conversión automática.
 
-```` File icon="markdown" route="src,raw" name="demo.md" codeLang="markdown"
+````File icon="markdown" route="src,raw" name="demo.md" codeLang="markdown"
 ---
 # Demo test
 ---
@@ -413,11 +412,11 @@ resource "google_compute_instance" "codivm" {
 
 Como puedes ver, el fichero se inicia con dos separaciones (que, normalmente, se traducirían como elementos `<hr>` en HTML) haciendo uso de `---`. Dentro de esta separación, tenemos el título:
 
-```` File icon="markdown" route="src,raw" name="demo.md" codeLang="markdown"
+```File icon="markdown" route="src,raw" name="demo.md" codeLang="markdown"
 ---
 # Demo test
 ---
-````
+```
 
 Luego, cada bloque se separa con el mismo separador (valga la redundancia): `---`. De esta forma, tendremos tantas preguntas como secciones separadas por `---`. Hay que destacar que esto solo ocurre cuando el separador empieza al **principio** de la línea y, acto seguido, tiene un **salto de línea**. Es decir, que no afectará si, en medio de una pregunta, encontramos tres guiones consecutivos.
 
@@ -425,39 +424,39 @@ Luego, cada bloque se separa con el mismo separador (valga la redundancia): `---
 
 Para crear una pregunta de respuesta única (o `monorespuesta`), hay que añadir un bloque como este:
 
-```` File icon="markdown" route="src,raw" name="demo.md" codeLang="markdown"
+```File icon="markdown" route="src,raw" name="demo.md" codeLang="markdown"
 ¿De qué color es el caballo blanco de Santiago?
 [] Estilo unicornio con mechas rosas
 [] Negro
 [x] Blanco
 ---
-````
+```
 
 Donde:
 
 - La primera línea es la pregunta que se va a realizar.
 - La segunda línea en adelante representará si es una pregunta falsa (`[]`) o verdadera (`[x]`).
 
-Después de esto, y **sin salto de línea**, debe ir otro separador para indicarle al *parser* que hay una nueva pregunta; o bien no se debe poner nada más, para indicar que es la última pregunta.
+Después de esto, y **sin salto de línea**, debe ir otro separador para indicarle al _parser_ que hay una nueva pregunta; o bien no se debe poner nada más, para indicar que es la última pregunta.
 
 ## Preguntas multirespuesta
 
-Funciona **igual** que la pregunta *monorespuesta*, con la salvedad de que, en esta ocasión, podemos marcar **más** de una opción como correcta.
+Funciona **igual** que la pregunta _monorespuesta_, con la salvedad de que, en esta ocasión, podemos marcar **más** de una opción como correcta.
 
-```` File icon="markdown" route="src,raw" name="demo.md" codeLang="markdown"
+```File icon="markdown" route="src,raw" name="demo.md" codeLang="markdown"
 ¿A qué se debe la lluvia?
 [x] A la condensación
 [x] A la presión atmosférica
 [x] A la humedad atmosférica
 [] Nadie sabe por qué llueve
 ---
-````
+```
 
 ## Preguntas de tipo fill the gap
 
-Y vamos con el último tipo de preguntas (de momento) que podemos utilizar en Codiquest: las preguntas de rellenar código/huecos, o *fill the gap*. Usemos de ejemplo el siguiente bloque:
+Y vamos con el último tipo de preguntas (de momento) que podemos utilizar en Codiquest: las preguntas de rellenar código/huecos, o _fill the gap_. Usemos de ejemplo el siguiente bloque:
 
-```` File icon="markdown" route="src,raw" name="demo.md" codeLang="markdown"
+````File icon="markdown" route="src,raw" name="demo.md" codeLang="markdown"
 Este es el texto de descripción
 
 ```hcl
@@ -481,7 +480,7 @@ resource "google_compute_instance" "codivm" {
 ```
 ````
 
-Donde, en este caso, podemos incluir una descripción de forma **opcional** en la **primera línea** de la pregunta. Además, podemos hacer uso de un bloque de código como lo habíamos hecho hasta ahora (con tres *backticks*, seguido del lenguaje que se quiera resaltar) e incluyendo las opciones de relleno entre símbolos de dólar (`$`).
+Donde, en este caso, podemos incluir una descripción de forma **opcional** en la **primera línea** de la pregunta. Además, podemos hacer uso de un bloque de código como lo habíamos hecho hasta ahora (con tres _backticks_, seguido del lenguaje que se quiera resaltar) e incluyendo las opciones de relleno entre símbolos de dólar (`$`).
 
 > [!NOTE]
 > De momento, el bloque no admite otras opciones, como `fakeOptions`, y se establecen opciones por defecto, como `shuffle` a `true`, de forma predeterminada.

@@ -131,7 +131,7 @@ Finalmente, si accedemos a la URL que nos indica (por defecto, `http://localhost
 
 ## Compilando
 
-Una de las características de Codiquest es que, realmente, todo se ejecuta en el *frontend* (es decir, en tu navegador), por lo que no hace falta disponer de un *backend* para almacenar la información, ya que esta es estática.
+Una de las características de Codiquest es que, realmente, todo se ejecuta en el _frontend_ (es decir, en tu navegador), por lo que no hace falta disponer de un _backend_ para almacenar la información, ya que esta es estática.
 
 Para convertir el contenido que tenemos (en formato de desarrollo) a un formato más compacto y óptimo, debemos ejecutar lo siguiente:
 
@@ -169,7 +169,7 @@ En este minimódulo, veremos qué archivos son importantes para poder dejar nues
 
 Dentro de la carpeta `src`, encontraremos en el primer nivel el fichero `app.html`, que contiene la información y metadatos de la página. Es el punto de entrada que luego será utilizado para renderizar el contenido. Lo importante de este fichero se encuentra agrupado en un bloque entre las líneas `11` y `21`. Puedes editar cualquier referencia a Codiquest y las descripciones del contenido.
 
-```` File icon="html" route="src" name="app.html" codeLang="html"
+```File icon="html" route="src" name="app.html" codeLang="html"
 <!doctype html>
 <html lang="es" class="scroll-smooth" data-theme="light" translate="no">
   <head>
@@ -198,13 +198,13 @@ Dentro de la carpeta `src`, encontraremos en el primer nivel el fichero `app.htm
     <div style="display: contents">%sveltekit.body%</div>
   </body>
 </html>
-````
+```
 
 ## Estilo global
 
 También dentro de la carpeta `src` encontrarás el fichero `app.css`, que contiene unos estilos básicos extendidos de `tailwind` con alguna configuración particular. Estos estilos se aplican dentro del fichero `+layout.svelte`.
 
-```` File icon="css" route="src" name="app.css" codeLang="css"
+```File icon="css" route="src" name="app.css" codeLang="css"
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -275,7 +275,7 @@ a.link::after {
   margin-left: 0.25rem;
 }
 
-````
+```
 
 ## Cabeceras y pie de página
 
@@ -285,7 +285,7 @@ Para editar la cabecera y el pie de página, debemos ir al fichero `+layout.svel
 
 En la cabecera (parte superior de la página), podemos encontrar un pequeño logotipo de Codiquest, así como un nombre descriptivo y el enlace a la sección "Acerca de". Puedes editarlo libremente.
 
-```` File icon="html" route="src,routes" name="+layout.svelte" codeLang="html"
+```File icon="html" route="src,routes" name="+layout.svelte" codeLang="html"
 <script>
   import { base } from '$app/paths';
   import { fly } from 'svelte/transition';
@@ -313,7 +313,7 @@ En la cabecera (parte superior de la página), podemos encontrar un pequeño log
     </div>
   </div>
 </nav>
-````
+```
 
 > [!TIP]
 > Por defecto, el tema que trae precargado Codiquest es `synthwave` de DaisyUI. Puedes modificarlo tanto en el propio fichero `app.html` (a nivel de cabecera) como en el fichero `tailwind.config.js`. Consulta la documentación de DaisyUI para más información.
@@ -322,7 +322,7 @@ En la cabecera (parte superior de la página), podemos encontrar un pequeño log
 
 La transición o animación que se muestra aquí abajo sirve para crear un efecto visual de entrada y salida suave cuando el contenido de una página cambia, por ejemplo, al navegar de una página a otra.
 
-```` File icon="html" route="src" name="app.html" codeLang="html"
+```File icon="html" route="src" name="app.html" codeLang="html"
 <main class="container md:mx-auto py-2 md:max-w-5xl sm:px-3">
   {#key data.url}
     <div
@@ -333,7 +333,7 @@ La transición o animación que se muestra aquí abajo sirve para crear un efect
     </div>
   {/key}
 </main>
-````
+```
 
 #### Explicación
 
@@ -343,9 +343,9 @@ Esta es la transición de entrada. Se activa cuando el div se crea (es decir, cu
 in:fly={{ x: -200, duration: 300, delay: 300 }}:
 ```
 
-* x: -200 significa que el elemento "volará" desde la izquierda (-200 píxeles) hasta su posición final. Esto crea un efecto de que el nuevo contenido entra desde un lado.
-* duration: 300 define que la animación de entrada durará 300 milisegundos.
-* delay: 300 agrega una espera de 300 milisegundos antes de que comience la animación de entrada. Esto es crucial para que el contenido que sale tenga tiempo de animarse antes de que entre el nuevo.
+- x: -200 significa que el elemento "volará" desde la izquierda (-200 píxeles) hasta su posición final. Esto crea un efecto de que el nuevo contenido entra desde un lado.
+- duration: 300 define que la animación de entrada durará 300 milisegundos.
+- delay: 300 agrega una espera de 300 milisegundos antes de que comience la animación de entrada. Esto es crucial para que el contenido que sale tenga tiempo de animarse antes de que entre el nuevo.
 
 ```js
 out:fly={{ duration: 300 }}
@@ -365,7 +365,7 @@ En proyectos de código o sitios web, también se puede usar para mostrar agrade
 
 <Message icon="codi" iconSize="10" label="Plsss" colorClass="bg-stone-50 border-pink-800 text-lime-950">Por favor, no elimines ni modifiques este pie de página. Ayuda a dar visibilidad y a apoyar el proyecto CodiQuest. 🫶</Message>
 
-```` File icon="html" route="src" name="app.html" codeLang="html"
+```File icon="html" route="src" name="app.html" codeLang="html"
 <footer class="footer items-center p-4 bg-neutral text-neutral-content sticky top-[100vh] mt-5">
   <div class="flex items-center justify-between w-full container md:mx-auto max-w-5xl">
     <div class="flex items-center">
@@ -390,7 +390,7 @@ En proyectos de código o sitios web, también se puede usar para mostrar agrade
     </a>
   </div>
 </footer>
-````
+```
 
 ## Partials
 
@@ -432,7 +432,7 @@ Pero antes de meternos en faena, vamos a repasar lo que hacían los comandos `bu
 
 El comando `pnpm  run build` toma todo (módulos, componentes, plantillas, imágenes, etc.) que has utilizado para el desarrollo de tus módulos en Codiquest y lo compacta en una carpeta llamada `build`. Esta carpeta está aislada del resto del código; podrías moverla de directorio y, con tan solo ejecutar un servidor que sirva contenido HTML, podrías ver tu contenido estático. ¡Wow! 🤩
 
-Esta carpeta será la responsable de mostrar tu contenido en lo que se denomina `GitHub Pages`, que no es más que un servidor de contenido estático alojado en el propio GitHub. De esta forma, podremos mostrar el contenido generado de una forma optimizada directamente desde GitHub, sin necesidad de recurrir a un *hosting* externo de pago.
+Esta carpeta será la responsable de mostrar tu contenido en lo que se denomina `GitHub Pages`, que no es más que un servidor de contenido estático alojado en el propio GitHub. De esta forma, podremos mostrar el contenido generado de una forma optimizada directamente desde GitHub, sin necesidad de recurrir a un _hosting_ externo de pago.
 
 ### Preview
 
@@ -446,7 +446,7 @@ Ahora sí, vamos a subir nuestro contenido de la carpeta `build` a GitHub para p
 
 ### De forma manual
 
-Vamos a crear una rama `gh-pages` (el estándar de GitHub) con el contenido de la carpeta `build`. Si estabas pensando en crear un proyecto temporal con el contenido de la carpeta `build`, copiar el contenido adentro, luego iniciar un repositorio, hacer un *commit*, añadir un remoto y subir los cambios... puede que estés en lo cierto. ¡Pero esa forma es muy básica! ¿Vemos cómo hacerlo como un/a *pro*? 🥊
+Vamos a crear una rama `gh-pages` (el estándar de GitHub) con el contenido de la carpeta `build`. Si estabas pensando en crear un proyecto temporal con el contenido de la carpeta `build`, copiar el contenido adentro, luego iniciar un repositorio, hacer un _commit_, añadir un remoto y subir los cambios... puede que estés en lo cierto. ¡Pero esa forma es muy básica! ¿Vemos cómo hacerlo como un/a _pro_? 🥊
 
 Para hacerlo más limpio, sin necesidad de crear directorios temporales, vamos a usar ramas sin historial para hacerlo de forma automática.
 
@@ -494,10 +494,10 @@ Este apartado solo es válido si utilizas GitHub (porque aún no he tenido tiemp
 
 ## Limitaciones
 
-Dentro de los servicios que ofrece GitHub de manera gratuita, existe la ejecución de *Workflows* (básicamente, una máquina que ejecuta instrucciones). En la capa gratuita, existen limitaciones, como 2000 minutos por mes (aproximadamente 33 horas/mes), que, para un uso cotidiano, deberían ser más que suficientes.
+Dentro de los servicios que ofrece GitHub de manera gratuita, existe la ejecución de _Workflows_ (básicamente, una máquina que ejecuta instrucciones). En la capa gratuita, existen limitaciones, como 2000 minutos por mes (aproximadamente 33 horas/mes), que, para un uso cotidiano, deberían ser más que suficientes.
 
 > [!NOTE]
-> Para que te hagas una idea, el *workflow* que he preparado no debería tardar más de 1 minuto en ejecutarse (aproximadamente).
+> Para que te hagas una idea, el _workflow_ que he preparado no debería tardar más de 1 minuto en ejecutarse (aproximadamente).
 
 ## Requisitos
 
@@ -520,15 +520,15 @@ Cuando estés haciendo cambios y subas los `commits` a tu rama:
 
 ---
 
-1. Es la pestaña de acciones de GitHub. Aquí podemos ver qué acciones automatizadas, flujos de trabajo o *workflows* hemos llevado a cabo en nuestro repositorio.
-2. Haz clic sobre la acción que quieras visualizar. En este caso, sobre `Process Module Files and Publish`. Esta acción servirá para inspeccionar **todos** los ficheros dentro de `src/raw` con el patrón antes mencionado (en este caso, *<nombre_modulo>.module.md*).
-3. Por último, selecciona la rama desde la que quieres ejecutar el *workflow* (por defecto, será `main`, `develop` o aquella donde subieras los cambios).
+1. Es la pestaña de acciones de GitHub. Aquí podemos ver qué acciones automatizadas, flujos de trabajo o _workflows_ hemos llevado a cabo en nuestro repositorio.
+2. Haz clic sobre la acción que quieras visualizar. En este caso, sobre `Process Module Files and Publish`. Esta acción servirá para inspeccionar **todos** los ficheros dentro de `src/raw` con el patrón antes mencionado (en este caso, _<nombre_modulo>.module.md_).
+3. Por último, selecciona la rama desde la que quieres ejecutar el _workflow_ (por defecto, será `main`, `develop` o aquella donde subieras los cambios).
 
 Esto disparará un flujo que transformará tu contenido de Markdown a formato HTML y publicará una rama `gh-pages` (aunque se puede cambiar el nombre) en tu repositorio. Así, el contenido de la carpeta `build` quedará listo para ser servido más adelante. 😊
 
 ### De forma automática
 
-Existe otra forma de ejecutar los cambios en los ficheros que subas: crear una rama llamada `publish` (publicar). A diferencia de ejecutar el `workflow` de forma manual, al crear nuevos *commits* o realizar una `pull request` sobre la rama `publish`, no se procesarán todos los ficheros, sino solo aquellos en los que hayas hecho cambios.
+Existe otra forma de ejecutar los cambios en los ficheros que subas: crear una rama llamada `publish` (publicar). A diferencia de ejecutar el `workflow` de forma manual, al crear nuevos _commits_ o realizar una `pull request` sobre la rama `publish`, no se procesarán todos los ficheros, sino solo aquellos en los que hayas hecho cambios.
 
 ## ¿Qué sigue?
 
@@ -557,7 +557,7 @@ Cuando selecciones la rama destino, podrás darle al botón `Save` y tu página 
 
 ### Capa gratuita
 
-Para poder utilizar la capa gratuita y publicar tu sitio, el repositorio debe ser **público**, o bien debes disponer de la capa `enterprise`. ¿Significa esto que debo publicar mi código, con todo el contenido, etc.? No necesariamente. **Compartir es vivir**, pero si, por un casual, quieres separar la parte *privada* (el código fuente en sí) de la parte visible, siempre puedes publicar la carpeta `build` en otro repositorio, manteniendo el repositorio de código en privado.
+Para poder utilizar la capa gratuita y publicar tu sitio, el repositorio debe ser **público**, o bien debes disponer de la capa `enterprise`. ¿Significa esto que debo publicar mi código, con todo el contenido, etc.? No necesariamente. **Compartir es vivir**, pero si, por un casual, quieres separar la parte _privada_ (el código fuente en sí) de la parte visible, siempre puedes publicar la carpeta `build` en otro repositorio, manteniendo el repositorio de código en privado.
 
 ```bash
 npx gh-pages -d build -f -t -r git@github.com:TU_USUARIO/TU_REPO_PUBLICO.git
@@ -565,7 +565,7 @@ npx gh-pages -d build -f -t -r git@github.com:TU_USUARIO/TU_REPO_PUBLICO.git
 
 ## Configuración de dominio
 
-Toda la configuración del **dominio** se realiza dentro del apartado *Settings* de tu repositorio (`Settings > Pages > Custom Domain`). A modo de resumen, necesitarás disponer de un **dominio propio** en el que puedas configurar el apartado de **DNS** para poder apuntar un registro a GitHub Pages. Tienes toda la información en los enlaces del apartado **Recursos** de esta página.
+Toda la configuración del **dominio** se realiza dentro del apartado _Settings_ de tu repositorio (`Settings > Pages > Custom Domain`). A modo de resumen, necesitarás disponer de un **dominio propio** en el que puedas configurar el apartado de **DNS** para poder apuntar un registro a GitHub Pages. Tienes toda la información en los enlaces del apartado **Recursos** de esta página.
 
 ### URL en github.io
 
@@ -594,14 +594,14 @@ Configurar las DNS te permitirá redirigir el tráfico de tu dominio a `GitHub P
     - Configura un registro de tipo A: tudominio.com → 185.199.108.153 (y otros IPs de GitHub -revisa las IPs en el enlace de Github en la pestaña de recursos-).
     - O configura un registro de tipo ALIAS/ANAME: Si tu registrador lo soporta (Cloudflare, etc.).
 
-A modo de ejemplo, mira la siguiente imagen de cómo se configuran las *DNS* para el *subdominio* `demo.codiquest.com`.
+A modo de ejemplo, mira la siguiente imagen de cómo se configuran las _DNS_ para el _subdominio_ `demo.codiquest.com`.
 
 ![Configuración de un registro CNAME para demo.codiquest.com](img/install/dns.png?size=5/6)
 
 > [!NOTE]
 > Este paso hay que hacerlo donde tengas registrado el dominio
 
-Una vez tengas *apuntado* el dominio en tu registro de DNS a tu url en *Github Pages*, deberías ver un tick de confirmación en la propia página de GitHub Pages.
+Una vez tengas _apuntado_ el dominio en tu registro de DNS a tu url en _Github Pages_, deberías ver un tick de confirmación en la propia página de GitHub Pages.
 
 ![Comprobación DNS en Github Pages](img/install/dns2.png?size=5/6)
 
@@ -630,14 +630,14 @@ Creo que este puede ser el apartado más corto de todos, pero, ¿sabías que es 
 
 Basta con:
 
-1. Hacer un *fork* del repositorio y copiarlo a tu cuenta de usuario.
+1. Hacer un _fork_ del repositorio y copiarlo a tu cuenta de usuario.
 2. Una vez dentro, presiona la tecla `.` para abrir el editor en línea (esto te llevará al dominio `github.dev`).
 3. Realiza los cambios que quieras.
-4. Ejecuta el *workflow* para publicar los cambios, ya sea de forma manual o automática, mediante la rama `publish`.
+4. Ejecuta el _workflow_ para publicar los cambios, ya sea de forma manual o automática, mediante la rama `publish`.
 
 # Instalación remota parcial
 
-En el apartado anterior, pudimos ver cómo hacer una instalación remota completa; es decir, copiar el repositorio **entero** de Codiquest para poder modificarlo, añadir recursos, etc. Pero... ¿hay algo más ligero incluso? ¡Sí! Digamos que podemos usar **Codiquest** como si de una librería se tratara, subiendo solo el contenido de tus módulos y preguntas a tu repositorio y haciendo uso de un *workflow* que:
+En el apartado anterior, pudimos ver cómo hacer una instalación remota completa; es decir, copiar el repositorio **entero** de Codiquest para poder modificarlo, añadir recursos, etc. Pero... ¿hay algo más ligero incluso? ¡Sí! Digamos que podemos usar **Codiquest** como si de una librería se tratara, subiendo solo el contenido de tus módulos y preguntas a tu repositorio y haciendo uso de un _workflow_ que:
 
 1. Detecte cambios en tu contenido bajo `src/raw` (o ejecución manual).
 2. Descargue la última versión de Codiquest.
@@ -655,9 +655,9 @@ Esta opción, aunque pueda parecer más óptima, puede tener algunos inconvenien
 - Crea una carpeta `src`.
   - Crea una carpeta `raw`: aquí dentro irán los ficheros `*.module.md` y `*.question.md`.
   - Si lo necesitas, crea una carpeta `routes` e incluye el contenido de los ficheros que quieras sobreescribir, partiendo de los originales de Codiquest.
-- Crea una carpeta `.github/workflows` y añade el siguiente *workflow* a tu repositorio:
+- Crea una carpeta `.github/workflows` y añade el siguiente _workflow_ a tu repositorio:
 
-```` File icon="html" route=".github,workflows" name="workflow.yaml" codeLang="yaml"
+```File icon="html" route=".github,workflows" name="workflow.yaml" codeLang="yaml"
 name: Publish Module Files, Questions and Publish
 
 on:
@@ -761,7 +761,7 @@ jobs:
           publish_dir: ./codiquest/build
           publish_branch: gh-pages
           force_orphan: true
-````
+```
 
 ### Opción B - La fácil
 

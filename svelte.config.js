@@ -29,12 +29,7 @@ const config = {
 const dirs = await glob('src/routes/**/*.svelte', { ignore: 'node_modules/**' });
 dirs.forEach((dir) => {
   const appdir = path.dirname(path.relative('src/routes/', dir));
-  if (
-    appdir === '.' ||
-    isDynamicRoute(appdir) ||
-    (process.env.NODE_ENV === 'production')
-  )
-    return;
+  if (appdir === '.' || isDynamicRoute(appdir) || process.env.NODE_ENV === 'production') return;
 
   config.kit.prerender.entries.push('/' + appdir);
 });
@@ -83,9 +78,9 @@ for (const moduleName in moduleData) {
   config.kit.prerender.entries.push('/' + moduleName + '/test/random');
 
   const subRoutes = await glob(`src/modules/${moduleName}/**/*.{svelte,+page.js}`, { nodir: true });
-  subRoutes.forEach(file => {
+  subRoutes.forEach((file) => {
     const routePath = file
-      .replace('src/modules', '')    // Quitar prefijo base
+      .replace('src/modules', '') // Quitar prefijo base
       .replace(/\/index\.svelte$/, '') // Omitir index.svelte al final
       .replace(/\.svelte$/, '')
       .replace(/\/\+page\.js$/, '')
@@ -156,7 +151,10 @@ for (const moduleName in moduleData) {
       const questionsRegex = /export const questions = (\[.*?\]);/s;
       const matchQuestions = data.match(questionsRegex);
       if (matchQuestions && matchQuestions[1]) {
-        const fixedQuestions = matchQuestions[1].replace(/type: (?:Choose|Fill|FillCode|Info)\s*,\n/g, '');
+        const fixedQuestions = matchQuestions[1].replace(
+          /type: (?:Choose|Fill|FillCode|Info)\s*,\n/g,
+          ''
+        );
         let questionsArray;
         try {
           questionsArray = Function(`return ${fixedQuestions}`)();
@@ -181,6 +179,6 @@ for (const moduleName in moduleData) {
 
 // Unificar y exportar
 config.kit.prerender.entries = [...new Set(config.kit.prerender.entries)];
-console.dir(config.kit.prerender.entries, {maxArrayLength: null});
+console.dir(config.kit.prerender.entries, { maxArrayLength: null });
 //console.log('[i] Prerender entries:', config.kit.prerender.entries);
 export default config;

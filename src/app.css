@@ -4,7 +4,7 @@
 @tailwind typography;
 
 :root {
-    --rounded-box: 0.2rem;
+  --rounded-box: 0.2rem;
 }
 
 a.link.external::after,

@@ -71,9 +71,7 @@
         <PrevLevelButton message="Lección anterior" />
       </div>
       <div class="divider divider-horizontal"></div>
-      <div class="grid h-20 flex-grow card rounded-box place-items-center">
-      </div>
+      <div class="grid h-20 flex-grow card rounded-box place-items-center"></div>
     </div>
   {/if}
-
 {/if}

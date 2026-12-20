@@ -59,5 +59,4 @@ fs.writeFileSync(testPagePath, testPageContent);
 fs.writeFileSync(testSveltePath, testSvelteContent);
 fs.writeFileSync(keepPath, keepPageContent);
 
-
 console.log(`Module '${name}' created with test/basic/helloworld.svelte!`);

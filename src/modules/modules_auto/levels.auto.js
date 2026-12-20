@@ -2,56 +2,56 @@
 
 export const levels = [
   {
-    "page": "index"
+    page: 'index'
   },
   {
-    "page": "repaso-rapido-de-markdown",
-    "title": "Repaso rápido de Markdown",
-    "labels": []
+    page: 'repaso-rapido-de-markdown',
+    title: 'Repaso rápido de Markdown',
+    labels: []
   },
   {
-    "page": "creando-un-modulo-automatizado",
-    "title": "Creando un módulo automatizado",
-    "labels": []
+    page: 'creando-un-modulo-automatizado',
+    title: 'Creando un módulo automatizado',
+    labels: []
   },
   {
-    "page": "recursos",
-    "title": "Recursos",
-    "labels": []
+    page: 'recursos',
+    title: 'Recursos',
+    labels: []
   },
   {
-    "page": "bloques-extendidos",
-    "title": "Bloques extendidos",
-    "labels": []
+    page: 'bloques-extendidos',
+    title: 'Bloques extendidos',
+    labels: []
   },
   {
-    "page": "bloques-extendidos-notificaciones",
-    "title": "Bloques extendidos - Notificaciones",
-    "labels": []
+    page: 'bloques-extendidos-notificaciones',
+    title: 'Bloques extendidos - Notificaciones',
+    labels: []
   },
   {
-    "page": "bloques-extendidos-code",
-    "title": "Bloques extendidos - Code",
-    "labels": []
+    page: 'bloques-extendidos-code',
+    title: 'Bloques extendidos - Code',
+    labels: []
   },
   {
-    "page": "bloques-extendidos-file",
-    "title": "Bloques extendidos - File",
-    "labels": []
+    page: 'bloques-extendidos-file',
+    title: 'Bloques extendidos - File',
+    labels: []
   },
   {
-    "page": "automatizacion-de-preguntas",
-    "title": "Automatización de preguntas",
-    "labels": []
+    page: 'automatizacion-de-preguntas',
+    title: 'Automatización de preguntas',
+    labels: []
   },
   {
-    "page": "recap",
-    "title": "Recap",
-    "labels": []
+    page: 'recap',
+    title: 'Recap',
+    labels: []
   },
   {
-    "page": "que-sigue",
-    "title": "¿Qué sigue?",
-    "labels": []
+    page: 'que-sigue',
+    title: '¿Qué sigue?',
+    labels: []
   }
 ];

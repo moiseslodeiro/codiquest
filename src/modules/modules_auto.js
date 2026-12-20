@@ -1,4 +1,3 @@
-
 // Created using Codiquest Markdown Parser. You can edit this file safely (it won't be overwritten by the parser),
 // Drink water, stay active and keep coding! | •⩊• |
 
@@ -8,7 +7,7 @@ export const moduleInfo = {
   public: false,
   linksTo: 'modules_auto',
   image: 'codibg.webp',
-  tags: ["modules_auto"],
+  tags: ['modules_auto'],
   isNew: true
 };
 

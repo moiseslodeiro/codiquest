@@ -7,13 +7,13 @@
     'youtube.com': 'youtube.svg',
     'medium.com': 'medium.svg',
     'dev.to': 'dev-to.svg',
-    'github.com': 'github.svg',
+    'github.com': 'github.svg'
   };
 
   function getIcon(url) {
     try {
       const domain = new URL(url);
-      if(domain.protocol === 'http:' || domain.protocol === 'https:') {
+      if (domain.protocol === 'http:' || domain.protocol === 'https:') {
         const _tld = domain.hostname.split('.').slice(-2).join('.');
         return icons[_tld] || 'url.svg';
       }

@@ -36,7 +36,7 @@ function parseInputFile(inputFilePath) {
             text: questionText.startsWith('```') ? '' : questionText,
             codeBlock: codeContent,
             codeLang,
-            shuffle: true,
+            shuffle: true
           }
         });
       } else {
@@ -67,29 +67,29 @@ function parseInputFile(inputFilePath) {
 }
 
 function generateOutputFile(outputFilePath, questions) {
-  let outputContent =
-    `// | •⩊• | < codiquest importer!
+  let outputContent = `// | •⩊• | < codiquest importer!
 import Choose from '$lib/templates/Choose.svelte';
 import FillCode from '$lib/templates/FillCode.svelte';
 
-export const moduleInfo = '${questions[0].info
-      }';\nexport const levels = [{}];\nexport const questions = ${JSON.stringify(
-        questions[0].levels,
-        null,
-        2
-      )
-        .replaceAll(/"type": "Choose"/g, 'type: Choose')
-        .replaceAll(/"type": "FillCode"/g, 'type: FillCode')
-        .replaceAll(/"text":/g, 'text:')
-        .replaceAll(/"title":/g, 'title:')
-        .replaceAll(/"codeBlock":/g, 'codeBlock:')
-        .replaceAll(/"codeLang":/g, 'codeLang:')
-        .replaceAll(/"correct":/g, 'correct:')};\n`
-      .replace(/moduleInfo = '{(.*?)}';/, 'moduleInfo = { $1 };')
-      .replaceAll('"answers":', 'answers:')
-      .replaceAll('"checkboxes":', 'checkboxes:')
-      .replaceAll('"shuffle":', 'shuffle:')
-      .replaceAll('"content":', 'content:');
+export const moduleInfo = '${
+    questions[0].info
+  }';\nexport const levels = [{}];\nexport const questions = ${JSON.stringify(
+    questions[0].levels,
+    null,
+    2
+  )
+    .replaceAll(/"type": "Choose"/g, 'type: Choose')
+    .replaceAll(/"type": "FillCode"/g, 'type: FillCode')
+    .replaceAll(/"text":/g, 'text:')
+    .replaceAll(/"title":/g, 'title:')
+    .replaceAll(/"codeBlock":/g, 'codeBlock:')
+    .replaceAll(/"codeLang":/g, 'codeLang:')
+    .replaceAll(/"correct":/g, 'correct:')};\n`
+    .replace(/moduleInfo = '{(.*?)}';/, 'moduleInfo = { $1 };')
+    .replaceAll('"answers":', 'answers:')
+    .replaceAll('"checkboxes":', 'checkboxes:')
+    .replaceAll('"shuffle":', 'shuffle:')
+    .replaceAll('"content":', 'content:');
 
   fs.writeFileSync(outputFilePath, outputContent, 'utf-8');
 }
@@ -151,5 +151,9 @@ const levelsContent =
 if (!fs.existsSync(levelsPath)) {
   fs.writeFileSync(levelsPath, levelsContent, 'utf-8');
 } else {
-  console.info(`[+] File ` + levelsPath + ` already exists, skipping creation. If you want to recreate it, delete the file first or use convert.js script to parse the module questions`);
+  console.info(
+    `[+] File ` +
+      levelsPath +
+      ` already exists, skipping creation. If you want to recreate it, delete the file first or use convert.js script to parse the module questions`
+  );
 }
