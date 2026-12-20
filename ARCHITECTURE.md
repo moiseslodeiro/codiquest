@@ -86,15 +86,13 @@ La aplicación es estática y no tiene backend ni autenticación. Los límites d
 reales están en el contenido y en el build:
 
 - **Markdown a HTML**: el contenido Markdown admite HTML y se renderiza con `{@html}`.
-  `src/lib/utils/sanitize.js` limpia con expresiones regulares y la dependencia
-  `sanitize-html` está instalada pero sin usar. Las expresiones regulares no cubren
-  manejadores sin comillas, URLs `javascript:` ni etiquetas peligrosas como `<iframe>` o
-  `<style>`. Objetivo: servicio de sanitizado con lista blanca y tests de regresión.
-- **Importaciones dinámicas**: varias rutas importan módulos con el parámetro `tech` de la
-  URL y `@vite-ignore`. Objetivo: centralizar la carga en un servicio con un mapa
-  explícito de módulos permitidos.
-- **Parsing en build**: `svelte.config.js` lee `levels.auto.js` y `questions.auto.js` con
-  regex y `Function`. Objetivo: consumir un manifiesto JSON generado por las herramientas.
+  `src/lib/services/sanitize.js` limpia con `DOMParser` y listas blancas de etiquetas,
+  atributos y esquemas de URL. Los tests cubren scripts, manejadores de eventos sin comillas,
+  URLs `javascript:`, `data:` y protocol-relative, y etiquetas como `<iframe>` o `<svg>`.
+- **Importaciones dinámicas**: la carga de módulos y páginas está centralizada en
+  `src/lib/services/modules.js` con mapas de `import.meta.glob` y nombres validados.
+- **Parsing en build**: `svelte.config.js` consume `levels.meta.json` y
+  `questions.meta.json` generados por `tools/lib/manifest.js`, sin regex ni `Function`.
 
 ## Glosario
 

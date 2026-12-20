@@ -7,15 +7,29 @@ describe('sanitize', () => {
   });
 
   it('strips unquoted event handlers from allowed tags', () => {
-    expect(sanitize('<img src=x onerror=alert(1)>')).toBe('<img src="x" />');
+    expect(sanitize('<img src=x onerror=alert(1)>')).toBe('<img src="x">');
   });
 
   it('strips quoted event handlers from allowed tags', () => {
-    expect(sanitize('<img src="x" onerror="alert(1)">')).toBe('<img src="x" />');
+    expect(sanitize('<img src="x" onerror="alert(1)">')).toBe('<img src="x">');
+  });
+
+  it('strips event handlers case-insensitively', () => {
+    expect(sanitize('<IMG SRC=x ONERROR=alert(1)>')).toBe('<img src="x">');
   });
 
   it('blocks javascript URLs in links', () => {
     expect(sanitize('<a href="javascript:alert(1)">x</a>')).toBe('<a>x</a>');
+  });
+
+  it('blocks javascript URLs with mixed case and control characters', () => {
+    expect(sanitize('<a href="JaVaScRiPt:alert(1)">x</a>')).toBe('<a>x</a>');
+    expect(sanitize('<a href="java\nscript:alert(1)">x</a>')).toBe('<a>x</a>');
+  });
+
+  it('blocks data URLs and protocol-relative URLs', () => {
+    expect(sanitize('<a href="data:text/html,<script>alert(1)</script>">x</a>')).toBe('<a>x</a>');
+    expect(sanitize('<a href="//evil.test">x</a>')).toBe('<a>x</a>');
   });
 
   it('removes iframe elements', () => {
