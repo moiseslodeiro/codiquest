@@ -24,7 +24,7 @@ Test runner: `pnpm test` (Vitest), `pnpm lint` (Prettier + ESLint), `pnpm build`
 - T6: Move quiz scoring/timer/selection logic out of Svelte templates into pure functions. Route: inline. Status: pending.
 - T7: Generator output hygiene (used imports only, shared styles, formatted output) and remove ESLint overrides. Route: inline. Status: pending.
 - T8: Replace regex sanitizer with `sanitize-html` allowlist and regression tests for bypass cases. Route: inline. Status: done.
-- T9: Extract renderers/templates from `tools/module.js` and `tools/convert.js` into `tools/lib/`. Route: inline. Status: pending.
+- T9: Extract renderers/templates from `tools/module.js` and `tools/convert.js` into `tools/lib/`. Route: inline. Status: done.
 
 ## Log
 
@@ -36,3 +36,4 @@ Test runner: `pnpm test` (Vitest), `pnpm lint` (Prettier + ESLint), `pnpm build`
 - L6: T3 evidence. RED: new `tools/lib` tests failed on missing modules. GREEN: `tools/lib/markdown.js` and `tools/lib/questions.js` extracted with 16 unit tests; CLIs import them; test sandbox copies `tools/lib`. Full suite 61/61, `pnpm lint` green.
 - L7: T4 evidence. RED: search and module-loader tests failed on missing `src/lib/domain/search.js` and `src/lib/services/modules.js`. GREEN: `loadModule`, `loadPageComponent`, `hasModule`, `hasPageComponent`, `listModuleNames` and `loadSearchIndex` centralize all dynamic imports and `import.meta.glob` maps; `Search.svelte` uses `searchModules` from the domain layer. 12 new tests, full suite 73/73, `pnpm lint` and `pnpm build` green.
 - L8: T5 evidence. Added `tools/lib/manifest.js` with 5 tests; `tools/module.js` and `tools/convert.js` write `levels.meta.json` and `questions.meta.json`; migrated the 5 existing modules; `svelte.config.js` reads metadata with `JSON.parse` instead of regex + `Function`, and now globs module directories with a trailing slash to drop the bogus `/module.js` prerender entries. Full suite 80/80, `pnpm lint` and `pnpm build` green.
+- L9: T9 evidence. RED: renderer and template tests failed on missing modules. GREEN: `tools/lib/markdown-renderer.js` (code, link and message rendering plus `configureMarked`) and `tools/lib/templates.js` (page, index, levels, questions, prerender and main module files) extracted with 15 unit tests. `tools/module.js` drops from 430 to about 175 lines; `tools/convert.js` uses the shared renderers. Full suite 95/95, `pnpm lint` green.

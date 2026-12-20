@@ -16,7 +16,17 @@ import {
   parseTestBlock,
   removeResourcesSection
 } from './lib/markdown.js';
+import { configureMarked } from './lib/markdown-renderer.js';
 import { writeLevelsMeta, writeQuestionsMeta } from './lib/manifest.js';
+import {
+  buildLevelsArray,
+  renderEmptyQuestionsFile,
+  renderIndexFile,
+  renderLevelsFile,
+  renderMainModuleFile,
+  renderPageFile,
+  renderPrerenderPage
+} from './lib/templates.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -49,139 +59,9 @@ if (!fs.existsSync(fullPath)) {
   process.exit(1);
 }
 
-// Defs
 let markdown = fs.readFileSync(fullPath, 'utf-8');
 markdown = maskHashesInFileBlocks(markdown);
-
-const renderer = new marked.Renderer();
-
-renderer.code = (code, language = '') => {
-  const escapeHtml = (str) =>
-    str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/{/g, '&#123;')
-      .replace(/}/g, '&#125;');
-
-  const componentMatch = language.match(/^([A-Z][\w]*)\s+(.*)/);
-  if (componentMatch) {
-    const [, component, props] = componentMatch;
-
-    const escapeSlotContent = (str) =>
-      str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/{/g, '&#123;')
-        .replace(/}/g, '&#125;');
-
-    const safeContent = escapeSlotContent(code.trim());
-
-    return `<${component} ${props}>
-${safeContent}
-</${component}>`;
-  }
-
-  const escaped = escapeHtml(code);
-  return `<Code codeLang="${language}">
-${escaped}
-</Code>`;
-};
-
-renderer.link = (href, title, text) => {
-  const escapeHtml = (str) =>
-    str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-  const safeHref = (href.startsWith('/') ? '{base}' : '') + escapeHtml(href);
-  const safeTitle = title ? ` title="${escapeHtml(title)}"` : '';
-  const safeText = escapeHtml(text);
-  const url = new URL(href, 'https://codiquest.com'); // fallback url
-  const hostname = url.hostname;
-
-  let domainClass = '';
-
-  if (hostname.includes('youtube.com') || hostname.includes('youtu.be')) {
-    domainClass = 'yt';
-  } else if (hostname.includes('medium.com')) {
-    domainClass = 'medium';
-  } else if (hostname.includes('dev.to')) {
-    domainClass = 'devto';
-  } else if (hostname.includes('wikipedia.org')) {
-    domainClass = 'wikipedia';
-  } else if (hostname.includes('lenguajejs.com') || hostname.includes('lenguajecss.com')) {
-    domainClass = 'manz';
-  } else if (hostname.includes('github.com')) {
-    domainClass = 'github';
-  } else if (/^https?:/.test(href)) {
-    domainClass = 'external';
-  } else if (hostname.includes('codiquest.com') || hostname.startsWith('/')) {
-    domainClass = 'internal';
-  } else {
-    console.log(hostname);
-  }
-
-  const rel = /^https?:/.test(href) ? ' rel="noopener noreferrer"' : '';
-  const target = /^https?:/.test(href) ? ' target="_blank"' : '';
-
-  return `<a href="${safeHref}" class="link link-primary ${domainClass}"${safeTitle}${target}${rel}>${safeText}</a>`;
-};
-
-marked.setOptions({ gfm: true, breaks: true, renderer });
-
-marked.use({
-  walkTokens(token) {
-    if (token.type === 'paragraph' && /^::: code\s*/.test(token.raw)) {
-      const match = token.raw.match(/^::: code\s*(\w*)\n([\s\S]+?)\n:::/);
-      if (match) {
-        token.type = 'code';
-        token.lang = match[1] || '';
-        token.text = match[2].trim();
-        token.tokens = [];
-        token.fenced = true;
-      }
-    }
-    if (token.type === 'paragraph' && token.text?.startsWith('[!')) {
-      const match = token.text.match(/^\[!(\w+)\]\s+([\s\S]+)/);
-      if (match) {
-        token.type = 'message';
-        token.messageType = match[1].toUpperCase();
-        token.text = match[2].trim();
-      }
-    }
-  },
-  extensions: [
-    {
-      name: 'message',
-      level: 'block',
-      start(src) {
-        return src.match(/^\[!(\w+)\]/)?.index;
-      },
-      tokenizer(src) {
-        const rule = /^\[!(\w+)\]\s+(.+?)(?:\n|$)/;
-        const match = rule.exec(src);
-        if (match) {
-          return {
-            type: 'message',
-            raw: match[0],
-            messageType: match[1].toUpperCase(),
-            text: match[2].trim()
-          };
-        }
-      },
-      renderer(token) {
-        const escapedText = token.text
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/{/g, '&#123;')
-          .replace(/}/g, '&#125;');
-
-        return `<Message type="${token.messageType}">${escapedText}</Message>`;
-      }
-    }
-  ]
-});
+configureMarked(marked);
 
 const sections = parseSections(markdown);
 
@@ -229,81 +109,7 @@ contentSections.forEach((section, i) => {
       .replaceAll(/<Browser>(.*)?<\/p>/g, '<Browser><p>$1</p>')
       .replaceAll('&#123;base&#125;', '{base}');
 
-    parsed = `
-<!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
-<script>
-  import Alert from '$lib/components/Alert.svelte';
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import ModalImage from '$lib/components/ModalImage.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import Browser from '$lib/components/Browser.svelte';
-  import { base } from '$app/paths';
-`;
-
-    if (resources.length > 0) {
-      parsed += `
-  const resources = ${JSON.stringify(resources, null, 2)};`;
-    }
-
-    parsed += `</script>`.trim();
-    const pageOpenTag = resources.length > 0 ? '<Page {resources}>' : '<Page>';
-    parsed +=
-      pageOpenTag +
-      `
-${safeHtml}
-</Page>
-<style>
-ul,
-ol {
-  padding-left: 1.5rem;
-  margin-left: 0;
-  margin-bottom: 10px;
-}
-
-ul > li,
-ol > li {
-  #list-style-position: inside;
-}
-
-ol > li {
-  list-style-type: decimal-leading-zero;
-}
-
-ul {
-  list-style-type: disc;
-  margin-bottom: 10px;
-}
-
-ul ul {
-  padding-left: 1.25rem;
-  list-style-type: circle;
-}
-
-ul ul ul {
-  padding-left: 1.25rem;
-  list-style-type: square;
-}
-
-ul ul ul ul {
-  padding-left: 1.25rem;
-  list-style-type: disc;
-}
-
-hr {
-  margin: 10px 0 10px 0;
-  clear: both;
-}
-
-code {
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 0.9rem;
-  background-color: #f5f5f5;
-  padding: 0.2rem 0.4rem;
-  border-radius: 4px;}
-</style>
-`.trim();
+    parsed = renderPageFile({ safeHtml, resources });
   }
 
   const outPath = path.join(outputDir, `${section.slug}.svelte`);
@@ -313,85 +119,24 @@ code {
 // index.svelte
 const introRaw = introSection.content.trim();
 const enhancedIntro = parseImagesToModal(parseMessageBlocks(introRaw));
-
-const parsedIntroBody = marked.parse(enhancedIntro).trim();
-const introBaseImport = parsedIntroBody.includes('{base}')
-  ? `<script>
-  import { base } from '$app/paths';
-</script>
-`
-  : '';
-
-const parsedIntro = `
-<!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
-${introBaseImport}<section>
-${parsedIntroBody}
-</section>
-<style>
-	p {
-		line-height: 1.625;
-		margin-bottom: 0.5rem;
-	}
-	ul > li {
-		list-style: inside;
-	}
-  ol > li {
-  		list-style: decimal-leading-zero;
-  }
-  hr {
-    margin-top: 10px;
-    margin-bottom: 10px;
-
-  }
-</style>
-`.trim();
-
+const parsedIntro = renderIndexFile({ introBody: marked.parse(enhancedIntro).trim() });
 const indexPath = path.join(outputDir, 'index.svelte');
 fs.writeFileSync(indexPath, parsedIntro, 'utf-8');
 
 // +page.js
 const prerenderPagePath = path.join(moduleFolder, '+page.js');
-const prerenderPageContent =
-  `// This file has been automatically generated by Codiquest parser. Do not edit it by hand or your changes will be lost\n` +
-  `export const prerender = true;`;
-fs.writeFileSync(prerenderPagePath, prerenderPageContent, 'utf-8');
+fs.writeFileSync(prerenderPagePath, renderPrerenderPage(), 'utf-8');
 
 // levels.auto.js
-const levelsArray = sections.map((section, i) => {
-  const isIndex = i === 0;
-  const page = isIndex ? 'index' : section.slug;
-  let title = null;
-  let labels = null;
-
-  if (!isIndex) {
-    if (section.title.includes('::')) {
-      const parts = section.title.split('::');
-      title = parts[0].trim();
-      labels = parts[1].split(',').map((label) => label.trim());
-    } else {
-      title = section.title.trim();
-      labels = [];
-    }
-  }
-
-  return title ? { page, title, labels } : { page };
-});
-
+const levelsArray = buildLevelsArray(sections);
 const levelsJsPath = path.join(moduleFolder, 'levels.auto.js');
-const levelsContent =
-  `// This file has been automatically generated by Codiquest parser. Do not edit it by hand or your changes will be lost\n\n` +
-  `export const levels = ${JSON.stringify(levelsArray, null, 2)};\n`;
-fs.writeFileSync(levelsJsPath, levelsContent, 'utf-8');
+fs.writeFileSync(levelsJsPath, renderLevelsFile(levelsArray), 'utf-8');
 writeLevelsMeta(moduleFolder, levelsArray);
 
 // questions.auto.js
 const questionsJsPath = path.join(moduleFolder, 'questions.auto.js');
-const questionsContent =
-  `// This file has been automatically generated by Codiquest parser. Do not edit it by hand or your changes will be lost\n\n` +
-  `export const questions = ${JSON.stringify([], null, 2)};\n`;
-
 if (!fs.existsSync(questionsJsPath)) {
-  fs.writeFileSync(questionsJsPath, questionsContent, 'utf-8');
+  fs.writeFileSync(questionsJsPath, renderEmptyQuestionsFile(), 'utf-8');
   writeQuestionsMeta(moduleFolder, 0);
 } else {
   console.info(
@@ -403,28 +148,11 @@ if (!fs.existsSync(questionsJsPath)) {
 
 const mainModulePath = path.join(moduleBaseDir, `${moduleName}.js`);
 if (!fs.existsSync(mainModulePath)) {
-  const moduleJsContent = `
-// Created using Codiquest Markdown Parser. You can edit this file safely (it won't be overwritten by the parser),
-// Drink water, stay active and keep coding! | •⩊• |
-
-export const moduleInfo = {
-  title: '${moduleName[0].toUpperCase() + moduleName.slice(1)}',
-  shortDescription: 'Welcome to my ${moduleName} module!',
-  public: ${args[2] === 'public' || process.env.PUBLIC === 'true' ? 'true' : 'false'},
-  linksTo: '${moduleName}',
-  image: 'codibg.webp',
-  tags: ["${moduleName}"],
-  isNew: true
-};
-
-import { levels } from './${moduleName}/levels.auto.js';
-import { questions } from './${moduleName}/questions.auto.js';
-
-export { levels, questions };
-
-// Uncomment the following lines to automatically add all questions to the levels array
-// questions.forEach((_, i) => levels.push({ question: i, title: \`Pregunta \${i + 1}\` }));
-`;
+  const moduleJsContent = renderMainModuleFile({
+    moduleName,
+    isPublic: args[2] === 'public' || process.env.PUBLIC === 'true',
+    headerSuffix: ','
+  });
 
   fs.writeFileSync(mainModulePath, moduleJsContent, 'utf-8');
 }
