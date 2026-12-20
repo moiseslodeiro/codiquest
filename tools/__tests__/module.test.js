@@ -274,4 +274,22 @@ Contenido.
     expect(sandbox.readFile('src/modules/modulo_prueba.js')).toBe('// keep module');
     expect(result.stdout).toContain('already exists, skipping creation');
   });
+
+  it('produces identical files when the same module is generated twice', () => {
+    writeModuleFixture(`# Módulo de prueba
+
+Intro.
+
+# Sección :: uno
+
+Texto con **negrita** y [enlace](/docs).
+`);
+
+    sandbox.run('module.js', ['fixtures/test.module.md', 'modulo_prueba', 'public']);
+    const first = sandbox.snapshot('src/modules');
+    sandbox.run('module.js', ['fixtures/test.module.md', 'modulo_prueba', 'public']);
+    const second = sandbox.snapshot('src/modules');
+
+    expect(second).toEqual(first);
+  });
 });

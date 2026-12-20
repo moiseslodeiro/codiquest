@@ -17,7 +17,8 @@
     "convert:all": "find src/raw -name \"*.questions.md\" -exec node tools/convert.js {} \\;",
     "module:all": "find src/raw -name \"*.module.md\" -exec node tools/module.js {} \\;",
     "clean:doc": "find docs -type f -name \"*.md\" -exec sh -c 'for f; do n=$(basename \"$f\" .md); [ \"$n\" = \"docs\" ] && continue; rm -rf \"src/modules/$n.js\" \"src/modules/$n\"; done; rm -rf \"src/modules/docs\"' sh {} +",
-    "build:doc": "find docs -name \"*.md\" -exec node tools/module.js {} \\;"
+    "build:doc": "find docs -name \"*.md\" -exec node tools/module.js {} \\;",
+    "check:content": "node tools/check-content.js"
   },
   "devDependencies": {
     "@sveltejs/adapter-auto": "^2.0.0",

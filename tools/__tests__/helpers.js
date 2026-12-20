@@ -5,6 +5,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
   symlinkSync,
   writeFileSync
@@ -49,6 +50,18 @@ export function createSandbox() {
         encoding: 'utf-8',
         env: { ...process.env, PUBLIC: '', ...options.env }
       });
+    },
+    snapshot(relativePath = '') {
+      const snapshot = {};
+      const walk = (dir) => {
+        for (const entry of readdirSync(dir, { withFileTypes: true })) {
+          const fullPath = join(dir, entry.name);
+          if (entry.isDirectory()) walk(fullPath);
+          else snapshot[fullPath.slice(root.length + 1)] = readFileSync(fullPath, 'utf-8');
+        }
+      };
+      walk(join(root, relativePath));
+      return snapshot;
     },
     cleanup() {
       rmSync(root, { recursive: true, force: true });

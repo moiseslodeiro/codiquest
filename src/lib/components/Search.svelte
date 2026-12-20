@@ -8,6 +8,8 @@
   let allModulesData = [];
   let filteredModules = [];
   let dropdownOpen = false;
+  let selectedIndex = 0;
+  let modulesPromise = null;
 
   let inputEl;
   let desktopInputEl;
@@ -19,7 +21,6 @@
   }
 
   onMount(() => {
-    loadModules();
     detectMobile();
     window.addEventListener('resize', detectMobile);
     window.addEventListener('keydown', handleKeydown);
@@ -29,12 +30,24 @@
     window.removeEventListener('keydown', handleKeydown);
   });
 
-  async function loadModules() {
-    try {
-      allModulesData = await loadSearchIndex();
-    } catch (error) {
-      console.error('Error al cargar los módulos:', error);
+  function ensureModulesLoaded() {
+    if (!modulesPromise) {
+      modulesPromise = loadSearchIndex()
+        .then((items) => {
+          allModulesData = items;
+        })
+        .catch((error) => {
+          console.error('Error al cargar los módulos:', error);
+        });
     }
+    return modulesPromise;
+  }
+
+  function selectedResult() {
+    if (filteredModules.length === 0) return null;
+    return (
+      filteredModules[Math.min(selectedIndex, filteredModules.length - 1)] || filteredModules[0]
+    );
   }
 
   $: filteredModules = searchTerm.trim() ? searchModules(allModulesData, searchTerm) : [];
@@ -53,6 +66,7 @@
       dialogEl.close();
     }
     searchTerm = '';
+    selectedIndex = 0;
   }
 
   function handleBackdropClick(event) {
@@ -61,29 +75,37 @@
     }
   }
 
+  function isSearchInputFocused() {
+    return document.activeElement === inputEl || document.activeElement === desktopInputEl;
+  }
+
   function handleKeydown(evt) {
     if (dialogEl?.open && evt.key === 'Escape') {
       closeSearchModal();
     }
-    if (
-      dialogEl?.open &&
-      evt.key === 'Enter' &&
-      filteredModules.length > 0 &&
-      document.activeElement === inputEl
-    ) {
-      const first = filteredModules[0];
-      goto(`/${first.module.path}/${first.page}`);
-      closeSearchModal();
+
+    if (isSearchInputFocused() && (evt.key === 'ArrowDown' || evt.key === 'ArrowUp')) {
+      if (filteredModules.length > 0) {
+        evt.preventDefault();
+        const delta = evt.key === 'ArrowDown' ? 1 : -1;
+        selectedIndex = (selectedIndex + delta + filteredModules.length) % filteredModules.length;
+      }
+      return;
     }
-    if (
-      !isMobile &&
-      evt.key === 'Enter' &&
-      dropdownOpen &&
-      filteredModules.length > 0 &&
-      document.activeElement === desktopInputEl
-    ) {
-      const first = filteredModules[0];
-      goto(`/${first.module.path}/${first.page}`);
+
+    if (evt.key !== 'Enter' || filteredModules.length === 0) return;
+
+    const result = selectedResult();
+    if (!result) return;
+
+    if (dialogEl?.open && document.activeElement === inputEl) {
+      goto(`/${result.module.path}/${result.page}`);
+      closeSearchModal();
+      return;
+    }
+
+    if (!isMobile && dropdownOpen && document.activeElement === desktopInputEl) {
+      goto(`/${result.module.path}/${result.page}`);
       dropdownOpen = false;
     }
   }
@@ -101,7 +123,11 @@
       placeholder="Buscar…"
       aria-label="Buscar"
       bind:value={searchTerm}
-      on:focus={() => (dropdownOpen = !!searchTerm.trim())}
+      on:focus={() => {
+        dropdownOpen = !!searchTerm.trim();
+        ensureModulesLoaded();
+      }}
+      on:input={() => (selectedIndex = 0)}
     />
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -121,11 +147,12 @@
       class="absolute left-0 right-0 mt-1 bg-base-200 border border-base-300 rounded-box shadow-lg z-50 max-h-80 overflow-y-auto w-full"
     >
       {#if filteredModules.length > 0}
-        {#each filteredModules as item}
+        {#each filteredModules as item, index}
           <li>
             <a
               href={`/${item.module.path}/${item.page}`}
               class="flex items-center justify-between px-3 py-2 hover:bg-base-300 transition"
+              class:bg-base-300={index === selectedIndex}
               on:click={() => (dropdownOpen = false)}
             >
               <span class="font-medium">{item.title || item.page}</span>
@@ -141,7 +168,14 @@
 </div>
 
 <div class="block md:hidden">
-  <button class="btn btn-ghost" aria-label="Buscar" on:click={openSearchModal}>
+  <button
+    class="btn btn-ghost"
+    aria-label="Buscar"
+    on:click={() => {
+      ensureModulesLoaded();
+      openSearchModal();
+    }}
+  >
     <svg
       xmlns="http://www.w3.org/2000/svg"
       class="h-6 w-6"
@@ -203,7 +237,12 @@
           placeholder="Buscar…"
           aria-label="Buscar"
           bind:value={searchTerm}
-          on:input={() => (dropdownOpen = true)}
+          on:focus={ensureModulesLoaded}
+          on:input={() => {
+            dropdownOpen = true;
+            selectedIndex = 0;
+            ensureModulesLoaded();
+          }}
           autocomplete="off"
           autocorrect="off"
           autocapitalize="off"
@@ -226,11 +265,12 @@
       <div class="overflow-y-auto flex-1 rounded-b-box">
         {#if filteredModules.length > 0}
           <ul>
-            {#each filteredModules as item}
+            {#each filteredModules as item, index}
               <li>
                 <a
                   href={`/${item.module.path}/${item.page}`}
                   class="flex items-center justify-between px-3 py-2 hover:bg-base-300 transition rounded-box"
+                  class:bg-base-300={index === selectedIndex}
                   on:click={closeSearchModal}
                 >
                   <span class="font-medium">{item.title || item.page}</span>

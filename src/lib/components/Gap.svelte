@@ -1,6 +1,5 @@
 <script>
-  import { onMount } from 'svelte';
-  import { createEventDispatcher } from 'svelte';
+  import { onMount, createEventDispatcher } from 'svelte';
   import { sanitize } from '$lib/services/sanitize.js';
 
   import NextLevelButton from '$lib/components/NextLevelButton.svelte';
@@ -19,7 +18,9 @@
   export let fakeOptions = [];
 
   let isFailed = false;
-  let prismBLock = '';
+  let prismBlock = '';
+  let buttonsLocked = false;
+  let gapValues = {};
 
   const nullishLang = { comment: /^$/ };
   const reCode = /(\$.*?\$)/g;
@@ -30,16 +31,12 @@
 
   let showButtons = [];
   let answers = [];
-  let tmpSplit = [];
-
   let buttonArray = [];
-  let _order = 0;
   let gapSize = 0;
-  let splittedByLines = [];
 
   try {
     fakeOptions = fakeOptions.map(
-      (s) => (s.startsWith('$') ? '' : '$') + s + (s.endsWith('$') ? '' : '$')
+      (value) => (value.startsWith('$') ? '' : '$') + value + (value.endsWith('$') ? '' : '$')
     );
 
     showButtons =
@@ -56,46 +53,36 @@
   });
 
   try {
-    prismBLock = Prism.highlight(codeBlock, Prism.languages[codeLang], codeLang);
+    prismBlock = Prism.highlight(codeBlock, Prism.languages[codeLang], codeLang);
   } catch (e) {
-    prismBLock = Prism.highlight(codeBlock, nullishLang, '');
+    prismBlock = Prism.highlight(codeBlock, nullishLang, '');
     console.warn(`Warning! "${codeLang}" is not valid Prism language for Codi :(`);
   }
 
-  splittedByLines = prismBLock.split('\n');
-  splittedByLines.forEach((element) => {
-    if (element.match(reCode)) {
-      tmpSplit = element.split(reCode);
-      gaps.push([]);
-      tmpSplit.forEach((match) =>
-        match.startsWith('$') && match.endsWith('$')
-          ? gaps[gaps.length - 1].push({ element: match, type: 'input', value: _order++ })
-          : gaps[gaps.length - 1].push({ element: match })
+  let inputOrder = 0;
+  for (const line of prismBlock.split('\n')) {
+    if (line.match(reCode)) {
+      const lineParts = line.split(reCode);
+      gaps.push(
+        lineParts.map((match) =>
+          match.startsWith('$') && match.endsWith('$')
+            ? { element: match, type: 'input', value: inputOrder++ }
+            : { element: match }
+        )
       );
     } else {
-      gaps.push([element]);
+      gaps.push([line]);
     }
-  });
-
-  if (splittedByLines[0].length === 0) {
-    splittedByLines[0] = 'asfasf';
   }
 
-  function blockButtons() {
-    const buttonsGaps = document.querySelectorAll('.btn');
-    buttonsGaps.forEach((button) => {
-      button.disabled = true;
-    });
-  }
+  function handleClick(value, buttonIndex) {
+    if (answers.length >= buttonsGaps.length) return;
 
-  function handleClick(value, element) {
-    answers = [...answers];
-    buttonArray.push(element);
-    document.querySelectorAll('span.input')[gapSize++].innerText = value.replace(reButton, '$1');
-    if (answers.length < buttonsGaps.length) {
-      answers.push(value);
-      element.disabled = true;
-    }
+    const orderIndex = gapSize;
+    answers = [...answers, value];
+    buttonArray = [...buttonArray, buttonIndex];
+    gapValues = { ...gapValues, [orderIndex]: value.replace(reButton, '$1') };
+    gapSize += 1;
   }
 
   function checkSolution() {
@@ -103,7 +90,7 @@
 
     if (isSolved) {
       if (!inTestMode) {
-        blockButtons();
+        buttonsLocked = true;
         isFailed = false;
       } else {
         dispatch('message', {
@@ -117,17 +104,18 @@
   }
 
   function undo() {
-    document.querySelectorAll('span.input')[--gapSize].innerText = '';
-    buttonArray[gapSize].disabled = false;
-    buttonArray.pop();
-    answers.pop();
+    if (gapSize === 0) return;
+    const lastOrder = gapSize - 1;
+    const nextValues = { ...gapValues };
+    delete nextValues[lastOrder];
+    gapValues = nextValues;
+    buttonArray = buttonArray.slice(0, -1);
+    answers = answers.slice(0, -1);
+    gapSize = lastOrder;
   }
 
   function reset() {
-    buttonArray.forEach((element) => {
-      element.removeAttribute('disabled');
-      document.querySelectorAll('span.input')[--gapSize].innerText = '';
-    });
+    gapValues = {};
     answers = [];
     buttonArray = [];
     gapSize = 0;
@@ -149,7 +137,9 @@
       {:else}
         {#each line as gapLine}
           {#if gapLine.type}
-            <span class="input input-bordered rounded input-xs min-w-1 min-h-1"></span>
+            <span class="input input-bordered rounded input-xs min-w-1 min-h-1"
+              >{gapValues[gapLine.value] || ''}</span
+            >
           {:else}
             {@html sanitize(gapLine.element)}
           {/if}
@@ -169,12 +159,11 @@
 
 <div class="flow-root mt-2 overflow-x-hidden">
   <div class="float-left flex-wrap flex gap-2 sm:w-full sm:w-auto md:w-2/3">
-    {#each showButtons as button}
+    {#each showButtons as button, index}
       <button
         class="btn no-animation w-1/4"
-        on:click={(e) => {
-          handleClick(button, e.target);
-        }}>{button.replace(reButton, '$1')}</button
+        disabled={buttonsLocked || buttonArray.includes(index)}
+        on:click={() => handleClick(button, index)}>{button.replace(reButton, '$1')}</button
       >
     {/each}
   </div>

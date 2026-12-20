@@ -43,4 +43,16 @@ describe('module loader service', () => {
     const index = await loadSearchIndex();
     expect(index.some((item) => item.module.path === 'docs' && item.page === 'index')).toBe(true);
   });
+
+  it('every listed module exports moduleInfo, levels and questions arrays', async () => {
+    const violations = [];
+    for (const name of listModuleNames()) {
+      const mod = await loadModule(name);
+      if (!mod.moduleInfo || typeof mod.moduleInfo !== 'object')
+        violations.push(`${name}: moduleInfo`);
+      if (!Array.isArray(mod.levels)) violations.push(`${name}: levels`);
+      if (!Array.isArray(mod.questions)) violations.push(`${name}: questions`);
+    }
+    expect(violations).toEqual([]);
+  });
 });

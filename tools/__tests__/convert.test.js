@@ -125,4 +125,20 @@ export const levels = [];
     expect(sandbox.readFile('src/modules/convmod.js')).toBe('// keep module');
     expect(result.stdout).toContain('already exists, skipping creation');
   });
+
+  it('produces identical files when the same questions file is converted twice', () => {
+    writeQuestionsFixture(`Título del módulo
+---
+¿Pregunta?
+[x] Correcta
+[ ] Incorrecta
+`);
+
+    sandbox.run('convert.js', ['fixtures/test.questions.md', 'convmod']);
+    const first = sandbox.snapshot('src/modules');
+    sandbox.run('convert.js', ['fixtures/test.questions.md', 'convmod']);
+    const second = sandbox.snapshot('src/modules');
+
+    expect(second).toEqual(first);
+  });
 });

@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { sanitize } from '$lib/services/sanitize.js';
+  import { decodeHtmlEntities, highlightCode, waitForPrism } from '$lib/services/prism.js';
   import { base } from '$app/paths';
 
   import '$lib/third/prism/prism.css';
@@ -16,51 +17,10 @@
   let data;
   let prismBlock = '';
   let isReady = false;
-  const nullishLang = { comment: /^$/ };
-
-  function decodeHTMLEntities(str) {
-    const textarea = document.createElement('textarea');
-    textarea.innerHTML = str;
-    return textarea.value;
-  }
-
-  function removeSharedIndentation(lines) {
-    const nonEmptyLines = lines.filter((line) => line.trim() !== '');
-    const minIndent = nonEmptyLines.reduce((min, line) => {
-      const match = line.match(/^ */);
-      return match ? Math.min(min, match[0].length) : min;
-    }, Infinity);
-    return lines.map((line) => line.slice(minIndent));
-  }
-
   async function render(code) {
     await waitForPrism();
-
-    const lang = Prism.languages[codeLang] || nullishLang;
-    const cleanedLines = removeSharedIndentation(code.split('\n'));
-
-    if (showLines) {
-      const highlightedLines = cleanedLines.map((line, idx) => {
-        const html = Prism.highlight(line || ' ', lang, codeLang);
-        return `<span class="line" data-line-number="${idx + 1}"><span>${html}</span></span>`;
-      });
-      prismBlock = highlightedLines.join('\n');
-    } else {
-      prismBlock = Prism.highlight(cleanedLines.join('\n'), lang, codeLang);
-    }
-
+    prismBlock = highlightCode(code, { codeLang, showLines });
     isReady = true;
-  }
-
-  function waitForPrism() {
-    return new Promise((resolve) => {
-      const interval = setInterval(() => {
-        if (window.Prism?.highlight) {
-          clearInterval(interval);
-          resolve();
-        }
-      }, 10);
-    });
   }
 
   onMount(async () => {
@@ -78,7 +38,7 @@
             .replace(/^<div[^>]*>/, '')
             .replace(/<\/div>$/, '')
             .trim();
-          const decoded = decodeHTMLEntities(raw);
+          const decoded = decodeHtmlEntities(raw);
           await render(decoded);
           clearInterval(interval);
         }
