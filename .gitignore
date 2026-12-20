@@ -157,3 +157,5 @@ dist
 
 # Custom
 *.priv.*
+# Local AI runtime state
+.atl/
