@@ -42,7 +42,7 @@
 <div class={['dropdown dropdown-end md:hidden', open && 'dropdown-open']} bind:this={dropdownEl}>
   <button
     type="button"
-    class="btn btn-ghost rounded-btn"
+    class="btn btn-ghost"
     aria-label="Abrir menú"
     aria-haspopup="true"
     aria-expanded={open}
@@ -51,7 +51,7 @@
     ☰
   </button>
   <ul
-    class="menu dropdown-content bg-base-100 rounded-box z-[1] mt-4 w-52 p-2 shadow"
+    class="menu dropdown-content bg-base-100 rounded-box z-[1] mt-4 w-52 p-2 shadow-sm"
     aria-label={ariaLabel}
   >
     {#each items as item, index (index)}

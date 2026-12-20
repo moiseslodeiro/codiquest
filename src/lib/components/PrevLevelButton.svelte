@@ -16,7 +16,7 @@
 {#snippet previousNavigation(levelIndex, prevLevel)}
   {#if levelIndex > 1}
     <a
-      class="rounded btn btn-outline btn-primary w-full no-animation"
+      class="rounded-sm btn btn-outline btn-primary w-full no-animation"
       href={resolve(toRoutePath(prevLevel, page.url))}
     >
       {message}

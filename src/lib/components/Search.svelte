@@ -114,7 +114,7 @@
 
 <div class="hidden md:block relative w-full max-w-xl mx-auto">
   <label
-    class="input input-bordered flex items-center gap-2 w-full bg-neutral-100 text-blue-950"
+    class="input flex items-center gap-2 w-full bg-neutral-100 text-blue-950"
     data-theme="synthwave"
   >
     <input
@@ -232,9 +232,7 @@
         ✕
       </button>
 
-      <label
-        class="input input-bordered flex items-center gap-2 w-full bg-neutral-100 text-blue-950 mb-3"
-      >
+      <label class="input flex items-center gap-2 w-full bg-neutral-100 text-blue-950 mb-3">
         <input
           bind:this={inputEl}
           type="text"

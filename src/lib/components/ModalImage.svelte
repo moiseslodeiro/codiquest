@@ -34,15 +34,15 @@
     onclick={openModal}
     aria-label="Abrir imagen ampliada"
     data-testid="image-button"
-    class="rounded mx-2 p-2 mb-4 border-2 bg-transparent cursor-pointer w-full sm:{width} {alignmentClass}"
+    class="rounded-sm mx-2 p-2 mb-4 border-2 bg-transparent cursor-pointer w-full sm:{width} {alignmentClass}"
   >
-    <img src={resolveSrc(src)} {alt} class="rounded w-full object-cover" loading="lazy" />
+    <img src={resolveSrc(src)} {alt} class="rounded-sm w-full object-cover" loading="lazy" />
   </button>
 {:else}
   <img
     src={resolveSrc(src)}
     {alt}
-    class="rounded mx-2 border-2 {width} {alignmentClass}"
+    class="rounded-sm mx-2 border-2 {width} {alignmentClass}"
     loading="lazy"
   />
 {/if}
@@ -57,7 +57,7 @@
     <button
       type="button"
       aria-label="Cerrar modal"
-      class="absolute inset-0 z-40 bg-black/60 backdrop-blur-sm cursor-pointer"
+      class="absolute inset-0 z-40 bg-black/60 backdrop-blur-xs cursor-pointer"
       onclick={closeModal}
     ></button>
     <div

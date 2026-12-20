@@ -49,7 +49,9 @@
   {/key}
 </main>
 
-<footer class="footer items-center p-4 bg-neutral text-neutral-content sticky top-[100vh] mt-5">
+<footer
+  class="footer footer-horizontal items-center p-4 bg-neutral text-neutral-content sticky top-[100vh] mt-5"
+>
   <div class="flex items-center justify-between w-full container md:mx-auto max-w-5xl">
     <div class="flex items-center">
       <img src="/img/codi/favicon.webp" alt="It's a me! Codi!" class="h-4 w-4" />

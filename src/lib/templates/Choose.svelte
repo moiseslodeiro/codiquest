@@ -98,7 +98,7 @@
   {#if inTestMode}
     <p
       class={[
-        'font-normal mb-3 p-3 rounded',
+        'font-normal mb-3 p-3 rounded-sm',
         isCorrect === true ? 'bg-green-300' : '',
         isCorrect === false || (showCorrectAnswers && isCorrect == undefined) ? 'bg-red-300' : ''
       ]}
@@ -106,11 +106,11 @@
       {@html sanitize(text)}
     </p>
 
-    <div class="form-control">
+    <div class="flex flex-col">
       {#each answers as answer, answerIndex (answerIndex)}
         <div
           class={[
-            'mb-1 border-green-300 rounded',
+            'mb-1 border-green-300 rounded-sm',
             page.url.searchParams.get('ac') == 'true' &&
             showCorrectAnswers &&
             answer.correct === true
@@ -129,7 +129,7 @@
       {/each}
     </div>
   {:else}
-    <div role="tablist" class="tabs tabs-bordered mt-3 overflow-x-hidden">
+    <div role="tablist" class="tabs tabs-border mt-3 overflow-x-hidden">
       <Tab checked="true" title="Pregunta">
         <p
           class={[
@@ -143,7 +143,7 @@
         </p>
         <hr class="my-3" />
 
-        <div class="form-control">
+        <div class="flex flex-col">
           {#each answers as button, buttonIndex (buttonIndex)}
             <ChooseOption
               {questionType}
@@ -169,11 +169,11 @@
 
         {#if !inTestMode}
           <div class="flex w-full my-3 overflow-x-hidden">
-            <div class="grid h-20 flex-grow card rounded-box place-items-center">
+            <div class="grid h-20 grow card rounded-box place-items-center">
               <PrevLevelButton message="Lección anterior" />
             </div>
             <div class="divider divider-horizontal"></div>
-            <div class="grid h-20 flex-grow card rounded-box place-items-center"></div>
+            <div class="grid h-20 grow card rounded-box place-items-center"></div>
           </div>
         {/if}
       </Tab>

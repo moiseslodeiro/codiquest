@@ -62,13 +62,15 @@
   </p>
   <!-- prettier-ignore -->
   <File icon="css" route="src" name="app.css" codeLang="css">
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-@tailwind typography;
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@plugin 'daisyui' &#123;
+  themes: light --default, dark --prefersdark, corporate, synthwave;
+&#125;
 
-:root &#123;
-    --rounded-box: 0.2rem;
+:root,
+[data-theme] &#123;
+  --radius-box: 0.2rem;
 &#125;
 
 a.link.external::after,
@@ -177,8 +179,9 @@ a.link::after &#123;
   <blockquote>
     <Message type="TIP">
       Por defecto, el tema que trae precargado Codiquest es `synthwave` de DaisyUI. Puedes
-      modificarlo tanto en el propio fichero `app.html` (a nivel de cabecera) como en el fichero
-      `tailwind.config.js`. Consulta la documentación de DaisyUI para más información.
+      modificarlo tanto en el propio fichero `app.html` (a nivel de cabecera) como en la
+      configuración de DaisyUI en `app.css`. Consulta la documentación de DaisyUI para más
+      información.
     </Message>
   </blockquote>
   <h3>Animación de entrada</h3>
@@ -258,7 +261,7 @@ out:fly=&#123;&#123; duration: 300 &#125;&#125;
   </p>
   <!-- prettier-ignore -->
   <File icon="html" route="src" name="app.html" codeLang="html">
-&lt;footer class="footer items-center p-4 bg-neutral text-neutral-content sticky top-[100vh] mt-5"&gt;
+&lt;footer class="footer footer-horizontal items-center p-4 bg-neutral text-neutral-content sticky top-[100vh] mt-5"&gt;
   &lt;div class="flex items-center justify-between w-full container md:mx-auto max-w-5xl"&gt;
     &lt;div class="flex items-center"&gt;
       &lt;img src="/img/codi/favicon.webp" alt="It's a me! Codi!" class="h-4 w-4" /&gt;

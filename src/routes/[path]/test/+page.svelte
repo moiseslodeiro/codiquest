@@ -47,7 +47,7 @@
     <span class="underline decoration-2 decoration-pink-500 underline-offset-4">Aleatorio</span>.
   </article>
 
-  <div role="tablist" class="tabs tabs-bordered mt-3">
+  <div role="tablist" class="tabs tabs-border mt-3">
     <Tab checked="true" title="Personalizar">
       <p>
         Selecciona, al menos, una pregunta para empezar el test. Puedes configurar el tiempo del
@@ -64,7 +64,7 @@
           </a>
         </div>
         <div>
-          <label for="my-modal" class="btn modal-button">
+          <label for="my-modal" class="btn">
             <img src="{base}/icons/gear.svg" class="h-6 w-6" alt="Botón de configuración" />
           </label>
         </div>
@@ -75,40 +75,35 @@
         <div class="modal-box">
           <h3 class="font-bold text-lg">Opciones</h3>
 
-          <div class="form-control w-100 py-4">
-            <label class="">
-              <div class="label">
-                <span class="label-text">Horas (opcional)</span>
-              </div>
+          <fieldset class="fieldset w-full py-4">
+            <label class="label" for="config-hours">Horas (opcional)</label>
+            <input
+              id="config-hours"
+              class="input join-item w-full max-w-xs input-accent border-stone-400"
+              bind:value={selectedHours}
+              type="number"
+              max="24"
+              min="0"
+              placeholder="Horas"
+            />
+          </fieldset>
+          <fieldset class="fieldset w-full">
+            <label class="label" for="config-minutes">Minutos (opcional)</label>
+            <input
+              id="config-minutes"
+              class="input join-item w-full max-w-xs input-accent border-stone-400"
+              bind:value={selectedMinutes}
+              type="number"
+              max="59"
+              min="0"
+              placeholder="Minutos"
+            />
+          </fieldset>
+          <fieldset class="fieldset w-80 mt-4">
+            <label class="label cursor-pointer" for="config-auto-correct">
+              <span>Mostrar respuestas correctas al comprobar resultado</span>
               <input
-                class="input input-bordered join-item w-full max-w-xs input-accent border-stone-400"
-                bind:value={selectedHours}
-                type="number"
-                max="24"
-                min="0"
-                placeholder="Horas"
-              />
-            </label>
-          </div>
-          <div class="form-control w-100">
-            <label class="">
-              <div class="label">
-                <span class="label-text">Minutos (opcional)</span>
-              </div>
-              <input
-                class="input input-bordered join-item w-full max-w-xs input-accent border-stone-400"
-                bind:value={selectedMinutes}
-                type="number"
-                max="59"
-                min="0"
-                placeholder="Minutos"
-              />
-            </label>
-          </div>
-          <div class="form-control w-80 mt-4">
-            <label class="cursor-pointer label">
-              <span class="label-text">Mostrar respuestas correctas al comprobar resultado</span>
-              <input
+                id="config-auto-correct"
                 type="checkbox"
                 class="toggle toggle-md toggle-primary"
                 onclick={() => {
@@ -117,7 +112,7 @@
                 checked
               />
             </label>
-          </div>
+          </fieldset>
 
           <div class="modal-action">
             <label for="my-modal" class="btn btn-primary">Aceptar</label>
@@ -162,56 +157,50 @@
       el botón para empezar.
 
       <div class="flex flex-col bg-base-200 p-5 mt-5 rounded-lg">
-        <div class="form-control w-80">
-          <label class="form-control w-full max-w-xs">
-            <div class="label">
-              <span class="label-text">Número de preguntas</span>
-              <span class="label-text-alt">&nbsp;(de 1 a {questionsNumber})</span>
-            </div>
-            <input
-              type="number"
-              placeholder="Número de preguntas"
-              min="1"
-              bind:value={selectedNumber}
-              max={questionsNumber}
-              class="input input-bordered border-stone-400 input-accent w-full max-w-xs"
-            />
+        <fieldset class="fieldset w-80">
+          <label class="label" for="random-question-count">
+            <span>Número de preguntas</span>
+            <span>&nbsp;(de 1 a {questionsNumber})</span>
           </label>
-        </div>
-        <div class="form-control w-80">
-          <label class="">
-            <div class="label">
-              <span class="label-text">Horas (opcional)</span>
-            </div>
+          <input
+            id="random-question-count"
+            type="number"
+            placeholder="Número de preguntas"
+            min="1"
+            bind:value={selectedNumber}
+            max={questionsNumber}
+            class="input border-stone-400 input-accent w-full max-w-xs"
+          />
+        </fieldset>
+        <fieldset class="fieldset w-80">
+          <label class="label" for="random-hours">Horas (opcional)</label>
+          <input
+            id="random-hours"
+            class="input join-item w-full max-w-xs input-accent border-stone-400"
+            bind:value={selectedHours}
+            type="number"
+            max="24"
+            min="0"
+            placeholder="Horas"
+          />
+        </fieldset>
+        <fieldset class="fieldset w-80">
+          <label class="label" for="random-minutes">Minutos (opcional)</label>
+          <input
+            id="random-minutes"
+            class="input join-item w-full max-w-xs input-accent border-stone-400"
+            bind:value={selectedMinutes}
+            type="number"
+            max="59"
+            min="0"
+            placeholder="Minutos"
+          />
+        </fieldset>
+        <fieldset class="fieldset w-80 mt-4">
+          <label class="label cursor-pointer" for="random-auto-correct">
+            <span>Mostrar respuestas correctas al comprobar resultado</span>
             <input
-              class="input input-bordered join-item w-full max-w-xs input-accent border-stone-400"
-              bind:value={selectedHours}
-              type="number"
-              max="24"
-              min="0"
-              placeholder="Horas"
-            />
-          </label>
-        </div>
-        <div class="form-control w-80">
-          <label class="">
-            <div class="label">
-              <span class="label-text">Minutos (opcional)</span>
-            </div>
-            <input
-              class="input input-bordered join-item w-full max-w-xs input-accent border-stone-400"
-              bind:value={selectedMinutes}
-              type="number"
-              max="59"
-              min="0"
-              placeholder="Minutos"
-            />
-          </label>
-        </div>
-        <div class="form-control w-80 mt-4">
-          <label class="cursor-pointer label">
-            <span class="label-text">Mostrar respuestas correctas al comprobar resultado</span>
-            <input
+              id="random-auto-correct"
               type="checkbox"
               class="toggle toggle-md toggle-primary"
               onclick={() => {
@@ -220,8 +209,8 @@
               checked
             />
           </label>
-        </div>
-        <div class="form-control w-80 mt-5">
+        </fieldset>
+        <div class="w-80 mt-5">
           <a
             href={resolve(`/${tech}/test/random/${selectedNumber}?${urlParams}`)}
             class="btn btn-primary"

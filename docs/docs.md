@@ -225,13 +225,15 @@ Dentro de la carpeta `src`, encontraremos en el primer nivel el fichero `app.htm
 También dentro de la carpeta `src` encontrarás el fichero `app.css`, que contiene unos estilos básicos extendidos de `tailwind` con alguna configuración particular. Estos estilos se aplican dentro del fichero `+layout.svelte`.
 
 ```File icon="css" route="src" name="app.css" codeLang="css"
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-@tailwind typography;
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@plugin 'daisyui' {
+  themes: light --default, dark --prefersdark, corporate, synthwave;
+}
 
-:root {
-    --rounded-box: 0.2rem;
+:root,
+[data-theme] {
+  --radius-box: 0.2rem;
 }
 
 a.link.external::after,
@@ -336,7 +338,7 @@ En la cabecera (parte superior de la página), podemos encontrar un pequeño log
 ```
 
 > [!TIP]
-> Por defecto, el tema que trae precargado Codiquest es `synthwave` de DaisyUI. Puedes modificarlo tanto en el propio fichero `app.html` (a nivel de cabecera) como en el fichero `tailwind.config.js`. Consulta la documentación de DaisyUI para más información.
+> Por defecto, el tema que trae precargado Codiquest es `synthwave` de DaisyUI. Puedes modificarlo tanto en el propio fichero `app.html` (a nivel de cabecera) como en la configuración de DaisyUI en `app.css`. Consulta la documentación de DaisyUI para más información.
 
 ### Animación de entrada
 
@@ -386,7 +388,7 @@ En proyectos de código o sitios web, también se puede usar para mostrar agrade
 <Message icon="codi" iconSize="10" label="Plsss" colorClass="bg-stone-50 border-pink-800 text-lime-950">Por favor, no elimines ni modifiques este pie de página. Ayuda a dar visibilidad y a apoyar el proyecto CodiQuest. 🫶</Message>
 
 ```File icon="html" route="src" name="app.html" codeLang="html"
-<footer class="footer items-center p-4 bg-neutral text-neutral-content sticky top-[100vh] mt-5">
+<footer class="footer footer-horizontal items-center p-4 bg-neutral text-neutral-content sticky top-[100vh] mt-5">
   <div class="flex items-center justify-between w-full container md:mx-auto max-w-5xl">
     <div class="flex items-center">
       <img src="/img/codi/favicon.webp" alt="It's a me! Codi!" class="h-4 w-4" />

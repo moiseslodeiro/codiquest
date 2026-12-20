@@ -141,7 +141,7 @@
       {:else}
         {#each line as gapLine, gapLineIndex (gapLineIndex)}
           {#if gapLine.type}
-            <span class="input input-bordered rounded input-xs min-w-1 min-h-1"
+            <span class="input rounded-sm input-xs min-w-1 min-h-1"
               >{gapValues[gapLine.value] || ''}</span
             >
           {:else}

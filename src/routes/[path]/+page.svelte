@@ -29,7 +29,7 @@
     {/if}
   {/await}
 
-  <div role="tablist" class="tabs tabs-bordered mt-5 mx-0">
+  <div role="tablist" class="tabs tabs-border mt-5 mx-0">
     <Tab checked="true" title="Contenido">
       <table class="table table-auto table-zebra">
         <thead>

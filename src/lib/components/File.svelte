@@ -53,10 +53,10 @@
 <div class="hidden" bind:this={data}>{@render children?.()}</div>
 
 {#if isReady}
-  <div translate="no" class="mockup-file overflow-x-auto bg-slate-900 rounded-sm mb-2">
+  <div translate="no" class="mockup-file overflow-x-auto bg-slate-900 rounded-xs mb-2">
     {#if name || (route && route.length > 0)}
       <div
-        class="bg-slate-950 text-slate-100 flex items-center px-4 py-2 border-t-2 border-amber-500 rounded-t-sm"
+        class="bg-slate-950 text-slate-100 flex items-center px-4 py-2 border-t-2 border-amber-500 rounded-t-xs"
       >
         <img class="h-4 mr-2" alt="Icono de {icon}" src="{base}/icons/{icon}.svg" />
         <span class="text-cyan-300 text-sm font-semibold">{name || 'file'}</span>

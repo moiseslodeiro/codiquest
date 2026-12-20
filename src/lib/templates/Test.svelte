@@ -97,7 +97,7 @@
 {/snippet}
 
 <div class="contents" bind:this={root}>
-  <div class="stats shadow flex flex-row">
+  <div class="stats shadow-sm flex flex-row">
     <div class="stat">
       <div class="stat-title">Resultado</div>
       <div class="stat-value">{correctAnswers}/{questions.length}</div>

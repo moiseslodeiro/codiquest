@@ -36,7 +36,7 @@
   {/if}
 
   {#if resources.length > 0}
-    <div role="tablist" class="tabs tabs-bordered mt-3">
+    <div role="tablist" class="tabs tabs-border mt-3">
       <Tab checked="true" title="<>">
         <Gaps
           {showLines}
@@ -68,11 +68,11 @@
 
   {#if !testMode}
     <div class="flex w-full my-3 overflow-x-hidden">
-      <div class="grid h-20 flex-grow card rounded-box place-items-center">
+      <div class="grid h-20 grow card rounded-box place-items-center">
         <PrevLevelButton message="Lección anterior" />
       </div>
       <div class="divider divider-horizontal"></div>
-      <div class="grid h-20 flex-grow card rounded-box place-items-center"></div>
+      <div class="grid h-20 grow card rounded-box place-items-center"></div>
     </div>
   {/if}
 {/if}
