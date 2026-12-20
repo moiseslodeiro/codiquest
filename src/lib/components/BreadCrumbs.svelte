@@ -1,7 +1,7 @@
 <script>
   import { base } from '$app/paths';
   import { onMount } from 'svelte';
-  import { sanitize } from '$lib/utils/sanitize.js';
+  import { sanitize } from '$lib/services/sanitize.js';
 
   export let tech;
   export let title;

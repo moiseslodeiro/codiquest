@@ -6,7 +6,7 @@
   import Error from '$lib/components/Error.svelte';
   import Tab from '$lib/components/Tab.svelte';
   import Alert from '$lib/components/Alert.svelte';
-  import { sanitize } from '$lib/utils/sanitize.js';
+  import { sanitize } from '$lib/services/sanitize.js';
 
   export let tech = $page.params.path;
 </script>

@@ -23,7 +23,7 @@ Test runner: `pnpm test` (Vitest), `pnpm lint` (Prettier + ESLint), `pnpm build`
 - T5: Generate a per-module manifest for `svelte.config.js` to replace regex + `Function` parsing. Route: inline. Status: pending.
 - T6: Move quiz scoring/timer/selection logic out of Svelte templates into pure functions. Route: inline. Status: pending.
 - T7: Generator output hygiene (used imports only, shared styles, formatted output) and remove ESLint overrides. Route: inline. Status: pending.
-- T8: Replace regex sanitizer with `sanitize-html` allowlist and regression tests for bypass cases. Route: inline. Status: pending.
+- T8: Replace regex sanitizer with `sanitize-html` allowlist and regression tests for bypass cases. Route: inline. Status: done.
 
 ## Log
 
@@ -31,3 +31,4 @@ Test runner: `pnpm test` (Vitest), `pnpm lint` (Prettier + ESLint), `pnpm build`
 - L2: User addition: "Y la seguridad con @security-audit"
 - L3: T2 evidence. RED: new navigation tests failed on missing module and boundary test found zero domain modules. GREEN: `src/lib/domain/navigation.js` added, 16 navigation tests + 2 boundary tests pass, full suite 36/36, `pnpm lint` and `pnpm build` green. `.opencode/` excluded from lint, format, git and vitest because the local security-audit skill ships its own `.test.cjs` files.
 - L4: Security probe (guidance mode) against `src/lib/utils/sanitize.js`: `<img src=x onerror=alert(1)>`, `<a href="javascript:alert(1)">x</a>`, `<iframe src="https://evil.test"></iframe>` and `<svg onload=alert(1)>` pass through unchanged; only `<script>...</script>` and quoted `onerror="..."` are removed. T8 is confirmed as a needed fix.
+- L5: T8 evidence. RED: sanitize tests failed on missing `src/lib/services/sanitize.js`. GREEN: allowlist sanitizer with `sanitize-html` added, 9 security tests pass, imports updated in 9 components/routes, old regex sanitizer removed. Full suite 45/45, `pnpm lint` and `pnpm build` green (sanitize-html bundles in the static build).

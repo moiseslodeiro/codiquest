@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { createEventDispatcher } from 'svelte';
-  import { sanitize } from '$lib/utils/sanitize.js';
+  import { sanitize } from '$lib/services/sanitize.js';
 
   import NextLevelButton from '$lib/components/NextLevelButton.svelte';
   import Alert from '$lib/components/Alert.svelte';

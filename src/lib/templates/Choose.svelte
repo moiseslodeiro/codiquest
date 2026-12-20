@@ -5,7 +5,7 @@
   import Alert from '$lib/components/Alert.svelte';
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
-  import { sanitize } from '$lib/utils/sanitize.js';
+  import { sanitize } from '$lib/services/sanitize.js';
   import CheckButton from '$lib/components/CheckButton.svelte';
   import NextLevelButton from '$lib/components/NextLevelButton.svelte';
   import { createEventDispatcher } from 'svelte';

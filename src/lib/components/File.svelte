@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { sanitize } from '$lib/utils/sanitize.js';
+  import { sanitize } from '$lib/services/sanitize.js';
   import { base } from '$app/paths';
 
   import '$lib/third/prism/prism.css';
