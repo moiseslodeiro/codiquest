@@ -7,16 +7,17 @@
   import Tab from '$lib/components/Tab.svelte';
   import Alert from '$lib/components/Alert.svelte';
   import { sanitize } from '$lib/services/sanitize.js';
+  import { loadModule, loadPageComponent } from '$lib/services/modules.js';
 
   export let tech = $page.params.path;
 </script>
 
 <BreadCrumbs {tech} />
 
-{#await import(`../../modules/${tech}.js` /* @vite-ignore */)}
+{#await loadModule(tech)}
   <span class="loading loading-spinner loading-md m-5"></span>
 {:then module}
-  {#await import(`../../modules/${tech}/${module.levels[0].page}.svelte` /* @vite-ignore */)}
+  {#await loadPageComponent(tech, module.levels[0].page)}
     <span class="loading loading-spinner loading-md m-5"></span>
   {:then content}
     <svelte:component this={content.default} />

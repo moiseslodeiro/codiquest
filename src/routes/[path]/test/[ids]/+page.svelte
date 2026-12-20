@@ -3,6 +3,7 @@
   import { base } from '$app/paths';
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
   import QuestionTest from '$lib/templates/Test.svelte';
+  import { loadModule } from '$lib/services/modules.js';
 
   export let tech = $page.params.path;
   export let ids = $page.params.ids;
@@ -26,7 +27,7 @@
   linksTo="{base}/{tech}/test"
 />
 
-{#await import(`../../../../modules/${tech}.js` /* @vite-ignore */)}
+{#await loadModule(tech)}
   <span class="loading loading-spinner loading-md m-5"></span>
 {:then module}
   <div class="flex flex-col w-full border-opacity-50">

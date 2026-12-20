@@ -1,6 +1,8 @@
 <script>
   import { onMount, onDestroy, tick } from 'svelte';
   import { goto } from '$app/navigation';
+  import { searchModules } from '$lib/domain/search.js';
+  import { loadSearchIndex } from '$lib/services/modules.js';
 
   let searchTerm = '';
   let allModulesData = [];
@@ -29,58 +31,13 @@
 
   async function loadModules() {
     try {
-      const moduleFiles = import.meta.glob('../../modules/*.js');
-      const levelsFiles = import.meta.glob('../../modules/**/levels.auto.js');
-
-      const modulePromises = Object.keys(moduleFiles).map(async (path) => {
-        const mod = await moduleFiles[path]();
-        if (!mod.moduleInfo) return null;
-        const moduleName = path.match(/\/(\w+)\.js$/)[1];
-        return { moduleName, moduleInfo: mod.moduleInfo, levelsData: mod.levels || [] };
-      });
-      const modules = (await Promise.all(modulePromises)).filter(Boolean);
-
-      const levelsPromises = Object.keys(levelsFiles).map(async (path) => {
-        const mod = await levelsFiles[path]();
-        const relativePath = path.replace('../../modules/', '');
-        const moduleName = relativePath.split('/')[0];
-        return { moduleName, levels: mod.levels };
-      });
-      const levelsFromAuto = await Promise.all(levelsPromises);
-
-      levelsFromAuto.forEach(({ moduleName, levels }) => {
-        const module = modules.find((m) => m.moduleName === moduleName);
-        if (module) {
-          module.levelsData = [...module.levelsData, ...levels];
-        }
-      });
-
-      allModulesData = modules.flatMap((m) =>
-        m.levelsData.map((level) => ({
-          module: { name: m.moduleInfo.title, path: m.moduleName },
-          page: level.page,
-          title: level.title || '',
-          labels: level.labels || []
-        }))
-      );
+      allModulesData = await loadSearchIndex();
     } catch (error) {
       console.error('Error al cargar los módulos:', error);
     }
   }
 
-  function searchKeyword(keyword) {
-    const qWords = keyword.toLowerCase().trim().split(/\s+/);
-    if (!qWords.length) return [];
-    return allModulesData.filter((item) =>
-      qWords.every(
-        (word) =>
-          item.labels?.some((l) => l.toLowerCase().includes(word)) ||
-          item.title?.toLowerCase().includes(word)
-      )
-    );
-  }
-
-  $: filteredModules = searchTerm.trim() ? searchKeyword(searchTerm) : [];
+  $: filteredModules = searchTerm.trim() ? searchModules(allModulesData, searchTerm) : [];
   $: dropdownOpen = !!(searchTerm.trim() && !isMobile);
 
   async function openSearchModal() {

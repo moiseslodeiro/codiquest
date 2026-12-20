@@ -2,6 +2,7 @@
   import { page } from '$app/stores';
   import Alert from '$lib/components/Alert.svelte';
   import { resolveLevelIndex, resolvePreviousLevelHref } from '$lib/domain/navigation.js';
+  import { loadModule } from '$lib/services/modules.js';
 
   export let message = 'Nivel anterior';
   export let inTestMode = false;
@@ -17,7 +18,7 @@
 </script>
 
 <div class="w-full float-left" class:hidden={inTestMode == true || isSolved == false}>
-  {#await import(`../../modules/${path}.js` /* @vite-ignore */)}
+  {#await loadModule(path)}
     <span class="loading loading-spinner loading-md m-5"></span>
   {:then module}
     {voidFunction((levelIndex = resolveLevelIndex(module.levels, pageid, subpage)))}

@@ -6,13 +6,9 @@
 
   // Partials
   import MainMessage from '$lib/partials/MainMessage.svelte';
+  import { listModuleNames, loadModule } from '$lib/services/modules.js';
 
-  const modules = import.meta.glob('../modules/*.js');
-  const availableModules = [];
-
-  Object.keys(modules).forEach((key) => {
-    availableModules.push(key.replace(/^.*[\\/]/, '').replace(/^(.*)\.[a-z]{1,}$/, '$1'));
-  });
+  const availableModules = listModuleNames();
 </script>
 
 <BreadCrumbs title="Inicio" linksTo="{base}/" />
@@ -24,7 +20,7 @@
 <div class="container md:mx-auto py-2">
   <div class="flex flex-wrap mt-auto">
     {#each availableModules as modulePath}
-      {#await import(`../modules/${modulePath}.js`)}
+      {#await loadModule(modulePath)}
         <span class="loading loading-spinner loading-md m-5" style="display: none;"></span>
       {:then module}
         {#if module.moduleInfo.public}

@@ -5,6 +5,7 @@
   export let tech = $page.params.path;
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
   import Tab from '$lib/components/Tab.svelte';
+  import { loadModule } from '$lib/services/modules.js';
 
   let questionsNumber = 0;
   let selectedNumber = 1;
@@ -24,7 +25,7 @@
   }
 
   onMount(async () => {
-    const _tech = await import(`../../../modules/${tech}.js`);
+    const _tech = await loadModule(tech);
     questionsNumber = _tech.questions.length;
   });
 
@@ -50,7 +51,7 @@
 
 <BreadCrumbs {tech} title="Cuestionarios" linksTo="test/" />
 
-{#await import(`../../../modules/${tech}.js` /* @vite-ignore */)}
+{#await loadModule(tech)}
   <span class="loading loading-spinner loading-md m-5"></span>
 {:then module}
   <h3 class="font-bold text-lg">Cuestionarios módulo <span class="text-primary">{tech}</span></h3>

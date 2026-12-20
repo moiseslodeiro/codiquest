@@ -19,7 +19,7 @@ Test runner: `pnpm test` (Vitest), `pnpm lint` (Prettier + ESLint), `pnpm build`
 - T1: Write `ARCHITECTURE.md` with layers, dependency rules, invariants, glossary, security boundaries and roadmap. Route: inline. Status: done.
 - T2: Extract pure level navigation into `src/lib/domain/navigation.js` with unit tests and a domain boundary test; use it in `NextLevelButton`, `PrevLevelButton` and the level routes. Route: inline. Status: done.
 - T3: Extract pure Markdown and question parsers from `tools/module.js` and `tools/convert.js` into `tools/lib/` with unit tests; keep CLIs thin. Route: inline. Status: done.
-- T4: Centralize module/page loading in `src/lib/services/`; extract pure search filtering from `Search.svelte`. Route: inline. Status: pending.
+- T4: Centralize module/page loading in `src/lib/services/`; extract pure search filtering from `Search.svelte`. Route: inline. Status: done.
 - T5: Generate a per-module manifest for `svelte.config.js` to replace regex + `Function` parsing. Route: inline. Status: pending.
 - T6: Move quiz scoring/timer/selection logic out of Svelte templates into pure functions. Route: inline. Status: pending.
 - T7: Generator output hygiene (used imports only, shared styles, formatted output) and remove ESLint overrides. Route: inline. Status: pending.
@@ -34,3 +34,4 @@ Test runner: `pnpm test` (Vitest), `pnpm lint` (Prettier + ESLint), `pnpm build`
 - L4: Security probe (guidance mode) against `src/lib/utils/sanitize.js`: `<img src=x onerror=alert(1)>`, `<a href="javascript:alert(1)">x</a>`, `<iframe src="https://evil.test"></iframe>` and `<svg onload=alert(1)>` pass through unchanged; only `<script>...</script>` and quoted `onerror="..."` are removed. T8 is confirmed as a needed fix.
 - L5: T8 evidence. RED: sanitize tests failed on missing `src/lib/services/sanitize.js`. GREEN: allowlist sanitizer with `sanitize-html` added, 9 security tests pass, imports updated in 9 components/routes, old regex sanitizer removed. Full suite 45/45, `pnpm lint` and `pnpm build` green (sanitize-html bundles in the static build).
 - L6: T3 evidence. RED: new `tools/lib` tests failed on missing modules. GREEN: `tools/lib/markdown.js` and `tools/lib/questions.js` extracted with 16 unit tests; CLIs import them; test sandbox copies `tools/lib`. Full suite 61/61, `pnpm lint` green.
+- L7: T4 evidence. RED: search and module-loader tests failed on missing `src/lib/domain/search.js` and `src/lib/services/modules.js`. GREEN: `loadModule`, `loadPageComponent`, `hasModule`, `hasPageComponent`, `listModuleNames` and `loadSearchIndex` centralize all dynamic imports and `import.meta.glob` maps; `Search.svelte` uses `searchModules` from the domain layer. 12 new tests, full suite 73/73, `pnpm lint` and `pnpm build` green.

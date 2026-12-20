@@ -2,6 +2,7 @@
   import { page } from '$app/stores';
   import Alert from '$lib/components/Alert.svelte';
   import { resolveNextLevelHref } from '$lib/domain/navigation.js';
+  import { loadModule } from '$lib/services/modules.js';
 
   export let message = 'Siguiente nivel';
   export let inTestMode = false;
@@ -16,7 +17,7 @@
 </script>
 
 <div class="w-full float-right" class:hidden={inTestMode == true || isSolved == false}>
-  {#await import(`../../modules/${tech}.js` /* @vite-ignore */)}
+  {#await loadModule(tech)}
     <span class="loading loading-spinner loading-md m-5"></span>
   {:then module}
     {voidFunction((nextLevel = resolveNextLevelHref(module.levels, id, subpage)))}

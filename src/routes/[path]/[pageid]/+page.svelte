@@ -5,19 +5,10 @@
   import NextLevelButton from '$lib/components/NextLevelButton.svelte';
   import { page } from '$app/stores';
   import { findLevelIndexBySlug } from '$lib/domain/navigation.js';
-
-  const allModules = import.meta.glob('../../../modules/**/*.svelte');
+  import { hasPageComponent, loadModule, loadPageComponent } from '$lib/services/modules.js';
 
   export let tech = $page.params.path;
   export let levelParam = $page.params.pageid;
-
-  async function loadSvelteComponent(path) {
-    const loader = allModules[path];
-    if (!loader) {
-      throw new Error(`Archivo no encontrado: ${path}`);
-    }
-    return await loader();
-  }
 
   async function loadModuleAndData() {
     let module = null;
@@ -25,13 +16,11 @@
     let componentToRender = null;
     let title = null;
 
-    const directPath = `../../../modules/${tech}/${levelParam}.svelte`;
+    const directPath = `${tech}/${levelParam}`;
     try {
-      const loader = allModules[directPath];
-
-      if (loader) {
-        componentToRender = (await loader()).default;
-        const mainModule = await import(`../../../modules/${tech}.js` /* @vite-ignore */);
+      if (hasPageComponent(tech, levelParam)) {
+        componentToRender = (await loadPageComponent(tech, levelParam)).default;
+        const mainModule = await loadModule(tech);
 
         title = mainModule.levels.find((e) => e.page === levelParam)['title'] || levelParam;
         return { module: null, levelIndex: null, componentToRender, title };
@@ -40,7 +29,7 @@
       console.warn(`No se pudo cargar el componente directamente: ${directPath}`);
     }
 
-    const mainModule = await import(`../../../modules/${tech}.js` /* @vite-ignore */);
+    const mainModule = await loadModule(tech);
     module = mainModule;
 
     if (!isNaN(levelParam)) {
@@ -53,17 +42,9 @@
       const levelData = module.levels[levelIndex];
 
       if (levelData.module) {
-        componentToRender = (
-          await loadSvelteComponent(
-            `../../../modules/${levelData.module}/${levelParam}.svelte` /* @vite-ignore */
-          )
-        ).default;
+        componentToRender = (await loadPageComponent(levelData.module, levelParam)).default;
       } else if (levelData.page) {
-        componentToRender = (
-          await loadSvelteComponent(
-            `../../../modules/${tech}/${levelData.page}.svelte` /* @vite-ignore */
-          )
-        ).default;
+        componentToRender = (await loadPageComponent(tech, levelData.page)).default;
       } else if (levelData.html) {
         // Rendered from levelData.html in the template
       } else if (levelData.question != null) {
