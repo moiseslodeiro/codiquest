@@ -1,9 +1,9 @@
 <script>
-  import BreadCrumb from '$lib/components/BreadCrumbs.svelte';
-  import { base } from '$app/paths';
+  import BreadCrumb from '#lib/components/BreadCrumbs.svelte';
+  import { base } from '#lib/services/paths.js';
 </script>
 
-<BreadCrumb linksTo="about" title="Acerca de" />
+<BreadCrumb linksTo="/about" title="Acerca de" />
 <div class="container md:mx-auto py-2">
   <h1 class="text-2xl mt-2">Acerca de</h1>
   <article class="mt-2 leading-relaxed text-lg">
@@ -20,9 +20,9 @@
       CodiQuest es una plataforma de creación de contenido estático que parte de la idea de crear
       una aplicación para la creación de tutoriales y cuestionarios que ayuden a otras personas a
       asimilar conceptos de tecnología y desarrollo de una manera divertida,
-      <span class="underline decoration-2 decoration-pink-500 underline-offset-4"
-        ><a href="https://github.com/moiseslodeiro/codiquest" target="_blank">libre</a></span
-      >
+      <span class="underline decoration-2 decoration-pink-500 underline-offset-4">
+        <a href="https://github.com/moiseslodeiro/codiquest" target="_blank">libre</a>
+      </span>
       y
       <span class="underline decoration-2 decoration-blue-500 underline-offset-4">gratuita</span>.
       Nace en 2023 a partir de un pet project desarrollado principalmente en Svelte con Javascript
@@ -33,17 +33,23 @@
       El código es totalmente libre y puedes montar una plataforma similar con pocos clics. Revisa
       la información del repositorio en <a
         class="underline decoration-2 decoration-slate-500 underline-offset-4"
-        href="https://github.com/moiseslodeiro/codiquest">Github</a
+        href="https://github.com/moiseslodeiro/codiquest"
       >
+        Github
+      </a>
       para más información. Si quieres conocer más sobre el mi, el creador, puedes seguirme en
       <a
         class="underline decoration-2 decoration-blue-500 underline-offset-4"
-        href="https://twitter.com/MoisesLodeiro">𝕏 (twitter)</a
-      >, en
+        href="https://twitter.com/MoisesLodeiro"
+      >
+        𝕏 (twitter)
+      </a>, en
       <a
         class="underline decoration-2 decoration-blue-500 underline-offset-4"
-        href="https://www.linkedin.com/in/moiseslodeiro/">LinkedIn</a
-      > o invitarme a una cerveza si me ves en persona 🍻.
+        href="https://www.linkedin.com/in/moiseslodeiro/"
+      >
+        LinkedIn
+      </a> o invitarme a una cerveza si me ves en persona 🍻.
     </p>
     <h2 class="text-xl mt-2">Contacto</h2>
 
@@ -51,22 +57,30 @@
       Si tienes dudas, sugerencias, quejas o tienes la imperiosa necesidad de hacerme un bizum,
       puedes contactar conmigo (aparte de por <a
         class="underline decoration-2 decoration-blue-500 underline-offset-4"
-        href="https://twitter.com/MoisesLodeiro">𝕏</a
+        href="https://twitter.com/MoisesLodeiro"
       >
+        𝕏
+      </a>
       y
       <a
         class="underline decoration-2 decoration-blue-500 underline-offset-4"
-        href="https://www.linkedin.com/in/moiseslodeiro/">LinkedIn</a
-      >), puedes hacerlo a través del correo electrónico
+        href="https://www.linkedin.com/in/moiseslodeiro/"
+      >
+        LinkedIn
+      </a>), puedes hacerlo a través del correo electrónico
       <a
         class="underline decoration-2 decoration-rose-500 underline-offset-4"
-        href="mailto:codiquest@gmail.com">codiquest@gmail.com</a
+        href="mailto:codiquest@gmail.com"
       >
+        codiquest@gmail.com
+      </a>
       o seguir este proyecto por
       <a
         class="underline decoration-2 decoration-blue-500 underline-offset-4"
-        href="https://twitter.com/CodiQuest">Twitter</a
-      >.
+        href="https://twitter.com/CodiQuest"
+      >
+        Twitter
+      </a>.
     </p>
   </article>
 </div>
@@ -184,7 +198,8 @@
     Build id: <a
       target="_blank"
       href="https://github.com/moiseslodeiro/codiquest/commit/{__COMMIT_HASH__}"
-      >{__COMMIT_HASH__}</a
     >
+      {__COMMIT_HASH__}
+    </a>
   </p>
 </div>

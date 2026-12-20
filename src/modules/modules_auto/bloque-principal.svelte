@@ -1,6 +1,6 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Page from '$lib/templates/Page.svelte';
+  import Page from '#lib/templates/Page.svelte';
   const resources = [
     {
       title: 'Minions ipsum',

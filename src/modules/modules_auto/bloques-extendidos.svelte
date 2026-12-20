@@ -1,6 +1,6 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Page from '$lib/templates/Page.svelte';
+  import Page from '#lib/templates/Page.svelte';
 </script>
 
 <Page>
@@ -15,9 +15,9 @@
       y <code>[!CAUTION]</code>.
     </li>
     <li>
-      Las imágenes modales, los bloques de código/sintaxis y otros tipos de bloques, como los de <code
-        >Ficheros</code
-      >
+      Las imágenes modales, los bloques de código/sintaxis y otros tipos de bloques, como los de <code>
+        Ficheros
+      </code>
       (<code>File</code>).
     </li>
   </ul>

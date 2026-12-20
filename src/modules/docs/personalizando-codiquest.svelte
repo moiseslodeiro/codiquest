@@ -1,10 +1,10 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import { base } from '$app/paths';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
+  import { base } from '#lib/services/paths.js';
 </script>
 
 <Page>
@@ -62,13 +62,15 @@
   </p>
   <!-- prettier-ignore -->
   <File icon="css" route="src" name="app.css" codeLang="css">
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-@tailwind typography;
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@plugin 'daisyui' &#123;
+  themes: light --default, dark --prefersdark, corporate, synthwave;
+&#125;
 
-:root &#123;
-    --rounded-box: 0.2rem;
+:root,
+[data-theme] &#123;
+  --radius-box: 0.2rem;
 &#125;
 
 a.link.external::after,
@@ -147,13 +149,13 @@ a.link::after &#123;
   <!-- prettier-ignore -->
   <File icon="html" route="src,routes" name="+layout.svelte" codeLang="html">
 &lt;script&gt;
-  import &#123; base &#125; from '$app/paths';
+  import &#123; base &#125; from '#lib/services/paths.js';
   import &#123; fly &#125; from 'svelte/transition';
   import '../app.css';
   export let data;
 
   // Partials
-  import HeaderMessage from '$lib/partials/HeaderMessage.svelte';
+  import HeaderMessage from '#lib/partials/HeaderMessage.svelte';
 &lt;/script&gt;
 
 &lt;nav class="navbar bg-base-100" data-theme="synthwave"&gt;
@@ -162,7 +164,7 @@ a.link::after &#123;
       &lt;a class="btn btn-ghost text-xl" href="{base}/"&gt;
         &lt;img src="{base}/favicon.png" alt="¡Hola! Soy Codi :-)" width="32" height="32" /&gt;
         &lt;span class="max-md:hidden"&gt;CodiQuest&lt;/span&gt;
-        &lt;div class="badge badge-secondary"&gt;Alpha&lt;/div&gt;
+        &lt;div class="badge badge-secondary"&gt;Beta&lt;/div&gt;
       &lt;/a&gt;
     &lt;/div&gt;
     &lt;div class="flex-none z-10"&gt;
@@ -175,11 +177,12 @@ a.link::after &#123;
 &lt;/nav&gt;
 </File>
   <blockquote>
-    <Message type="TIP"
-      >Por defecto, el tema que trae precargado Codiquest es `synthwave` de DaisyUI. Puedes
-      modificarlo tanto en el propio fichero `app.html` (a nivel de cabecera) como en el fichero
-      `tailwind.config.js`. Consulta la documentación de DaisyUI para más información.</Message
-    >
+    <Message type="TIP">
+      Por defecto, el tema que trae precargado Codiquest es `synthwave` de DaisyUI. Puedes
+      modificarlo tanto en el propio fichero `app.html` (a nivel de cabecera) como en la
+      configuración de DaisyUI en `app.css`. Consulta la documentación de DaisyUI para más
+      información.
+    </Message>
   </blockquote>
   <h3>Animación de entrada</h3>
   <p>
@@ -251,13 +254,14 @@ out:fly=&#123;&#123; duration: 300 &#125;&#125;
       iconSize="10"
       label="Plsss"
       colorClass="bg-stone-50 border-pink-800 text-lime-950"
-      >Por favor, no elimines ni modifiques este pie de página. Ayuda a dar visibilidad y a apoyar
-      el proyecto CodiQuest. 🫶</Message
     >
+      Por favor, no elimines ni modifiques este pie de página. Ayuda a dar visibilidad y a apoyar el
+      proyecto CodiQuest. 🫶
+    </Message>
   </p>
   <!-- prettier-ignore -->
   <File icon="html" route="src" name="app.html" codeLang="html">
-&lt;footer class="footer items-center p-4 bg-neutral text-neutral-content sticky top-[100vh] mt-5"&gt;
+&lt;footer class="footer footer-horizontal items-center p-4 bg-neutral text-neutral-content sticky top-[100vh] mt-5"&gt;
   &lt;div class="flex items-center justify-between w-full container md:mx-auto max-w-5xl"&gt;
     &lt;div class="flex items-center"&gt;
       &lt;img src="/img/codi/favicon.webp" alt="It's a me! Codi!" class="h-4 w-4" /&gt;
@@ -287,15 +291,15 @@ out:fly=&#123;&#123; duration: 300 &#125;&#125;
     Existe una carpeta dentro de <code>src/lib/</code> llamada <code>partials</code> con los
     componentes parciales (normalmente estáticos) que representa algún bloque de texto. En este caso
     podemos editar el contenido para, por ejemplo, editar el contenido de la cabecera en la página
-    principal (<code>MainMessage.svelte</code>), poner un mensaje debajo de la cabecera (<code
-      >HeaderMessage.svelte</code
-    >), etc.
+    principal (<code>MainMessage.svelte</code>), poner un mensaje debajo de la cabecera (<code>
+      HeaderMessage.svelte
+    </code>), etc.
   </p>
   <h2>Quitando el módulo Documentación</h2>
   <p>
-    Ahora mismo, al clonar el repositorio, por defecto, aparecerá la sección <code
-      >Documentación</code
-    > en nuestra página.
+    Ahora mismo, al clonar el repositorio, por defecto, aparecerá la sección <code>
+      Documentación
+    </code> en nuestra página.
   </p>
   <p>Quitarla es muy sencillo, basta con:</p>
   <ol>

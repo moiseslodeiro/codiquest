@@ -1,7 +1,7 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
 </script>
 
 <Page>
@@ -162,8 +162,10 @@ jobs:
       href="https://github.com/moiseslodeiro/quests/tree/partial-quest"
       class="link link-primary github"
       target="_blank"
-      rel="noopener noreferrer">https://github.com/moiseslodeiro/quests/tree/partial-quest</a
+      rel="noopener noreferrer"
     >
+      https://github.com/moiseslodeiro/quests/tree/partial-quest
+    </a>
   </p>
   <h2>Consideraciones</h2>
   <p>Sólo ten en cuenta poner:</p>
@@ -175,15 +177,17 @@ jobs:
       en <code>src/raw/</code>.
       <ul>
         <li>
-          Incluye todo aquello que quieras sobreescribir; por ejemplo, el fichero <code
-            >routes/+layout.svelte</code
-          >, etc. respecto al
+          Incluye todo aquello que quieras sobreescribir; por ejemplo, el fichero <code>
+            routes/+layout.svelte
+          </code>, etc. respecto al
           <a
             href="https://github.com/moiseslodeiro/codiquest"
             class="link link-primary github"
             target="_blank"
-            rel="noopener noreferrer">repositorio original</a
+            rel="noopener noreferrer"
           >
+            repositorio original
+          </a>
         </li>
       </ul>
     </li>

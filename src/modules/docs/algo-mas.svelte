@@ -1,7 +1,7 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import ModalImage from '$lib/components/ModalImage.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import ModalImage from '#lib/components/ModalImage.svelte';
+  import Page from '#lib/templates/Page.svelte';
 </script>
 
 <Page>
@@ -16,9 +16,9 @@
 
   <hr />
   <p>
-    Si tienes alguna petición o sugerencia de mejora, no dudes en revisar el apartado de <code
-      >Acerca de</code
-    >
+    Si tienes alguna petición o sugerencia de mejora, no dudes en revisar el apartado de <code>
+      Acerca de
+    </code>
     y en contactarme por cualquiera de las vías que allí aparecen. Si ves alguna
     <strong>h</strong>errata 😈, crea una <code>pull request</code>, y la revisaré tan pronto como
     sea posible.

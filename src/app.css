@@ -1,10 +1,39 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-@tailwind typography;
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@plugin 'daisyui' {
+  themes:
+    light --default,
+    dark --prefersdark,
+    corporate,
+    synthwave;
+}
 
-:root {
-  --rounded-box: 0.2rem;
+@utility container {
+  margin-inline: auto;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+:root,
+[data-theme] {
+  --radius-box: 0.2rem;
+}
+
+[data-theme='synthwave'] ul {
+  border-radius: 0.2rem;
 }
 
 a.link.external::after,

@@ -1,15 +1,14 @@
 <script>
-  import { base } from '$app/paths';
+  import { base } from '#lib/services/paths.js';
+  import { resolve } from '$app/paths';
   import { onMount } from 'svelte';
-  import { sanitize } from '$lib/services/sanitize.js';
+  import { sanitize } from '#lib/services/sanitize.js';
 
-  export let tech;
-  export let title;
-  export let subpage = undefined;
-  export let linksTo = '#';
+  let { tech, title, subpage = undefined, linksTo = '#' } = $props();
 
-  let techIcon = 'list';
-  let techTitle = onMount(async () => {
+  let techIcon = $state('list');
+  let techTitle = $state('');
+  onMount(async () => {
     try {
       techIcon = await fetch(`${base}/icons/${tech}.svg`);
       const text = await techIcon.text();
@@ -31,20 +30,22 @@
   <ul>
     <li>
       <span class="inline-flex gap-2 items-center">
-        <a class="inline-flex items-center justify-center min-h-6 min-w-6 px-1" href="{base}/">~</a>
+        <a class="inline-flex items-center justify-center min-h-6 min-w-6 px-1" href={resolve('/')}>
+          ~
+        </a>
       </span>
     </li>
 
     {#if tech !== undefined}
       <li>
-        <a class="inline-flex items-center min-h-6 px-1" href="{base}/{tech}">
+        <a class="inline-flex items-center min-h-6 px-1" href={resolve(`/${tech}`)}>
           <span class="inline-flex gap-2 items-center">
             <img
               src="{base}/icons/{techIcon}.svg"
               width="14"
               height="14"
               alt="Módulo"
-              onerror="this.src='{base}/icons/{techIcon}.svg'"
+              onerror={(event) => (event.currentTarget.src = `${base}/icons/${techIcon}.svg`)}
             />
             {techTitle}
           </span>
@@ -54,7 +55,7 @@
 
     {#if title !== undefined}
       <li>
-        <a class="inline-flex items-center min-h-6 px-1" href={linksTo}>
+        <a class="inline-flex items-center min-h-6 px-1" href={linksTo ? resolve(linksTo) : '#'}>
           <span class="inline-flex gap-2 items-center">
             {@html sanitize(title)
               .split('-')
@@ -70,7 +71,7 @@
 
     {#if subpage !== undefined}
       <li>
-        <a class="inline-flex items-center min-h-6 px-1" href={linksTo}>
+        <a class="inline-flex items-center min-h-6 px-1" href={linksTo ? resolve(linksTo) : '#'}>
           <span class="inline-flex gap-2 items-center">
             {@html sanitize(subpage)
               .split('-')

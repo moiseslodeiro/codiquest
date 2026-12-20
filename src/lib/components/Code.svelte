@@ -1,62 +1,20 @@
 <script>
   import { onMount } from 'svelte';
-  import { sanitize } from '$lib/services/sanitize.js';
+  import { sanitize } from '#lib/services/sanitize.js';
+  import { decodeHtmlEntities, highlightCode, waitForPrism } from '#lib/services/prism.js';
 
-  import '$lib/third/prism/prism.css';
-  import '$lib/third/prism/prism.js';
+  import '#lib/third/prism/prism.css';
+  import '#lib/third/prism/prism.js';
 
-  export let showLines = true;
-  export let codeLang = 'hcl';
-  export let codeBlock = ``;
+  let { showLines = true, codeLang = 'hcl', codeBlock = ``, children } = $props();
 
-  let data;
-  let prismBlock = '';
-  let isReady = false;
-  const nullishLang = { comment: /^$/ };
-
-  function decodeHTMLEntities(str) {
-    const textarea = document.createElement('textarea');
-    textarea.innerHTML = str;
-    return textarea.value;
-  }
-
-  function removeSharedIndentation(lines) {
-    const nonEmptyLines = lines.filter((line) => line.trim() !== '');
-    const minIndent = nonEmptyLines.reduce((min, line) => {
-      const match = line.match(/^ */);
-      return match ? Math.min(min, match[0].length) : min;
-    }, Infinity);
-    return lines.map((line) => line.slice(minIndent));
-  }
-
+  let data = $state();
+  let prismBlock = $state('');
+  let isReady = $state(false);
   async function render(code) {
     await waitForPrism();
-
-    const lang = Prism.languages[codeLang] || nullishLang;
-    const cleanedLines = removeSharedIndentation(code.split('\n'));
-
-    if (showLines) {
-      const highlightedLines = cleanedLines.map((line, idx) => {
-        const html = Prism.highlight(line || ' ', lang, codeLang);
-        return `<span class="line" data-line-number="${idx + 1}"><span>${html}</span></span>`;
-      });
-      prismBlock = highlightedLines.join('\n');
-    } else {
-      prismBlock = Prism.highlight(cleanedLines.join('\n'), lang, codeLang);
-    }
-
+    prismBlock = highlightCode(code, { codeLang, showLines });
     isReady = true;
-  }
-
-  function waitForPrism() {
-    return new Promise((resolve) => {
-      const interval = setInterval(() => {
-        if (window.Prism?.highlight) {
-          clearInterval(interval);
-          resolve();
-        }
-      }, 10);
-    });
   }
 
   onMount(async () => {
@@ -67,14 +25,15 @@
       return;
     }
 
-    if ($$slots.default) {
+    if (children) {
       const interval = setInterval(async () => {
         if (data?.innerHTML?.trim()) {
           const raw = data.innerHTML
             .replace(/^<div[^>]*>/, '')
             .replace(/<\/div>$/, '')
+            .replaceAll('<!---->', '')
             .trim();
-          const decoded = decodeHTMLEntities(raw);
+          const decoded = decodeHtmlEntities(raw);
           await render(decoded);
           clearInterval(interval);
         }
@@ -83,7 +42,7 @@
   });
 </script>
 
-<div class="hidden" bind:this={data}><slot /></div>
+<div class="hidden" bind:this={data}>{@render children?.()}</div>
 
 {#if isReady}
   <div translate="no" class="mockup-code overflow-x-auto my-3">
@@ -99,7 +58,8 @@
 <style>
   .mockup-code {
     background-color: #1b1825;
-    padding: 0px;
+    border-radius: 0.5rem;
+    padding: 1.75rem 0 0;
   }
 
   .mockup-code::before {
@@ -140,9 +100,8 @@
   pre {
     background-color: #1b1825;
     white-space: pre;
-    padding: 0.5rem 1rem 0.5rem 0 !important;
+    padding: 0.5rem 1rem !important;
     margin: 0 !important;
-    overflow-x: auto;
   }
 
   pre code {
@@ -154,32 +113,31 @@
     line-height: 1.25rem;
     font-style: normal;
     display: block;
-    margin-left: 20px;
   }
 
   :global(.line) {
-    padding-left: 1rem;
-    position: relative;
+    display: flex;
+    align-items: flex-start;
   }
 
-  :global(.line)::before {
-    content: attr(data-line-number);
+  :global(.line-number) {
     position: sticky;
     left: 0;
-    width: 2rem;
-    display: inline-block;
-    text-align: right;
+    flex: 0 0 2.25rem;
+    width: 2.25rem;
     padding-right: 0.5rem;
+    box-sizing: border-box;
+    text-align: right;
     background-color: #1b1825;
-    margin-left: -2rem;
     color: #999;
-
     user-select: none;
     font-variant-numeric: tabular-nums;
     z-index: 1;
   }
 
-  :global(.line > span:first-child) {
-    margin-left: 1rem;
+  :global(.line-content) {
+    flex: 1;
+    min-width: max-content;
+    padding-left: 0.5rem;
   }
 </style>

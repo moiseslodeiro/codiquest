@@ -1,8 +1,8 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import ModalImage from '$lib/components/ModalImage.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import { base } from '$app/paths';
+  import ModalImage from '#lib/components/ModalImage.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import { resolve } from '$app/paths';
 </script>
 
 <Page>
@@ -17,9 +17,11 @@
   <p><strong>¡Wow!</strong> ¡Ese módulo pinta muy bien!</p>
   <p>
     Ahora, es el momento de dar un paso adelante y de echarle un vistazo a los <a
-      href="{base}/components/"
-      class="link link-primary internal">componentes</a
+      href={resolve('/components/')}
+      class="link link-primary internal"
     >
+      componentes
+    </a>
     de Codiquest. Seguiremos con el ejemplo de <code>dummy</code>, pero explicando de una forma
     práctica cómo sacarle partido a nuestro módulo.
   </p>

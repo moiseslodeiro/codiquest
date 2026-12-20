@@ -12,10 +12,10 @@
   <h2>📚 Contenido teórico</h2>
   <p>
     Está formado por páginas que explican conceptos mediante texto, imágenes y, si se desea,
-    actividades interactivas, como preguntas para completar fragmentos de código (lo que llamamos <strong
-      >&quot;Fill the gap&quot;</strong
-    >). Estas actividades <strong>no son obligatorias</strong>, pero ayudan a reforzar lo aprendido
-    sin tener que releer todo el contenido de nuevo.
+    actividades interactivas, como preguntas para completar fragmentos de código (lo que llamamos <strong>
+      &quot;Fill the gap&quot;
+    </strong>). Estas actividades <strong>no son obligatorias</strong>, pero ayudan a reforzar lo
+    aprendido sin tener que releer todo el contenido de nuevo.
   </p>
   <h2>🧪 Contenido práctico</h2>
   <p>
@@ -34,14 +34,16 @@
     </li>
   </ul>
   <p>
-    Y todo esto sin necesidad de saber programar, ¡basta con conocer un poquito de <strong
-      ><a
+    Y todo esto sin necesidad de saber programar, ¡basta con conocer un poquito de <strong>
+      <a
         href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax"
         class="link link-primary github"
         target="_blank"
-        rel="noopener noreferrer">Markdown</a
-      ></strong
-    >!. 😉
+        rel="noopener noreferrer"
+      >
+        Markdown
+      </a>
+    </strong>!. 😉
   </p>
 </section>
 

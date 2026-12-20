@@ -1,9 +1,9 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import ModalImage from '$lib/components/ModalImage.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import ModalImage from '#lib/components/ModalImage.svelte';
+  import Page from '#lib/templates/Page.svelte';
 </script>
 
 <Page>
@@ -27,17 +27,19 @@
             href="https://lenguajejs.com/npm/introduccion/instalacion-node-con-nvm/"
             class="link link-primary manz"
             target="_blank"
-            rel="noopener noreferrer">este enlace</a
-          > de lenguajejs.com como guía para instalar node.
+            rel="noopener noreferrer"
+          >
+            este enlace
+          </a> de lenguajejs.com como guía para instalar node.
         </li>
       </ul>
     </li>
   </ul>
   <blockquote>
-    <Message type="NOTE"
-      >Se asume que para la instalación local (a diferencia de la remota) se presuponen ciertos
-      conocimientos sobre cómo manejar una terminal, clonar un repositorio, etc.</Message
-    >
+    <Message type="NOTE">
+      Se asume que para la instalación local (a diferencia de la remota) se presuponen ciertos
+      conocimientos sobre cómo manejar una terminal, clonar un repositorio, etc.
+    </Message>
   </blockquote>
   <h2>Clonando el repositorio</h2>
   <p>
@@ -45,8 +47,10 @@
       href="https://github.com/moiseslodeiro/codiquest"
       class="link link-primary github"
       target="_blank"
-      rel="noopener noreferrer">repositorio</a
+      rel="noopener noreferrer"
     >
+      repositorio
+    </a>
     en su rama principal, <strong>main</strong>:
   </p>
   <!-- prettier-ignore -->
@@ -69,58 +73,47 @@ pnpm install
   <!-- prettier-ignore -->
   <Code codeLang="bash">
 codi@local:~/Workspaces/codiquest$ pnpm install
-&#8201;WARN&#8201; deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
-&#8201;WARN&#8201; 8 deprecated subdependencies found: @humanwhocodes/config-array@0.13.0, @humanwhocodes/object-schema@2.0.3, abab@2.0.6, domexception@4.0.0, glob@7.2.3, inflight@1.0.6, rimraf@2.7.1, rimraf@3.0.2
-Packages: +473
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-Progress: resolved 536, reused 473, downloaded 0, added 473, done
+Packages: +397
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 397, reused 397, downloaded 0, added 397, done
 
 dependencies:
 + @rollup/plugin-dynamic-import-vars 2.1.5
 + gh-pages 6.3.0
-+ marked 12.0.2 (16.3.0 is available)
-+ sanitize-html 2.17.0
++ marked 12.0.2
 
 devDependencies:
-+ @sveltejs/adapter-auto 2.1.1 (6.1.0 is available)
-+ @sveltejs/adapter-static 2.0.3 (3.0.9 is available)
-+ @sveltejs/kit 1.30.4 (2.42.1 is available)
-+ @tailwindcss/typography 0.5.16
-+ @testing-library/svelte 5.2.8
-+ autoprefixer 10.4.21
++ @eslint/js 9.39.5
++ @sveltejs/adapter-static 4.0.1
++ @sveltejs/kit 3.5.3
++ @sveltejs/vite-plugin-svelte 7.3.3
++ @tailwindcss/typography 0.5.20
++ @tailwindcss/vite 4.3.5
++ @testing-library/svelte 5.4.2
 + chokidar-cli 3.0.0
 + concurrently 9.2.1
-+ daisyui 4.12.24 (5.1.13 is available)
-+ eslint 8.57.1 (9.35.0 is available) deprecated
-+ eslint-config-prettier 9.1.2 (10.1.8 is available)
-+ eslint-plugin-svelte 2.46.1 (3.12.3 is available)
-+ glob 10.4.5 (11.0.3 is available)
-+ jsdom 22.1.0 (27.0.0 is available)
-+ postcss 8.5.6
-+ preline 2.7.0 (3.2.3 is available)
-+ prettier 3.6.2
-+ prettier-plugin-svelte 3.4.0
-+ svelte 4.2.20 (5.39.2 is available)
-+ svelte-preprocess 5.1.4 (6.0.3 is available)
-+ tailwindcss 3.4.17 (4.1.13 is available)
-+ vite 4.5.14 (7.1.6 is available)
-+ vitest 1.6.1 (3.2.4 is available)
++ daisyui 5.8.3
++ eslint 9.39.5
++ eslint-config-prettier 10.2.0
++ eslint-plugin-svelte 3.24.1
++ glob 10.4.5
++ globals 17.15.0
++ jsdom 31.3.0
++ prettier 3.10.3
++ prettier-plugin-svelte 4.2.0
++ svelte 5.62.0
++ tailwindcss 4.3.5
++ vite 8.4.4
++ vitest 5.1.2
 
-╭ Warning ───────────────────────────────────────────────────────────────────────────────────╮
-│                                                                                            │
-│   Ignored build scripts: @sveltejs/kit, esbuild, svelte-preprocess.                        │
-│   Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.   │
-│                                                                                            │
-╰────────────────────────────────────────────────────────────────────────────────────────────╯
-
-Done in 3.9s using pnpm v10.17.0
+Done in 2.1s using pnpm v10.17.0
 </Code>
   <blockquote>
-    <Message type="IMPORTANT"
-      >Si ejecutas `pnpm audit` pueden aparecer avisos de vulnerabilidades en dependencias de
+    <Message type="IMPORTANT">
+      Si ejecutas `pnpm audit` pueden aparecer avisos de vulnerabilidades en dependencias de
       desarrollo. Esas dependencias no forman parte del sitio estático final, así que no afectan al
-      entorno de producción.</Message
-    >
+      entorno de producción.
+    </Message>
   </blockquote>
   <h2>Ejecutando Codiquest en local</h2>
   <p>
@@ -148,20 +141,17 @@ codi@local:~/Workspaces/codiquest$ pnpm run dev
 [1] [i] NODE_ENV development
 [1]
 [1]
-[1]   VITE v4.5.14  ready in 913 ms
+[1]   VITE v8.4.4  ready in 913 ms
 [1]
 [1]   ➜  Local:   http://localhost:5173/
 [1]   ➜  Network: use --host to expose
-[1]
-[1] 🌼   daisyUI 4.12.24
-[1] ├─ ✔︎ 4 themes added         https://daisyui.com/docs/themes
-[1] ╰─ ❤︎ Support daisyUI project:       https://opencollective.com/daisyui
 
 (...)
 </Code>
   <p>
-    Finalmente, si accedemos a la URL que nos indica (por defecto, <code>http://localhost:5173</code
-    >), deberíamos ver algo así:
+    Finalmente, si accedemos a la URL que nos indica (por defecto, <code>
+      http://localhost:5173
+    </code>), deberíamos ver algo así:
   </p>
   <ModalImage
     src="img/install/03.png"
@@ -173,9 +163,9 @@ codi@local:~/Workspaces/codiquest$ pnpm run dev
 
   <h2>Compilando</h2>
   <p>
-    Una de las características de Codiquest es que, realmente, todo se ejecuta en el <em
-      >frontend</em
-    >
+    Una de las características de Codiquest es que, realmente, todo se ejecuta en el <em>
+      frontend
+    </em>
     (es decir, en tu navegador), por lo que no hace falta disponer de un <em>backend</em> para almacenar
     la información, ya que esta es estática.
   </p>
@@ -206,16 +196,16 @@ pnpm run build
 pnpm run preview
 </Code>
   <blockquote>
-    <Message type="NOTE"
-      >Por defecto, el servidor (a diferencia de `pnpm run dev`, que se ejecutaba en el puerto 5173)
-      se ejecutará en el puerto **4173** y, posiblemente, en una ruta `/codiquest`.</Message
-    >
+    <Message type="NOTE">
+      Por defecto, el servidor (a diferencia de `pnpm run dev`, que se ejecutaba en el puerto 5173)
+      se ejecutará en el puerto **4173** y, posiblemente, en una ruta `/codiquest`.
+    </Message>
   </blockquote>
   <blockquote>
-    <Message type="IMPORTANT"
-      >Cualquier cambio que ahora hagas a nivel de código NO se mostrará automáticamente en esta
-      previsualización, ya que necesita volver a compilarse con `pnpm run build`.</Message
-    >
+    <Message type="IMPORTANT">
+      Cualquier cambio que ahora hagas a nivel de código NO se mostrará automáticamente en esta
+      previsualización, ya que necesita volver a compilarse con `pnpm run build`.
+    </Message>
   </blockquote>
   <h2>Comprobaciones y tests</h2>
   <p>

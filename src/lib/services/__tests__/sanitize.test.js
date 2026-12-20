@@ -51,8 +51,24 @@ describe('sanitize', () => {
     expect(sanitize(html)).toBe(html);
   });
 
+  it('preserves prism line numbers', () => {
+    const html = '<span class="line" data-line-number="1"><span>const</span></span>';
+    expect(sanitize(html)).toBe(html);
+  });
+
   it('preserves the {base} placeholder in internal links', () => {
     const html = '<a href="{base}/docs" class="link link-primary internal">enlace</a>';
     expect(sanitize(html)).toBe(html);
+  });
+
+  it('removes style, template and form elements with their content', () => {
+    expect(
+      sanitize('<style>body{display:none}</style><template><p>x</p></template><p>ok</p>')
+    ).toBe('<p>ok</p>');
+    expect(sanitize('<form action="/x"><input name="a"></form>')).toBe('');
+  });
+
+  it('strips disallowed attributes like style and id handlers', () => {
+    expect(sanitize('<p style="color:red" onclick="alert(1)">ok</p>')).toBe('<p>ok</p>');
   });
 });

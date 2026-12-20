@@ -1,27 +1,25 @@
 <script>
-  import { onMount } from 'svelte';
-  import { page } from '$app/stores';
-  import { countCorrectAnswers, tickCountdown } from '$lib/domain/quiz.js';
+  import { onDestroy, onMount } from 'svelte';
+  import { page } from '$app/state';
+  import { countCorrectAnswers, tickCountdown } from '#lib/domain/quiz.js';
 
-  export let questions = [];
+  let { questions = [] } = $props();
 
-  let correctAnswers = 0;
-  let answers = [];
-  let checkAnswers = [];
+  let correctAnswers = $state(0);
+  let answers = $state([]);
+  let checkAnswers = $state([]);
 
-  let hoursLeft = 0;
-  let minutesLeft = 0;
-  let secondsLeft = 0;
+  let hoursLeft = $state(0);
+  let minutesLeft = $state(0);
+  let secondsLeft = $state(0);
 
-  const paramHours = $page.url.searchParams.get('h');
-  const paramMinutes = $page.url.searchParams.get('m');
-  let timeHidden = false;
-  let questionsIds = [];
+  const paramHours = page.url.searchParams.get('h');
+  const paramMinutes = page.url.searchParams.get('m');
+  let timeHidden = $state(false);
+  let root = $state();
 
-  const voidFunction = () => '';
-
-  function handleMessage(e) {
-    answers[e.detail.order] = e.detail.isSolved;
+  function handleMessage(payload) {
+    answers[payload.order] = payload.isSolved;
   }
 
   let timer;
@@ -48,7 +46,7 @@
     }, 1000);
   }
 
-  let showCorrectAnswers = false;
+  let showCorrectAnswers = $state(false);
   function checkSolution() {
     correctAnswers = countCorrectAnswers(answers);
     checkAnswers = [...answers];
@@ -58,19 +56,9 @@
   }
 
   function blockButtons() {
-    const buttons = document.querySelectorAll('.btn');
-    buttons.forEach((button) => {
-      button.disabled = true;
-    });
-
-    const radios = document.querySelectorAll('.radio');
-    radios.forEach((radio) => {
-      radio.disabled = true;
-    });
-
-    const checks = document.querySelectorAll('.checkbox');
-    checks.forEach((check) => {
-      check.disabled = true;
+    if (!root) return;
+    root.querySelectorAll('.btn, .radio, .checkbox').forEach((control) => {
+      control.disabled = true;
     });
   }
 
@@ -84,51 +72,59 @@
 
     countdownTimer();
   });
+
+  onDestroy(() => {
+    clearInterval(timer);
+  });
 </script>
 
-<div class="stats shadow flex flex-row">
-  <div class="stat">
-    <div class="stat-title">Resultado</div>
-    <div class="stat-value">{correctAnswers}/{questions.length}</div>
-  </div>
-
-  <div class="stat" class:hidden={timeHidden}>
-    <div class="stat-title">Tiempo restante</div>
-    <div class="stat-value">
-      {hoursLeft.toString().padStart(2, 0)}:{minutesLeft.toString().padStart(2, 0)}:{secondsLeft
-        .toString()
-        .padStart(2, 0)}
-    </div>
-  </div>
-</div>
-
-{#each questions as question, id}
-  {voidFunction((question.content.order = id))}
-  {voidFunction(questionsIds.push(question.realId))}
+{#snippet questionItem(Component, question, id)}
   <div class="divider divider-start">
     <div class="badge badge-secondary badge-outline tooltip" data-tip="Id real: {question.realId}">
       #{id + 1}
     </div>
   </div>
 
-  <svelte:component
-    this={question.type}
+  <Component
     {...question.content}
-    on:message={handleMessage}
+    order={id}
+    onMessage={handleMessage}
     inTestMode="true"
     {showCorrectAnswers}
     questionNumber={id}
-    bind:isCorrect={checkAnswers[id]}
+    isCorrect={checkAnswers[id]}
   />
-{/each}
+{/snippet}
 
-<hr class="my-4" />
-<button
-  class="btn btn-lg btn-primary btn-block"
-  on:click={() => {
-    blockButtons();
-    checkSolution();
-  }}
->
-  Comprobar resultado
-</button>
+<div class="contents" bind:this={root}>
+  <div class="stats shadow-sm flex flex-row">
+    <div class="stat">
+      <div class="stat-title">Resultado</div>
+      <div class="stat-value">{correctAnswers}/{questions.length}</div>
+    </div>
+
+    <div class={['stat', timeHidden ? 'hidden' : '']}>
+      <div class="stat-title">Tiempo restante</div>
+      <div class="stat-value">
+        {hoursLeft.toString().padStart(2, 0)}:{minutesLeft.toString().padStart(2, 0)}:{secondsLeft
+          .toString()
+          .padStart(2, 0)}
+      </div>
+    </div>
+  </div>
+
+  {#each questions as question, id (id)}
+    {@render questionItem(question.type, question, id)}
+  {/each}
+
+  <hr class="my-4" />
+  <button
+    class="btn btn-lg btn-primary btn-block"
+    onclick={() => {
+      blockButtons();
+      checkSolution();
+    }}
+  >
+    Comprobar resultado
+  </button>
+</div>

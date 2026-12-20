@@ -1,10 +1,10 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import ModalImage from '$lib/components/ModalImage.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import ModalImage from '#lib/components/ModalImage.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
 </script>
 
 <Page>
@@ -45,10 +45,10 @@ export const levels = [
     preocupes!, ahora veremos cómo mejorarlo.
   </p>
   <blockquote>
-    <Message type="NOTE"
-      >Recuerda: La etiqueta `html` está pensada para _pequeños_ mensajes (pequeñísimos) o por si no
-      quieres disponer de un fichero `index.svelte` para la página principal por un motivo u otro.</Message
-    >
+    <Message type="NOTE">
+      Recuerda: La etiqueta `html` está pensada para _pequeños_ mensajes (pequeñísimos) o por si no
+      quieres disponer de un fichero `index.svelte` para la página principal por un motivo u otro.
+    </Message>
   </blockquote>
   <ModalImage
     src="img/install/02.png"
@@ -107,24 +107,24 @@ export const levels = [
   </p>
   <h2>Creando páginas dinámicas</h2>
   <p>
-    Aunque no es lo recomendable, es posible crear páginas dinámicas dentro de un módulo <strong
-      >sin</strong
-    >
+    Aunque no es lo recomendable, es posible crear páginas dinámicas dentro de un módulo <strong>
+      sin
+    </strong>
     que estén enlazadas en la constante <code>levels</code>. Para ello, lo único que tienes que
     hacer (y esto solo es válido en el primer nivel del módulo) es crear tu página dentro de la
     carpeta del módulo, con la extensión <code>.svelte</code> y con el contenido que desees.
   </p>
   <blockquote>
-    <Message type="IMPORTANT"
-      >El fichero **no** debe llamarse `test.svelte`, ya que entra en conflicto con la ruta `/test`
-      asignada para los tests del módulo.</Message
-    >
+    <Message type="IMPORTANT">
+      El fichero **no** debe llamarse `test.svelte`, ya que entra en conflicto con la ruta `/test`
+      asignada para los tests del módulo.
+    </Message>
   </blockquote>
   <p>Ejemplo:</p>
   <!-- prettier-ignore -->
   <File icon="svelte" route="src,modules,dummy" name="demo.svelte" codeLang="html">
 &lt;script&gt;
-  import Page from '$lib/templates/Page.svelte';
+  import Page from '#lib/templates/Page.svelte';
 &lt;/script&gt;
 &lt;Page&gt;
   &lt;p&gt;Esta página no se mostraría en el índice de niveles pero es accesible 🫥&lt;/p&gt;

@@ -33,7 +33,10 @@ ${escaped}
 }
 
 export function renderLink(href, title, text) {
-  const safeHref = (href.startsWith('/') ? '{base}' : '') + escapeLinkHtml(href);
+  const isInternal = href.startsWith('/');
+  const safeHref = isInternal
+    ? `{resolve('${href.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')}`
+    : escapeLinkHtml(href);
   const safeTitle = title ? ` title="${escapeLinkHtml(title)}"` : '';
   const safeText = escapeLinkHtml(text);
   const url = new URL(href, 'https://codiquest.com');
@@ -64,7 +67,8 @@ export function renderLink(href, title, text) {
   const rel = /^https?:/.test(href) ? ' rel="noopener noreferrer"' : '';
   const target = /^https?:/.test(href) ? ' target="_blank"' : '';
 
-  return `<a href="${safeHref}" class="link link-primary ${domainClass}"${safeTitle}${target}${rel}>${safeText}</a>`;
+  const hrefAttr = isInternal ? `href=${safeHref}` : `href="${safeHref}"`;
+  return `<a ${hrefAttr} class="link link-primary ${domainClass}"${safeTitle}${target}${rel}>${safeText}</a>`;
 }
 
 export function renderMessageHtml(messageType, text) {

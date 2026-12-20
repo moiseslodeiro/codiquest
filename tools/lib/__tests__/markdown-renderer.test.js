@@ -16,9 +16,9 @@ describe('renderCodeBlock', () => {
 });
 
 describe('renderLink', () => {
-  it('renders an internal link with the base prefix and internal class', () => {
+  it('renders an internal link with resolve() and internal class', () => {
     expect(renderLink('/docs', undefined, 'Docs')).toBe(
-      '<a href="{base}/docs" class="link link-primary internal">Docs</a>'
+      '<a href={resolve(\'/docs\')} class="link link-primary internal">Docs</a>'
     );
   });
 

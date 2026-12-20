@@ -1,7 +1,7 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
 </script>
 
 <Page>
@@ -24,15 +24,15 @@ Hola mundo 🌍
   <!-- prettier-ignore -->
   <File icon="svelte" route="src,modules,dummy,basic" name="helloworld.svelte" codeLang="html">
 &lt;script&gt;
-  import Page from '$lib/templates/Page.svelte';
+  import Page from '#lib/templates/Page.svelte';
 &lt;/script&gt;
 &lt;Page&gt;
   &lt;p class="mt-4"&gt;Hola mundo 🌍&lt;/p&gt;
 &lt;/Page&gt;
 </File>
   <p>
-    Si <strong>recargas</strong> ahora tu página (o si el <em>hot-reload</em> está activo) verás que
-    ahora aparecen varios elementos en pantalla que antes no estaban, como las pestañas de &#39;Contenido&#39;
+    Si <strong>recargas</strong> ahora tu página (o si el <em>hot-reload</em> está activo) verás que ahora
+    aparecen varios elementos en pantalla que antes no estaban, como las pestañas de &#39;Contenido&#39;
     y un botón que dice: &#39;Esto es todo, ¡vuelve pronto para más!&#39;, indicando que el módulo ha
     llegado a su fin. Si haces clic en la pestaña de recursos, verás un enlace a Wikipedia.
   </p>
@@ -51,7 +51,7 @@ Hola mundo 🌍
   <!-- prettier-ignore -->
   <File icon="svelte" route="src,modules,dummy,basic" name="helloworld.svelte" codeLang="html">
 &lt;script&gt;
-  import Page from '$lib/templates/Page.svelte';
+  import Page from '#lib/templates/Page.svelte';
   export const resources = [
     &#123;
       url: 'https://es.wikipedia.org/wiki/Hola_mundo',
@@ -64,9 +64,9 @@ Hola mundo 🌍
 &lt;/Page&gt;
 </File>
   <p>
-    Si todo ha ido bien, al recargar la página verás el mismo contenido de antes, <strong
-      >pero</strong
-    > con una nueva pestaña de recursos.
+    Si todo ha ido bien, al recargar la página verás el mismo contenido de antes, <strong>
+      pero
+    </strong> con una nueva pestaña de recursos.
   </p>
 </Page>
 

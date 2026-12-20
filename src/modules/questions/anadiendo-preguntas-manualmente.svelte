@@ -1,8 +1,8 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
 </script>
 
 <Page>
@@ -13,9 +13,9 @@
     apartado del módulo. ¡Veámoslo con un ejemplo!
   </p>
   <p>
-    En este caso, queremos introducir un ejercicio de rellenar los huecos del código (<em
-      >fill the gap</em
-    >) entre el nivel 1 y el 3. Para ello, localizamos el índice del array de nuestra constante
+    En este caso, queremos introducir un ejercicio de rellenar los huecos del código (<em>
+      fill the gap
+    </em>) entre el nivel 1 y el 3. Para ello, localizamos el índice del array de nuestra constante
     <code>questions</code>
     (recuerda que empieza en <strong>0</strong>) e ingresaremos un bloque como el que vemos a
     continuación dentro de nuestra constante <code>levels</code>:
@@ -30,8 +30,8 @@
   <p>De forma que nuestro módulo <strong>dummy.js</strong> quedaría así:</p>
   <!-- prettier-ignore -->
   <File icon="js" name="dummy.js" route="src,modules" codeLang="js">
-import Choose from '$lib/templates/Choose.svelte';
-import FillCode from '$lib/templates/FillCode.svelte';
+import Choose from '#lib/templates/Choose.svelte';
+import FillCode from '#lib/templates/FillCode.svelte';
 
 export const moduleInfo = &#123;
   title: 'Instalando Codiquest',

@@ -1,6 +1,6 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Choose from '$lib/templates/Choose.svelte';
+  import Choose from '#lib/templates/Choose.svelte';
   const resources = [];
   const quiz_13 = {
     checkboxes: true,

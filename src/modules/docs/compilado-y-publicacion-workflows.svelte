@@ -1,8 +1,8 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Message from '$lib/components/Message.svelte';
-  import ModalImage from '$lib/components/ModalImage.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import ModalImage from '#lib/components/ModalImage.svelte';
+  import Page from '#lib/templates/Page.svelte';
   const resources = [
     {
       title: 'Límites de ejecución',
@@ -18,17 +18,17 @@
   </p>
   <h2>Limitaciones</h2>
   <p>
-    Dentro de los servicios que ofrece GitHub de manera gratuita, existe la ejecución de <em
-      >Workflows</em
-    > (básicamente, una máquina que ejecuta instrucciones). En la capa gratuita, existen limitaciones,
+    Dentro de los servicios que ofrece GitHub de manera gratuita, existe la ejecución de <em>
+      Workflows
+    </em> (básicamente, una máquina que ejecuta instrucciones). En la capa gratuita, existen limitaciones,
     como 2000 minutos por mes (aproximadamente 33 horas/mes), que, para un uso cotidiano, deberían ser
     más que suficientes.
   </p>
   <blockquote>
-    <Message type="NOTE"
-      >Para que te hagas una idea, el _workflow_ que he preparado no debería tardar más de 1 minuto
-      en ejecutarse (aproximadamente).</Message
-    >
+    <Message type="NOTE">
+      Para que te hagas una idea, el _workflow_ que he preparado no debería tardar más de 1 minuto
+      en ejecutarse (aproximadamente).
+    </Message>
   </blockquote>
   <h2>Requisitos</h2>
   <p>
@@ -69,12 +69,11 @@
       trabajo o <em>workflows</em> hemos llevado a cabo en nuestro repositorio.
     </li>
     <li>
-      Haz clic sobre la acción que quieras visualizar. En este caso, sobre <code
-        >Process Module Files and Publish</code
-      >. Esta acción servirá para inspeccionar <strong>todos</strong> los ficheros dentro de
+      Haz clic sobre la acción que quieras visualizar. En este caso, sobre <code>
+        Process Module Files and Publish
+      </code>. Esta acción servirá para inspeccionar <strong>todos</strong> los ficheros dentro de
       <code>src/raw</code>
-      con el patrón antes mencionado (en este caso,
-      <em><nombre_modulo>.module.md</nombre_modulo></em>).
+      con el patrón antes mencionado (en este caso, <code>&lt;nombre_modulo&gt;.module.md</code>).
     </li>
     <li>
       Por último, selecciona la rama desde la que quieres ejecutar el <em>workflow</em> (por
@@ -88,9 +87,9 @@
   </p>
   <h3>De forma automática</h3>
   <p>
-    Existe otra forma de ejecutar los cambios en los ficheros que subas: crear una rama llamada <code
-      >publish</code
-    >
+    Existe otra forma de ejecutar los cambios en los ficheros que subas: crear una rama llamada <code>
+      publish
+    </code>
     (publicar). A diferencia de ejecutar el <code>workflow</code> de forma manual, al crear nuevos
     <em>commits</em>
     o realizar una <code>pull request</code> sobre la rama <code>publish</code>, no se procesarán

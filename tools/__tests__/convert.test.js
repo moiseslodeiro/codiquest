@@ -50,8 +50,8 @@ const x = $valor$;
     expect(result.status).toBe(0);
     const output = sandbox.readFile('src/modules/convmod/questions.auto.js');
     expect(output).toContain('// | •⩊• | < codiquest importer!');
-    expect(output).toContain("import Choose from '$lib/templates/Choose.svelte';");
-    expect(output).toContain("import FillCode from '$lib/templates/FillCode.svelte';");
+    expect(output).toContain("import Choose from '#lib/templates/Choose.svelte';");
+    expect(output).toContain("import FillCode from '#lib/templates/FillCode.svelte';");
     expect(output).toContain('export const moduleInfo = {');
     expect(output).toContain("title: 'Título del módulo',");
     expect(output).toContain("icon: 'list.svg',");
@@ -124,5 +124,21 @@ export const levels = [];
     expect(sandbox.readFile('src/modules/convmod/levels.auto.js')).toBe('// keep levels');
     expect(sandbox.readFile('src/modules/convmod.js')).toBe('// keep module');
     expect(result.stdout).toContain('already exists, skipping creation');
+  });
+
+  it('produces identical files when the same questions file is converted twice', () => {
+    writeQuestionsFixture(`Título del módulo
+---
+¿Pregunta?
+[x] Correcta
+[ ] Incorrecta
+`);
+
+    sandbox.run('convert.js', ['fixtures/test.questions.md', 'convmod']);
+    const first = sandbox.snapshot('src/modules');
+    sandbox.run('convert.js', ['fixtures/test.questions.md', 'convmod']);
+    const second = sandbox.snapshot('src/modules');
+
+    expect(second).toEqual(first);
   });
 });
