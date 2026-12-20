@@ -16,7 +16,6 @@
   const paramMinutes = $page.url.searchParams.get('m');
   let timeHidden = false;
   let questionsIds = [];
-  let tech = $page.params.path;
 
   const voidFunction = () => '';
 

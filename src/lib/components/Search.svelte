@@ -199,6 +199,8 @@
       />
     </svg>
   </button>
+  <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
+  <!-- Escape key is handled by the window keydown handler; click closes only on the backdrop -->
   <dialog
     bind:this={dialogEl}
     class="modal"
@@ -217,6 +219,8 @@
   "
     on:click={handleBackdropClick}
   >
+    <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
+    <!-- Stops click propagation from the modal content to the backdrop -->
     <form method="dialog" class="modal-box flex flex-col p-4 h-full" on:click|stopPropagation>
       <button
         type="button"

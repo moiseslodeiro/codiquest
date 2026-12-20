@@ -1,4 +1,8 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
+<script>
+  import { base } from '$app/paths';
+</script>
+
 <section>
   <p>
     ¿Ya sabes cómo crear módulos de forma <a

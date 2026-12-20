@@ -105,7 +105,7 @@
         class="text-xs breadcrumbs bg-slate-900 pl-5 pt-1 pb-1 select-none text-slate-300 font-mono"
       >
         <ul>
-          {#each route.split(',') as path, i (path)}
+          {#each route.split(',') as path (path)}
             <li>{path}</li>
           {/each}
         </ul>

@@ -11,7 +11,6 @@
   const pageid = $page.params.pageid;
   const subpage = $page.params.subpage;
 
-  let moduleContent;
   let levelIndex = null;
   let prevLevel = null;
 
@@ -39,8 +38,6 @@
   {#await import(`../../modules/${path}.js` /* @vite-ignore */)}
     <span class="loading loading-spinner loading-md m-5"></span>
   {:then module}
-    {voidFunction((moduleContent = module.levels))}
-
     {#if isNaN(pageid)}
       {voidFunction((levelIndex = findIndex(module.levels, pageid, subpage)))}
     {:else}

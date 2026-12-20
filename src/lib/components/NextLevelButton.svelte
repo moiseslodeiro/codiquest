@@ -12,7 +12,6 @@
   const tech = $page.params.path;
 
   let nextLevel = null;
-  let moduleContent;
 
   function findIndexBySlug(array, slug) {
     if (subpage != undefined) {
@@ -38,10 +37,6 @@
         return subpage == undefined ? `${array[nextId].page}` : `../${array[nextId].page}`;
       } else if (array[nextId].module != undefined) {
         return `../${array[nextId].module}`;
-      } else if (array[nextId].page != undefined) {
-        return `${array[nextId].page}`;
-      } else if (subpage == undefined) {
-        return nextId;
       } else {
         return nextId;
       }
@@ -53,7 +48,6 @@
   {#await import(`../../modules/${tech}.js` /* @vite-ignore */)}
     <span class="loading loading-spinner loading-md m-5"></span>
   {:then module}
-    {voidFunction((moduleContent = module.levels))}
     {voidFunction((nextLevel = getNextLevelById(module.levels, id)))}
 
     {#if nextLevel === undefined || nextLevel === 0}

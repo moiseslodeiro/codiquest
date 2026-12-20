@@ -44,7 +44,7 @@
 
     showButtons =
       shuffle === true
-        ? [...buttonsGaps, ...fakeOptions].sort((a, b) => 0.5 - Math.random())
+        ? [...buttonsGaps, ...fakeOptions].sort(() => 0.5 - Math.random())
         : [...buttonsGaps, ...fakeOptions];
   } catch (e) {
     showButtons = [];

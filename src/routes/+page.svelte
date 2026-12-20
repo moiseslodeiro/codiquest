@@ -11,7 +11,7 @@
   const availableModules = [];
 
   Object.keys(modules).forEach((key) => {
-    availableModules.push(key.replace(/^.*[\\\/]/, '').replace(/^(.*)\.[a-z]{1,}$/, '$1'));
+    availableModules.push(key.replace(/^.*[\\/]/, '').replace(/^(.*)\.[a-z]{1,}$/, '$1'));
   });
 </script>
 

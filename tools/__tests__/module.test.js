@@ -34,6 +34,16 @@ describe('tools/module.js', () => {
     expect(result.stderr).toContain('fixtures/missing.md');
   });
 
+  it('imports base in index.svelte when the intro contains an internal link', () => {
+    writeModuleFixture('# Módulo de prueba\n\nConsulta la [guía](/docs).\n');
+
+    sandbox.run('module.js', ['fixtures/test.module.md', 'modulo_prueba']);
+
+    const index = sandbox.readFile('src/modules/modulo_prueba/index.svelte');
+    expect(index).toContain("import { base } from '$app/paths';");
+    expect(index).toContain('<a href="{base}/docs" class="link link-primary internal">guía</a>');
+  });
+
   it('renders the intro and section markdown into svelte files, escaping braces and prefixing internal links', () => {
     writeModuleFixture(`# Módulo de prueba
 

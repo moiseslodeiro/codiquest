@@ -17,7 +17,6 @@
   export let levelParam = $page.params.pageid;
   export let subpage = $page.params.subpage;
 
-  let module;
   let levelIndex = null;
 
   const modulePromise = import(`../../../../modules/${tech}.js` /* @vite-ignore */).then((mod) => {

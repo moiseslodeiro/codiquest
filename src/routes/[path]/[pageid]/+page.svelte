@@ -43,40 +43,38 @@
       console.warn(`No se pudo cargar el componente directamente: ${directPath}`);
     }
 
-    try {
-      const mainModule = await import(`../../../modules/${tech}.js` /* @vite-ignore */);
-      module = mainModule;
+    const mainModule = await import(`../../../modules/${tech}.js` /* @vite-ignore */);
+    module = mainModule;
 
-      if (!isNaN(levelParam)) {
-        levelIndex = +levelParam;
-      } else {
-        levelIndex = findIndexBySlug(module.levels, levelParam);
+    if (!isNaN(levelParam)) {
+      levelIndex = +levelParam;
+    } else {
+      levelIndex = findIndexBySlug(module.levels, levelParam);
+    }
+
+    if (levelIndex !== -1 && module.levels[levelIndex]) {
+      const levelData = module.levels[levelIndex];
+
+      if (levelData.module) {
+        componentToRender = (
+          await loadSvelteComponent(
+            `../../../modules/${levelData.module}/${levelParam}.svelte` /* @vite-ignore */
+          )
+        ).default;
+      } else if (levelData.page) {
+        componentToRender = (
+          await loadSvelteComponent(
+            `../../../modules/${tech}/${levelData.page}.svelte` /* @vite-ignore */
+          )
+        ).default;
+      } else if (levelData.html) {
+        // Rendered from levelData.html in the template
+      } else if (levelData.question != null) {
+        // Rendered from module.questions in the template
       }
-
-      if (levelIndex !== -1 && module.levels[levelIndex]) {
-        const levelData = module.levels[levelIndex];
-
-        if (levelData.module) {
-          componentToRender = (
-            await loadSvelteComponent(
-              `../../../modules/${levelData.module}/${levelParam}.svelte` /* @vite-ignore */
-            )
-          ).default;
-        } else if (levelData.page) {
-          componentToRender = (
-            await loadSvelteComponent(
-              `../../../modules/${tech}/${levelData.page}.svelte` /* @vite-ignore */
-            )
-          ).default;
-        } else if (levelData.html) {
-        } else if (levelData.question != null) {
-        }
-        title = levelData.title;
-      } else {
-        throw new Error(`Nivel "${levelParam}" no encontrado en el módulo "${tech}".`);
-      }
-    } catch (e) {
-      throw e;
+      title = levelData.title;
+    } else {
+      throw new Error(`Nivel "${levelParam}" no encontrado en el módulo "${tech}".`);
     }
 
     return { module, levelIndex, componentToRender, title };

@@ -62,7 +62,7 @@ function slugify(text, maxLength = 100) {
     .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9\s-]/g, '')
     .trim()
-    .replace(/[\s\-]+/g, '-')
+    .replace(/[\s-]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, maxLength);
 }
@@ -144,7 +144,7 @@ function isFillCodeBlock(content) {
   return /\$[^$\n\s]+\$/m.test(match[2]);
 }
 
-function parseFillCodeBlock(content, title, index) {
+function parseFillCodeBlock(content, title) {
   const match = content.match(/^(.*?)(```(\w*)\n([\s\S]+?)\n```)([\s\S]*)$/ms);
   if (!match) return null;
 
@@ -454,7 +454,7 @@ contentSections.forEach((section, i) => {
   if (isTestBlock(raw)) {
     parsed = parseTestBlock(raw, i);
   } else if (isFillCodeBlock(raw)) {
-    parsed = parseFillCodeBlock(raw, section.title, i);
+    parsed = parseFillCodeBlock(raw, section.title);
   } else {
     const enhanced = parseImagesToModal(
       parseMessageBlocks(parseBrowserBlocks(removeResourcesSection(raw)))
@@ -472,13 +472,13 @@ contentSections.forEach((section, i) => {
       .replaceAll(/:::DOLLAR:::/g, '$')
       .replaceAll(/\\`/g, '`')
       // Fixes of shame
-      .replaceAll(/(\<p\>)?:::BROWSER:::(\<\/p\>|\<br\>)?/g, '<Browser>')
-      .replaceAll(/(\<p\>)?:::_BROWSER:::(\<\/p\>)?/g, '</Browser>')
+      .replaceAll(/(<p>)?:::BROWSER:::(<\/p>|<br>)?/g, '<Browser>')
+      .replaceAll(/(<p>)?:::_BROWSER:::(<\/p>)?/g, '</Browser>')
       .replaceAll(':::BROWSER:::<br>', '<Browser>')
       .replaceAll(/<\/Message><\/Browser>\n?<\/blockquote>/gm, '</Message></blockquote></Browser>')
       .replaceAll('<p><Browser>', '<Browser><p>')
       .replaceAll('<br>:::_BROWSER:::</p>', '</p></Browser>')
-      .replaceAll(/\<Browser\>(.*)?\<\/p\>/g, '<Browser><p>$1</p>')
+      .replaceAll(/<Browser>(.*)?<\/p>/g, '<Browser><p>$1</p>')
       .replaceAll('&#123;base&#125;', '{base}');
 
     parsed = `
@@ -566,10 +566,18 @@ code {
 const introRaw = introSection.content.trim();
 const enhancedIntro = parseImagesToModal(parseMessageBlocks(introRaw));
 
+const parsedIntroBody = marked.parse(enhancedIntro).trim();
+const introBaseImport = parsedIntroBody.includes('{base}')
+  ? `<script>
+  import { base } from '$app/paths';
+</script>
+`
+  : '';
+
 const parsedIntro = `
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
-<section>
-${marked.parse(enhancedIntro).trim()}
+${introBaseImport}<section>
+${parsedIntroBody}
 </section>
 <style>
 	p {

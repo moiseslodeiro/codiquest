@@ -112,7 +112,7 @@
     });
 
     if (shuffle) {
-      answers = answers.sort((a, b) => 0.5 - Math.random());
+      answers = answers.sort(() => 0.5 - Math.random());
     }
 
     correctAnswersNumber = answers.filter((answer) => answer.correct === true).length;
@@ -182,7 +182,7 @@
           {enableCheckButton}
           {isSolved}
           on:click={checkSolution}
-          on:checkSolution={(event) => {
+          on:checkSolution={() => {
             checkSolution();
           }}
         />

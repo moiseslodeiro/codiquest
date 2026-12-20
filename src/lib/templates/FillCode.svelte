@@ -3,7 +3,6 @@
   import Tab from '$lib/components/Tab.svelte';
   import IconList from '$lib/components/IconList.svelte';
   import { sanitize } from '$lib/utils/sanitize.js';
-  import NextLevelButton from '$lib/components/NextLevelButton.svelte';
   import PrevLevelButton from '$lib/components/PrevLevelButton.svelte';
 
   export let text = '';

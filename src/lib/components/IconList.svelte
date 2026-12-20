@@ -11,8 +11,9 @@
   };
 
   function getIcon(url) {
+    let domain;
     try {
-      const domain = new URL(url);
+      domain = new URL(url);
       if (domain.protocol === 'http:' || domain.protocol === 'https:') {
         const _tld = domain.hostname.split('.').slice(-2).join('.');
         return icons[_tld] || 'url.svg';
