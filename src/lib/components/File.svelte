@@ -40,6 +40,7 @@
           const raw = data.innerHTML
             .replace(/^<div[^>]*>/, '')
             .replace(/<\/div>$/, '')
+            .replaceAll('<!---->', '')
             .trim();
           const decoded = decodeHtmlEntities(raw);
           await render(decoded);

@@ -18,8 +18,8 @@
 </script>
 
 <nav class="navbar bg-base-100" data-theme="synthwave">
-  <div class="container md:mx-auto max-w-5xl">
-    <div class="flex-1">
+  <div class="container md:mx-auto max-w-5xl flex items-center">
+    <div class="flex flex-1 items-center justify-start">
       <a class="btn btn-ghost text-xl" href={resolve('/')}>
         <img src="{base}/favicon.png" alt="¡Hola! Soy Codi :-)" width="32" height="32" />
         <span class="max-md:hidden">CodiQuest</span>
@@ -27,11 +27,13 @@
       </a>
     </div>
 
-    <div class="flex-1 justify-center">
+    <div class="flex min-w-0 flex-1 items-center justify-center">
       <SearchBar />
     </div>
 
-    <MenuList items={menuItems} />
+    <div class="flex flex-1 items-center justify-end">
+      <MenuList items={menuItems} />
+    </div>
   </div>
 </nav>
 
