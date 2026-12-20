@@ -1,0 +1,33 @@
+# Architecture refactor
+
+Objective: propose a maintainable, modular architecture and start the refactor with small verified units.
+Branch: `refactor/architecture`. Delivery strategy: local commits on the branch, push/PR owned by the user.
+Test runner: `pnpm test` (Vitest), `pnpm lint` (Prettier + ESLint), `pnpm build`.
+
+## Specs
+
+- S1: Use the skills `ub-mode`, `unslop-anything` and `humanizer` while working. Quote: "ten en cuenta usar skills como @ub-mode @unslop-anything @humanizer".
+- S2: Propose a maintainable, modular architecture for the future. Quote: "propón una arquitectura que sea mantenible y modular para el futuro".
+- S3: Start the refactoring now. Quote: "ok pues empieza la refactorización".
+- S4: Include security guidance from `security-audit` in the architecture and refactor. Quote: "Y la seguridad con @security-audit".
+- S5: Refactor in small verifiable units: tests first, then structure, with lint and build green after each unit.
+- S6 (assumption): Structural refactor only; preserve current observable behavior and do not mix UI redesign with this phase.
+- S7 (assumption): Generated files under `src/modules/**` stay reproducible from Markdown sources via `tools/`.
+
+## Tasks
+
+- T1: Write `ARCHITECTURE.md` with layers, dependency rules, invariants, glossary, security boundaries and roadmap. Route: inline. Status: done.
+- T2: Extract pure level navigation into `src/lib/domain/navigation.js` with unit tests and a domain boundary test; use it in `NextLevelButton`, `PrevLevelButton` and the level routes. Route: inline. Status: done.
+- T3: Extract pure parsers/renderers from `tools/module.js` and `tools/convert.js` into `tools/lib/` with unit tests; keep CLIs thin. Route: inline. Status: pending.
+- T4: Centralize module/page loading in `src/lib/services/`; extract pure search filtering from `Search.svelte`. Route: inline. Status: pending.
+- T5: Generate a per-module manifest for `svelte.config.js` to replace regex + `Function` parsing. Route: inline. Status: pending.
+- T6: Move quiz scoring/timer/selection logic out of Svelte templates into pure functions. Route: inline. Status: pending.
+- T7: Generator output hygiene (used imports only, shared styles, formatted output) and remove ESLint overrides. Route: inline. Status: pending.
+- T8: Replace regex sanitizer with `sanitize-html` allowlist and regression tests for bypass cases. Route: inline. Status: pending.
+
+## Log
+
+- L1: User request: "ok pues empieza la refactorización, ten en cuenta usar skills como @ub-mode @unslop-anything @humanizer y propón una arquitectura que sea mantenible y modular para el futuro"
+- L2: User addition: "Y la seguridad con @security-audit"
+- L3: T2 evidence. RED: new navigation tests failed on missing module and boundary test found zero domain modules. GREEN: `src/lib/domain/navigation.js` added, 16 navigation tests + 2 boundary tests pass, full suite 36/36, `pnpm lint` and `pnpm build` green. `.opencode/` excluded from lint, format, git and vitest because the local security-audit skill ships its own `.test.cjs` files.
+- L4: Security probe (guidance mode) against `src/lib/utils/sanitize.js`: `<img src=x onerror=alert(1)>`, `<a href="javascript:alert(1)">x</a>`, `<iframe src="https://evil.test"></iframe>` and `<svg onload=alert(1)>` pass through unchanged; only `<script>...</script>` and quoted `onerror="..."` are removed. T8 is confirmed as a needed fix.
