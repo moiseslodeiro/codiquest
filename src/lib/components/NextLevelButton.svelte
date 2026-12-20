@@ -1,6 +1,7 @@
 <script>
   import { page } from '$app/stores';
   import Alert from '$lib/components/Alert.svelte';
+  import { resolveNextLevelHref } from '$lib/domain/navigation.js';
 
   export let message = 'Siguiente nivel';
   export let inTestMode = false;
@@ -12,43 +13,13 @@
   const tech = $page.params.path;
 
   let nextLevel = null;
-
-  function findIndexBySlug(array, slug) {
-    if (subpage != undefined) {
-      slug = slug + '/' + subpage;
-    }
-
-    return array.findIndex((x) => x.page == slug);
-  }
-
-  function getNextLevelById(array, id) {
-    let nextId = null;
-
-    if (!parseInt(id) || isNaN(id)) {
-      nextId = findIndexBySlug(array, id) + 1;
-    } else {
-      nextId = parseInt(id) + 1;
-    }
-
-    if (array[nextId] === undefined) {
-      return undefined;
-    } else {
-      if (array[nextId].page != undefined) {
-        return subpage == undefined ? `${array[nextId].page}` : `../${array[nextId].page}`;
-      } else if (array[nextId].module != undefined) {
-        return `../${array[nextId].module}`;
-      } else {
-        return nextId;
-      }
-    }
-  }
 </script>
 
 <div class="w-full float-right" class:hidden={inTestMode == true || isSolved == false}>
   {#await import(`../../modules/${tech}.js` /* @vite-ignore */)}
     <span class="loading loading-spinner loading-md m-5"></span>
   {:then module}
-    {voidFunction((nextLevel = getNextLevelById(module.levels, id)))}
+    {voidFunction((nextLevel = resolveNextLevelHref(module.levels, id, subpage)))}
 
     {#if nextLevel === undefined || nextLevel === 0}
       <span class="rounded btn btn-neutral w-full no-animation"

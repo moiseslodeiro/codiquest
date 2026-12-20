@@ -2,6 +2,7 @@
   import Error from '$lib/components/Error.svelte';
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
   import { page } from '$app/stores';
+  import { findLevelIndexBySlug } from '$lib/domain/navigation.js';
 
   const allModules = import.meta.glob('../../../../modules/**/*.svelte');
 
@@ -23,15 +24,11 @@
     if (!isNaN(levelParam)) {
       levelIndex = +levelParam;
     } else {
-      levelIndex = findIndexBySlug(mod.levels, levelParam + '/' + subpage);
+      levelIndex = findLevelIndexBySlug(mod.levels, levelParam + '/' + subpage);
     }
 
     return mod;
   });
-
-  function findIndexBySlug(array, slug) {
-    return array.findIndex((item) => item.page === slug);
-  }
 </script>
 
 {#await modulePromise}

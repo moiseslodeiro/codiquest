@@ -1,6 +1,7 @@
 <script>
   import { page } from '$app/stores';
   import Alert from '$lib/components/Alert.svelte';
+  import { resolveLevelIndex, resolvePreviousLevelHref } from '$lib/domain/navigation.js';
 
   export let message = 'Nivel anterior';
   export let inTestMode = false;
@@ -13,39 +14,16 @@
 
   let levelIndex = null;
   let prevLevel = null;
-
-  function findIndex(array, pageid, subpage) {
-    const slug = subpage ? `${pageid}/${subpage}` : pageid;
-    return array.findIndex((x) => x.page === slug);
-  }
-
-  function getPrevLevel(array, index) {
-    const prev = array[index - 1];
-
-    if (!prev || index - 1 <= 0) return null;
-
-    if (prev.module && prev.page) {
-      return `/${prev.module}/${prev.page}`;
-    } else if (prev.page) {
-      return `/${path}/${prev.page}`;
-    } else {
-      return `/${path}/${index - 1}`;
-    }
-  }
 </script>
 
 <div class="w-full float-left" class:hidden={inTestMode == true || isSolved == false}>
   {#await import(`../../modules/${path}.js` /* @vite-ignore */)}
     <span class="loading loading-spinner loading-md m-5"></span>
   {:then module}
-    {#if isNaN(pageid)}
-      {voidFunction((levelIndex = findIndex(module.levels, pageid, subpage)))}
-    {:else}
-      {voidFunction((levelIndex = parseInt(pageid)))}
-    {/if}
+    {voidFunction((levelIndex = resolveLevelIndex(module.levels, pageid, subpage)))}
 
     {#if levelIndex > 1}
-      {voidFunction((prevLevel = getPrevLevel(module.levels, levelIndex)))}
+      {voidFunction((prevLevel = resolvePreviousLevelHref(module.levels, levelIndex, path)))}
       <a class="rounded btn btn-outline btn-primary w-full no-animation" href={prevLevel}
         >{message}</a
       >

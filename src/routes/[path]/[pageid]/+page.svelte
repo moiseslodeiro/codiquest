@@ -4,15 +4,12 @@
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
   import NextLevelButton from '$lib/components/NextLevelButton.svelte';
   import { page } from '$app/stores';
+  import { findLevelIndexBySlug } from '$lib/domain/navigation.js';
 
   const allModules = import.meta.glob('../../../modules/**/*.svelte');
 
   export let tech = $page.params.path;
   export let levelParam = $page.params.pageid;
-
-  function findIndexBySlug(array, slug) {
-    return array.findIndex((item) => item.page === slug);
-  }
 
   async function loadSvelteComponent(path) {
     const loader = allModules[path];
@@ -49,7 +46,7 @@
     if (!isNaN(levelParam)) {
       levelIndex = +levelParam;
     } else {
-      levelIndex = findIndexBySlug(module.levels, levelParam);
+      levelIndex = findLevelIndexBySlug(module.levels, levelParam);
     }
 
     if (levelIndex !== -1 && module.levels[levelIndex]) {
