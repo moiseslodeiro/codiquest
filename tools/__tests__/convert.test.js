@@ -90,6 +90,24 @@ export const levels = [];
     expect(mainModule).toContain("import { questions } from './convmod/questions.auto.js';");
   });
 
+  it('writes questions and levels metadata for build-time prerender', () => {
+    writeQuestionsFixture(`Título del módulo
+---
+¿Pregunta?
+[x] Correcta
+[ ] Incorrecta
+`);
+
+    sandbox.run('convert.js', ['fixtures/test.questions.md', 'convmod']);
+
+    expect(JSON.parse(sandbox.readFile('src/modules/convmod/questions.meta.json'))).toEqual({
+      count: 1
+    });
+    expect(JSON.parse(sandbox.readFile('src/modules/convmod/levels.meta.json'))).toEqual({
+      levels: []
+    });
+  });
+
   it('keeps an existing levels.auto.js and main module file when regenerating', () => {
     writeQuestionsFixture(`Título del módulo
 ---

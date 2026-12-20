@@ -239,6 +239,26 @@ contenido
     );
   });
 
+  it('writes levels and questions metadata for build-time prerender', () => {
+    writeModuleFixture(`# Módulo de prueba
+
+Intro.
+
+# Sección :: uno
+
+Contenido.
+`);
+
+    sandbox.run('module.js', ['fixtures/test.module.md', 'modulo_prueba']);
+
+    expect(JSON.parse(sandbox.readFile('src/modules/modulo_prueba/levels.meta.json'))).toEqual({
+      levels: [{ page: 'index' }, { page: 'seccion', title: 'Sección', labels: ['uno'] }]
+    });
+    expect(JSON.parse(sandbox.readFile('src/modules/modulo_prueba/questions.meta.json'))).toEqual({
+      count: 0
+    });
+  });
+
   it('keeps an existing questions.auto.js and main module file when regenerating', () => {
     writeModuleFixture('# Módulo de prueba\n\nIntro.\n');
     sandbox.writeFile('src/modules/modulo_prueba/questions.auto.js', '// keep questions');

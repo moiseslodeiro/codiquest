@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { parseQuestionFile, renderQuestionsModule } from './lib/questions.js';
+import { writeLevelsMeta, writeQuestionsMeta } from './lib/manifest.js';
 
 if (process.argv.length <= 2 || process.argv.length > 4) {
   console.error('Use: node convert.js <input.md>');
@@ -25,6 +26,7 @@ fs.mkdirSync(moduleFolder, { recursive: true });
 const parsedQuestions = parseQuestionFile(fs.readFileSync(inputFilePath, 'utf-8'));
 const questionsPath = moduleFolder + '/questions.auto.js';
 fs.writeFileSync(questionsPath, renderQuestionsModule(parsedQuestions), 'utf-8');
+writeQuestionsMeta(moduleFolder, parsedQuestions[0].levels.length);
 
 const mainModulePath = path.join(moduleBaseDir, `${moduleName}.js`);
 if (!fs.existsSync(mainModulePath)) {
@@ -60,6 +62,7 @@ const levelsContent =
 
 if (!fs.existsSync(levelsPath)) {
   fs.writeFileSync(levelsPath, levelsContent, 'utf-8');
+  writeLevelsMeta(moduleFolder, []);
 } else {
   console.info(
     `[+] File ` +
