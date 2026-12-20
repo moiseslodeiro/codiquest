@@ -322,7 +322,7 @@ En la cabecera (parte superior de la página), podemos encontrar un pequeño log
       <a class="btn btn-ghost text-xl" href="{base}/">
         <img src="{base}/favicon.png" alt="¡Hola! Soy Codi :-)" width="32" height="32" />
         <span class="max-md:hidden">CodiQuest</span>
-        <div class="badge badge-secondary">Alpha</div>
+        <div class="badge badge-secondary">Beta</div>
       </a>
     </div>
     <div class="flex-none z-10">

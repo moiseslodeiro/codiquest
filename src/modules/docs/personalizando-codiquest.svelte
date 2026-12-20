@@ -162,7 +162,7 @@ a.link::after &#123;
       &lt;a class="btn btn-ghost text-xl" href="{base}/"&gt;
         &lt;img src="{base}/favicon.png" alt="¡Hola! Soy Codi :-)" width="32" height="32" /&gt;
         &lt;span class="max-md:hidden"&gt;CodiQuest&lt;/span&gt;
-        &lt;div class="badge badge-secondary"&gt;Alpha&lt;/div&gt;
+        &lt;div class="badge badge-secondary"&gt;Beta&lt;/div&gt;
       &lt;/a&gt;
     &lt;/div&gt;
     &lt;div class="flex-none z-10"&gt;
