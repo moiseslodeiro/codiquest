@@ -12,6 +12,11 @@
   margin-inline: auto;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 @layer base {
   *,
   ::after,

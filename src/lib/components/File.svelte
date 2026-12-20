@@ -98,8 +98,8 @@
   pre {
     background-color: #1b1825;
     white-space: pre;
+    padding: 0.5rem 1rem;
     margin: 0 0 10 0;
-    overflow-x: auto;
   }
 
   pre code {
@@ -109,32 +109,32 @@
     font-size: 0.875rem;
     line-height: 1.25rem;
     display: block;
-    margin-bottom: 10px;
   }
 
   :global(.line) {
-    padding-left: 1rem;
-    position: relative;
+    display: flex;
+    align-items: flex-start;
   }
 
-  :global(.line)::before {
-    content: attr(data-line-number);
+  :global(.line-number) {
     position: sticky;
     left: 0;
-    width: 2rem;
-    display: inline-block;
-    text-align: right;
+    flex: 0 0 2.25rem;
+    width: 2.25rem;
     padding-right: 0.5rem;
+    box-sizing: border-box;
+    text-align: right;
     background-color: #1b1825;
-    margin-left: -2rem;
     color: #999;
     user-select: none;
     font-variant-numeric: tabular-nums;
     z-index: 1;
   }
 
-  :global(.line > span:first-child) {
-    margin-left: 1rem;
+  :global(.line-content) {
+    flex: 1;
+    min-width: max-content;
+    padding-left: 0.5rem;
   }
 
   .breadcrumbs ul {

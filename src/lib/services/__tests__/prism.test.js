@@ -34,7 +34,7 @@ describe('highlightCode', () => {
     const result = highlightCode('  a;\n    b;', { codeLang: 'js', showLines: true, prism });
 
     expect(result).toBe(
-      '<span class="line" data-line-number="1"><span><b>a;</b></span></span>\n<span class="line" data-line-number="2"><span><b>  b;</b></span></span>'
+      '<span class="line" data-line-number="1"><span class="line-number">1</span><span class="line-content"><b>a;</b></span></span><span class="line" data-line-number="2"><span class="line-number">2</span><span class="line-content"><b>  b;</b></span></span>'
     );
   });
 
