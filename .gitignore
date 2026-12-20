@@ -159,3 +159,6 @@ dist
 *.priv.*
 # Local AI runtime state
 .atl/
+
+# Local AI runtime state
+.opencode/
