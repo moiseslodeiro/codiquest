@@ -5,17 +5,20 @@
   import { searchModules } from '#lib/domain/search.js';
   import { loadSearchIndex } from '#lib/services/modules.js';
 
-  let searchTerm = '';
-  let allModulesData = [];
-  let filteredModules = [];
-  let dropdownOpen = false;
-  let selectedIndex = 0;
+  let searchTerm = $state('');
+  let allModulesData = $state([]);
+  let dropdownOpen = $derived(!!(searchTerm.trim() && !isMobile));
+  let selectedIndex = $state(0);
   let modulesPromise = null;
 
-  let inputEl;
-  let desktopInputEl;
-  let isMobile = false;
-  let dialogEl;
+  let inputEl = $state();
+  let desktopInputEl = $state();
+  let isMobile = $state(false);
+  let dialogEl = $state();
+
+  let filteredModules = $derived(
+    searchTerm.trim() ? searchModules(allModulesData, searchTerm) : []
+  );
 
   function detectMobile() {
     isMobile = window.matchMedia('(max-width: 767px)').matches;
@@ -50,9 +53,6 @@
       filteredModules[Math.min(selectedIndex, filteredModules.length - 1)] || filteredModules[0]
     );
   }
-
-  $: filteredModules = searchTerm.trim() ? searchModules(allModulesData, searchTerm) : [];
-  $: dropdownOpen = !!(searchTerm.trim() && !isMobile);
 
   async function openSearchModal() {
     if (dialogEl) {
@@ -124,11 +124,11 @@
       placeholder="Buscar…"
       aria-label="Buscar"
       bind:value={searchTerm}
-      on:focus={() => {
+      onfocus={() => {
         dropdownOpen = !!searchTerm.trim();
         ensureModulesLoaded();
       }}
-      on:input={() => (selectedIndex = 0)}
+      oninput={() => (selectedIndex = 0)}
     />
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -152,9 +152,11 @@
           <li>
             <a
               href={resolve(`/${item.module.path}/${item.page}`)}
-              class="flex items-center justify-between px-3 py-2 hover:bg-base-300 transition"
-              class:bg-base-300={index === selectedIndex}
-              on:click={() => (dropdownOpen = false)}
+              class={[
+                'flex items-center justify-between px-3 py-2 hover:bg-base-300 transition',
+                index === selectedIndex ? 'bg-base-300' : ''
+              ]}
+              onclick={() => (dropdownOpen = false)}
             >
               <span class="font-medium">{item.title || item.page}</span>
               <span class="text-xs opacity-70">{item.module.name}</span>
@@ -172,7 +174,7 @@
   <button
     class="btn btn-ghost"
     aria-label="Buscar"
-    on:click={() => {
+    onclick={() => {
       ensureModulesLoaded();
       openSearchModal();
     }}
@@ -192,7 +194,8 @@
       />
     </svg>
   </button>
-  <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
+  <!-- svelte-ignore a11y_click_events_have_key_events -->
+  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
   <!-- Escape key is handled by the window keydown handler; click closes only on the backdrop -->
   <dialog
     bind:this={dialogEl}
@@ -210,20 +213,21 @@
     overflow: hidden;
     z-index: 9999;
   "
-    on:click={handleBackdropClick}
+    onclick={handleBackdropClick}
   >
-    <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
     <!-- Stops click propagation from the modal content to the backdrop -->
+    <!-- svelte-ignore a11y_click_events_have_key_events -->
+    <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
     <form
       method="dialog"
       class="modal-box flex flex-col p-4 max-h-full min-h-0"
-      on:click|stopPropagation
+      onclick={(event) => event.stopPropagation()}
     >
       <button
         type="button"
         class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
         aria-label="Cerrar búsqueda"
-        on:click={closeSearchModal}
+        onclick={closeSearchModal}
       >
         ✕
       </button>
@@ -238,8 +242,8 @@
           placeholder="Buscar…"
           aria-label="Buscar"
           bind:value={searchTerm}
-          on:focus={ensureModulesLoaded}
-          on:input={() => {
+          onfocus={ensureModulesLoaded}
+          oninput={() => {
             dropdownOpen = true;
             selectedIndex = 0;
             ensureModulesLoaded();
@@ -270,9 +274,11 @@
               <li>
                 <a
                   href={resolve(`/${item.module.path}/${item.page}`)}
-                  class="flex items-center justify-between px-3 py-2 hover:bg-base-300 transition rounded-box"
-                  class:bg-base-300={index === selectedIndex}
-                  on:click={closeSearchModal}
+                  class={[
+                    'flex items-center justify-between px-3 py-2 hover:bg-base-300 transition rounded-box',
+                    index === selectedIndex ? 'bg-base-300' : ''
+                  ]}
+                  onclick={closeSearchModal}
                 >
                   <span class="font-medium">{item.title || item.page}</span>
                   <span class="text-xs opacity-70">{item.module.name}</span>

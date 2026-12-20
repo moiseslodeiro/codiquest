@@ -2,12 +2,9 @@
   import { base } from '#lib/services/paths.js';
   import { sanitize } from '#lib/services/sanitize.js';
 
-  export let message;
-  export let title = 'Error';
-  export let type;
-  export let icon = 'favicon';
+  let { message, title = 'Error', type, icon = 'favicon' } = $props();
 
-  message = message.toString().replaceAll(/\.\.\//g, '');
+  let cleanMessage = $derived(message?.toString().replaceAll(/\.\.\//g, '') ?? '');
   const iconType = {
     info: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current shrink-0 w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>',
     success:
@@ -41,9 +38,9 @@
   </div>
 </div>
 
-{#if message}
+{#if cleanMessage}
   <div role="alert" class="alert alert-{type} mt-2">
     {@html iconType[type] || ''}
-    <span>{@html sanitize(message)}</span>
+    <span>{@html sanitize(cleanMessage)}</span>
   </div>
 {/if}

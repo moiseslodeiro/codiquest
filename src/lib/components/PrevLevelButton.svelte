@@ -6,30 +6,36 @@
   import { toRoutePath } from '#lib/services/paths.js';
   import { loadModule } from '#lib/services/modules.js';
 
-  export let message = 'Nivel anterior';
-  export let inTestMode = false;
-  export let isSolved = undefined;
+  let { message = 'Nivel anterior', inTestMode = false, isSolved = undefined } = $props();
 
   const path = page.params.path;
   const pageid = page.params.pageid;
   const subpage = page.params.subpage;
 </script>
 
-<div class="w-full float-left" class:hidden={inTestMode == true || isSolved == false}>
+{#snippet previousNavigation(levelIndex, prevLevel)}
+  {#if levelIndex > 1}
+    <a
+      class="rounded btn btn-outline btn-primary w-full no-animation"
+      href={resolve(toRoutePath(prevLevel, page.url))}
+    >
+      {message}
+    </a>
+  {/if}
+{/snippet}
+
+<div class={['w-full float-left', (inTestMode == true || isSolved == false) && 'hidden']}>
   {#await loadModule(path)}
     <span class="loading loading-spinner loading-md m-5"></span>
   {:then module}
-    {@const levelIndex = resolveLevelIndex(module.levels, pageid, subpage)}
-
-    {#if levelIndex > 1}
-      {@const prevLevel = resolvePreviousLevelHref(module.levels, levelIndex, path)}
-      <a
-        class="rounded btn btn-outline btn-primary w-full no-animation"
-        href={resolve(toRoutePath(prevLevel, page.url))}
-      >
-        {message}
-      </a>
-    {/if}
+    {@render previousNavigation(
+      resolveLevelIndex(module.levels, pageid, subpage),
+      resolvePreviousLevelHref(
+        module.levels,
+        resolveLevelIndex(module.levels, pageid, subpage),
+        path
+      )
+    )}
   {:catch error}
     <Alert type="error" message={error} showAlert="true" />
   {/await}

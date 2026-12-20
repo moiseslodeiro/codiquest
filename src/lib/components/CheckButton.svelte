@@ -1,24 +1,22 @@
 <script>
-  import { createEventDispatcher } from 'svelte';
-  export let enableCheckButton;
-  export let isSolved = false;
-  export let inTestMode = false;
-  export let text = 'Comprobar';
+  let {
+    enableCheckButton,
+    isSolved = false,
+    inTestMode = false,
+    text = 'Comprobar',
+    onCheckSolution
+  } = $props();
 
-  const dispatch = createEventDispatcher();
   function handleClick() {
-    dispatch('checkSolution', {
-      checkSolution: 1
-    });
+    onCheckSolution?.({ checkSolution: 1 });
   }
 </script>
 
 <button
   disabled={!enableCheckButton}
   id="checksolution"
-  on:click={handleClick}
-  class="btn btn-primary w-full lg:w-1/4"
-  class:hidden={isSolved || inTestMode}
+  onclick={handleClick}
+  class={['btn btn-primary w-full lg:w-1/4', (isSolved || inTestMode) && 'hidden']}
 >
   {text}
 </button>

@@ -8,7 +8,6 @@
   import { sanitize } from '#lib/services/sanitize.js';
   import CheckButton from '#lib/components/CheckButton.svelte';
   import NextLevelButton from '#lib/components/NextLevelButton.svelte';
-  import { createEventDispatcher } from 'svelte';
   import PrevLevelButton from '#lib/components/PrevLevelButton.svelte';
   import {
     applyAnswerSelection,
@@ -17,39 +16,40 @@
     prepareChooseAnswers
   } from '#lib/domain/quiz.js';
 
-  export let resources = [];
-  export let text = '';
-  export let answers = [];
-  export let checkboxes = true;
-  export let shuffle = false;
-  export let inTestMode = false;
-  export let showCorrectAnswers = false;
-  export let questionNumber = 0;
-  export let isCorrect;
-  export let order = -1;
+  let {
+    resources = [],
+    text = '',
+    answers = [],
+    checkboxes = true,
+    shuffle = false,
+    inTestMode = false,
+    showCorrectAnswers = false,
+    questionNumber = 0,
+    isCorrect,
+    order = -1,
+    onMessage
+  } = $props();
 
-  let isFailed = false;
-  let isSolved = false;
-  let questionType = 'radio';
-  let correctAnswersNumber = -1;
-  let responsesNumber = -1;
-  let enableCheckButton = false;
-  let root;
+  let isFailed = $state(false);
+  let isSolved = $state(false);
+  let questionType = $state('radio');
+  let correctAnswersNumber = $state(-1);
+  let responsesNumber = $state(-1);
+  let enableCheckButton = $state(false);
+  let root = $state();
 
-  const dispatch = createEventDispatcher();
-
-  $: {
+  $effect(() => {
     if (correctAnswersNumber === responsesNumber && correctAnswersNumber != -1) {
       enableCheckButton = true;
 
       if (inTestMode) {
-        dispatch('message', {
+        onMessage?.({
           isSolved,
           order
         });
       }
     }
-  }
+  });
 
   function checkSolution() {
     isSolved = isChooseAnswerSolved(answers);
@@ -67,8 +67,8 @@
   }
 
   //--[ Handlers ]-------------------------------------------------
-  function handleButtonEvent(event, id) {
-    answers = applyAnswerSelection(answers, questionType, id, event.detail.isFocused);
+  function handleButtonEvent(payload, id) {
+    answers = applyAnswerSelection(answers, questionType, id, payload.isFocused);
 
     if (inTestMode) checkSolution();
     responsesNumber = countCheckedAnswers(answers);
@@ -97,9 +97,11 @@
 <div class="contents" bind:this={root}>
   {#if inTestMode}
     <p
-      class="font-normal mb-3 p-3 rounded"
-      class:bg-green-300={isCorrect === true}
-      class:bg-red-300={isCorrect === false || (showCorrectAnswers && isCorrect == undefined)}
+      class={[
+        'font-normal mb-3 p-3 rounded',
+        isCorrect === true ? 'bg-green-300' : '',
+        isCorrect === false || (showCorrectAnswers && isCorrect == undefined) ? 'bg-red-300' : ''
+      ]}
     >
       {@html sanitize(text)}
     </p>
@@ -107,17 +109,21 @@
     <div class="form-control">
       {#each answers as answer, answerIndex (answerIndex)}
         <div
-          class="mb-1 border-green-300 rounded"
-          class:border-2={page.url.searchParams.get('ac') == 'true' &&
+          class={[
+            'mb-1 border-green-300 rounded',
+            page.url.searchParams.get('ac') == 'true' &&
             showCorrectAnswers &&
-            answer.correct === true}
+            answer.correct === true
+              ? 'border-2'
+              : ''
+          ]}
         >
           <ChooseOption
             {questionType}
             text={answer.text}
             order={answer.order}
             id={questionNumber}
-            on:message={(event) => handleButtonEvent(event, answer.order)}
+            onMessage={(payload) => handleButtonEvent(payload, answer.order)}
           />
         </div>
       {/each}
@@ -126,8 +132,12 @@
     <div role="tablist" class="tabs tabs-bordered mt-3 overflow-x-hidden">
       <Tab checked="true" title="Pregunta">
         <p
-          class="font-medium"
-          class:bg-red-100={isCorrect === false || (showCorrectAnswers && isCorrect == undefined)}
+          class={[
+            'font-medium',
+            isCorrect === false || (showCorrectAnswers && isCorrect == undefined)
+              ? 'bg-red-100'
+              : ''
+          ]}
         >
           {@html sanitize(text)}
         </p>
@@ -141,7 +151,7 @@
               text={button.text}
               order={button.order}
               id={questionNumber}
-              on:message={(event) => handleButtonEvent(event, button.order)}
+              onMessage={(payload) => handleButtonEvent(payload, button.order)}
             />
           {/each}
         </div>
@@ -153,14 +163,7 @@
         />
         <hr class="my-3" />
         <div class="column field has-addons px-0 overflow-x-hidden">
-          <CheckButton
-            {enableCheckButton}
-            {isSolved}
-            on:click={checkSolution}
-            on:checkSolution={() => {
-              checkSolution();
-            }}
-          />
+          <CheckButton {enableCheckButton} {isSolved} onCheckSolution={checkSolution} />
           <NextLevelButton {isSolved} />
         </div>
 

@@ -3,7 +3,7 @@
   import { resolve } from '$app/paths';
   import { fly } from 'svelte/transition';
   import '../app.css';
-  export let data;
+  let { data, children } = $props();
 
   // Partials
   import HeaderMessage from '#lib/partials/HeaderMessage.svelte';
@@ -12,8 +12,8 @@
 
   // Config
   const menuItems = [
-    { href: resolve('/docs'), label: 'Documentación' },
-    { href: resolve('/about'), label: 'Acerca de' }
+    { href: '/docs', label: 'Documentación' },
+    { href: '/about', label: 'Acerca de' }
   ];
 </script>
 
@@ -44,7 +44,7 @@
       in:fly={{ x: -200, duration: 300, delay: 300 }}
       out:fly={{ duration: 300 }}
     >
-      <slot />
+      {@render children?.()}
     </div>
   {/key}
 </main>

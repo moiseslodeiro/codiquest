@@ -61,13 +61,17 @@
   const modulePromise = loadModuleAndData();
 </script>
 
+{#snippet questionComponent(Component, content)}
+  <Component {...content} inTestMode="false" showCorrectAnswers="true" />
+{/snippet}
+
 {#await modulePromise}
   <span class="loading loading-spinner loading-md m-5"></span>
 {:then data}
   <h1 class="sr-only">{data.title || tech}</h1>
   {#if data.componentToRender}
     <BreadCrumbs {tech} title={data.title} />
-    <svelte:component this={data.componentToRender} {...data.module?.levels?.[data.levelIndex]} />
+    <data.componentToRender {...data.module?.levels?.[data.levelIndex]} />
   {:else if data.module?.levels?.[data.levelIndex]?.html}
     <BreadCrumbs {tech} title={data.title} />
     {@html data.module.levels[data.levelIndex].html}
@@ -75,12 +79,10 @@
   {:else if data.module?.levels?.[data.levelIndex]?.question != null}
     <BreadCrumbs {tech} title={data.title} />
     {#if data.module.questions.length > data.module.levels[data.levelIndex].question}
-      <svelte:component
-        this={data.module.questions[data.module.levels[data.levelIndex].question].type}
-        {...data.module.questions[data.module.levels[data.levelIndex].question].content}
-        inTestMode="false"
-        showCorrectAnswers="true"
-      />
+      {@render questionComponent(
+        data.module.questions[data.module.levels[data.levelIndex].question].type,
+        data.module.questions[data.module.levels[data.levelIndex].question].content
+      )}
     {:else}
       <Alert
         type="error"

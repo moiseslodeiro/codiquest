@@ -1,14 +1,16 @@
 <script>
-  export let checked = false;
-  export let title = 'Tab';
-  export let inTestMode = false;
-  export let name = 'group_tabs';
+  let {
+    checked = false,
+    title = 'Tab',
+    inTestMode = false,
+    name = 'group_tabs',
+    children
+  } = $props();
 </script>
 
 <input
   type="radio"
-  class="tab"
-  class:hidden={inTestMode}
+  class={{ tab: true, hidden: inTestMode }}
   {name}
   role="tab"
   aria-label={title}
@@ -16,5 +18,5 @@
 />
 
 <div role="tabpanel" class="tab-content mt-5 overflow-x-auto">
-  <slot />
+  {@render children?.()}
 </div>

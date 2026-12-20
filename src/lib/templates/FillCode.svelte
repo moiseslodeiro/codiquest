@@ -5,22 +5,24 @@
   import { sanitize } from '#lib/services/sanitize.js';
   import PrevLevelButton from '#lib/components/PrevLevelButton.svelte';
 
-  export let text = '';
-  export let title = '';
-  export let showLines = true;
-  export let codeLang = 'js';
-  export let shuffle = true;
-  export let codeBlock = ``;
-  export let inTestMode = false;
-  export let order = -1;
-  export let resources = [];
-  export let fakeOptions = [];
-
-  $: inTestMode = inTestMode === 'true' || inTestMode === true;
+  let {
+    text = '',
+    title = '',
+    showLines = true,
+    codeLang = 'js',
+    shuffle = true,
+    codeBlock = ``,
+    inTestMode = false,
+    order = -1,
+    resources = [],
+    fakeOptions = [],
+    onMessage
+  } = $props();
+  let testMode = $derived(inTestMode === 'true' || inTestMode === true);
 </script>
 
-{#if inTestMode}
-  <Gaps {showLines} {codeBlock} {shuffle} {codeLang} {inTestMode} {order} on:message />
+{#if testMode}
+  <Gaps {showLines} {codeBlock} {shuffle} {codeLang} inTestMode={testMode} {order} {onMessage} />
 {:else}
   {#if title || text}
     <details class="collapse collapse-arrow select-none" open>
@@ -41,10 +43,10 @@
           {codeBlock}
           {shuffle}
           {codeLang}
-          {inTestMode}
+          inTestMode={testMode}
           {order}
           {fakeOptions}
-          on:message
+          {onMessage}
         />
       </Tab>
       <Tab title="Recursos" icon="list">
@@ -57,14 +59,14 @@
       {codeBlock}
       {shuffle}
       {codeLang}
-      {inTestMode}
+      inTestMode={testMode}
       {order}
       {fakeOptions}
-      on:message
+      {onMessage}
     />
   {/if}
 
-  {#if !inTestMode}
+  {#if !testMode}
     <div class="flex w-full my-3 overflow-x-hidden">
       <div class="grid h-20 flex-grow card rounded-box place-items-center">
         <PrevLevelButton message="Lección anterior" />

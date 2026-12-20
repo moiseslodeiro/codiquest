@@ -7,16 +7,19 @@
   import '#lib/third/prism/prism.css';
   import '#lib/third/prism/prism.js';
 
-  export let showLines = true;
-  export let codeLang = 'hcl';
-  export let codeBlock = ``;
-  export let icon = 'list';
-  export let route;
-  export let name;
+  let {
+    showLines = true,
+    codeLang = 'hcl',
+    codeBlock = ``,
+    icon = 'list',
+    route,
+    name,
+    children
+  } = $props();
 
-  let data;
-  let prismBlock = '';
-  let isReady = false;
+  let data = $state();
+  let prismBlock = $state('');
+  let isReady = $state(false);
   async function render(code) {
     await waitForPrism();
     prismBlock = highlightCode(code, { codeLang, showLines });
@@ -31,7 +34,7 @@
       return;
     }
 
-    if ($$slots.default) {
+    if (children) {
       const interval = setInterval(async () => {
         if (data?.innerHTML?.trim()) {
           const raw = data.innerHTML
@@ -47,7 +50,7 @@
   });
 </script>
 
-<div class="hidden" bind:this={data}><slot /></div>
+<div class="hidden" bind:this={data}>{@render children?.()}</div>
 
 {#if isReady}
   <div translate="no" class="mockup-file overflow-x-auto bg-slate-900 rounded-sm mb-2">

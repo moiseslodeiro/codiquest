@@ -9,22 +9,17 @@
   import { loadModule } from '#lib/services/modules.js';
   import { formatQuestionPreview, toggleQuestionSelection } from '#lib/domain/quiz.js';
 
-  let questionsNumber = 0;
-  let selectedNumber = 1;
-  let selectedMinutes = 0;
-  let selectedHours = 0;
-  let autoCorrect = true;
-  let urlParams = '';
-  let selectedQuestions = [];
-  let selectedQuestionsAsText = '';
+  let questionsNumber = $state(0);
+  let selectedMinutes = $state(0);
+  let selectedHours = $state(0);
+  let autoCorrect = $state(true);
+  let selectedQuestions = $state([]);
+  let selectedQuestionsAsText = $state('');
 
-  $: selectedNumber = questionsNumber >= 10 ? 10 : questionsNumber;
+  let selectedNumber = $derived(questionsNumber >= 10 ? 10 : questionsNumber);
 
-  let paramsObj = {};
-  $: {
-    paramsObj = { m: selectedMinutes, h: selectedHours, ac: autoCorrect };
-    urlParams = new URLSearchParams(paramsObj).toString();
-  }
+  const paramsObj = $derived({ m: selectedMinutes, h: selectedHours, ac: autoCorrect });
+  const urlParams = $derived(new URLSearchParams(paramsObj).toString());
 
   onMount(async () => {
     const _tech = await loadModule(tech);
@@ -63,8 +58,7 @@
         <div>
           <a
             href={resolve(`/${tech}/test/${selectedQuestionsAsText}?${urlParams}`)}
-            class="btn btn-primary"
-            class:btn-disabled={selectedQuestionsAsText.length == 0}
+            class={['btn btn-primary', selectedQuestionsAsText.length == 0 ? 'btn-disabled' : '']}
           >
             Empezar
           </a>
@@ -117,7 +111,7 @@
               <input
                 type="checkbox"
                 class="toggle toggle-md toggle-primary"
-                on:click={() => {
+                onclick={() => {
                   autoCorrect = !autoCorrect;
                 }}
                 checked
@@ -148,7 +142,7 @@
                 <td>
                   <input
                     type="checkbox"
-                    on:click={() => {
+                    onclick={() => {
                       toggleSelectedQuestion(id);
                     }}
                     class="checkbox checkbox-primary"
@@ -220,7 +214,7 @@
             <input
               type="checkbox"
               class="toggle toggle-md toggle-primary"
-              on:click={() => {
+              onclick={() => {
                 autoCorrect = !autoCorrect;
               }}
               checked

@@ -6,32 +6,33 @@
   import { toRoutePath } from '#lib/services/paths.js';
   import { loadModule } from '#lib/services/modules.js';
 
-  export let message = 'Siguiente nivel';
-  export let inTestMode = false;
-  export let isSolved = undefined;
+  let { message = 'Siguiente nivel', inTestMode = false, isSolved = undefined } = $props();
 
   const id = page.params.id || page.params.pageid;
   const subpage = page.params.subpage;
   const tech = page.params.path;
 </script>
 
-<div class="w-full float-right" class:hidden={inTestMode == true || isSolved == false}>
+{#snippet nextNavigation(nextLevel)}
+  {#if nextLevel === undefined || nextLevel === 0}
+    <span class="rounded btn btn-neutral w-full no-animation">
+      Esto es todo, ¡vuelve pronto para más!
+    </span>
+  {:else}
+    <a
+      class="rounded btn btn-primary w-full no-animation"
+      href={resolve(toRoutePath(nextLevel, page.url))}
+    >
+      {message}
+    </a>
+  {/if}
+{/snippet}
+
+<div class={['w-full float-right', (inTestMode == true || isSolved == false) && 'hidden']}>
   {#await loadModule(tech)}
     <span class="loading loading-spinner loading-md m-5"></span>
   {:then module}
-    {@const nextLevel = resolveNextLevelHref(module.levels, id, subpage)}
-    {#if nextLevel === undefined || nextLevel === 0}
-      <span class="rounded btn btn-neutral w-full no-animation">
-        Esto es todo, ¡vuelve pronto para más!
-      </span>
-    {:else}
-      <a
-        class="rounded btn btn-primary w-full no-animation"
-        href={resolve(toRoutePath(nextLevel, page.url))}
-      >
-        {message}
-      </a>
-    {/if}
+    {@render nextNavigation(resolveNextLevelHref(module.levels, id, subpage))}
   {:catch error}
     <Alert type="error" message={error} showAlert="true" />
   {/await}

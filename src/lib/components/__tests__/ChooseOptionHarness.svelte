@@ -1,11 +1,7 @@
 <script>
   import ChooseOption from '../ChooseOption.svelte';
 
-  export let text;
-  export let order;
-  export let questionType;
-  export let id;
-  export let onMessage;
+  let { text, order, questionType, id, onMessage } = $props();
 </script>
 
-<ChooseOption {text} {order} {questionType} {id} on:message={(event) => onMessage(event.detail)} />
+<ChooseOption {text} {order} {questionType} {id} {onMessage} />

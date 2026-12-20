@@ -1,21 +1,21 @@
 <script>
-  import { createEventDispatcher } from 'svelte';
   import { sanitize } from '#lib/services/sanitize.js';
 
-  export let text = '';
-  export let order = 0;
-  export let isFocused = false;
-  export let questionType = 'radio';
-  export let id = 0;
-
-  const dispatch = createEventDispatcher();
+  let {
+    text = '',
+    order = 0,
+    isFocused = false,
+    questionType = 'radio',
+    id = 0,
+    onMessage
+  } = $props();
 
   function handleClick() {
     isFocused = !isFocused;
 
     if (questionType == 'radio') isFocused = true;
 
-    dispatch('message', {
+    onMessage?.({
       order,
       isFocused
     });
@@ -26,7 +26,7 @@
   <input
     type={questionType}
     class={questionType}
-    on:click={handleClick}
+    onclick={handleClick}
     name={`${questionType}-${id}`}
   />
   <span class="label-text text-base">{@html sanitize(text.trim())}</span>

@@ -4,13 +4,11 @@
   import { onMount } from 'svelte';
   import { sanitize } from '#lib/services/sanitize.js';
 
-  export let tech;
-  export let title;
-  export let subpage = undefined;
-  export let linksTo = '#';
+  let { tech, title, subpage = undefined, linksTo = '#' } = $props();
 
-  let techIcon = 'list';
-  let techTitle = onMount(async () => {
+  let techIcon = $state('list');
+  let techTitle = $state('');
+  onMount(async () => {
     try {
       techIcon = await fetch(`${base}/icons/${tech}.svg`);
       const text = await techIcon.text();
@@ -47,7 +45,7 @@
               width="14"
               height="14"
               alt="Módulo"
-              on:error={(event) => (event.currentTarget.src = `${base}/icons/${techIcon}.svg`)}
+              onerror={(event) => (event.currentTarget.src = `${base}/icons/${techIcon}.svg`)}
             />
             {techTitle}
           </span>

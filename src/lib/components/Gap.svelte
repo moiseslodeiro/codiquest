@@ -1,5 +1,5 @@
 <script>
-  import { onMount, createEventDispatcher } from 'svelte';
+  import { untrack } from 'svelte';
   import { sanitize } from '#lib/services/sanitize.js';
 
   import NextLevelButton from '#lib/components/NextLevelButton.svelte';
@@ -8,56 +8,60 @@
   import '#lib/third/prism/prism.css';
   import '#lib/third/prism/prism.js';
 
-  export let showLines = true;
-  export let codeLang = 'hcl';
-  export let isSolved = false;
-  export let inTestMode = false;
-  export let shuffle = true;
-  export let codeBlock = ``;
-  export let order = -1;
-  export let fakeOptions = [];
+  let {
+    showLines = true,
+    codeLang = 'hcl',
+    isSolved = false,
+    inTestMode = false,
+    shuffle = true,
+    codeBlock = ``,
+    order = -1,
+    fakeOptions = [],
+    onMessage
+  } = $props();
+  let testMode = $derived(inTestMode === 'true' || inTestMode === true);
 
-  let isFailed = false;
-  let prismBlock = '';
-  let buttonsLocked = false;
-  let gapValues = {};
+  let isFailed = $state(false);
+  let buttonsLocked = $state(false);
+  let gapValues = $state({});
 
   const nullishLang = { comment: /^$/ };
   const reCode = /(\$.*?\$)/g;
   const reButton = /\$(.*?)\$/g;
-  const dispatch = createEventDispatcher();
   const gaps = [];
-  let buttonsGaps = codeBlock.match(reCode);
+  let buttonsGaps = $state([]);
 
-  let showButtons = [];
-  let answers = [];
-  let buttonArray = [];
-  let gapSize = 0;
+  let showButtons = $state([]);
+  let answers = $state([]);
+  let buttonArray = $state([]);
+  let gapSize = $state(0);
 
-  try {
-    fakeOptions = fakeOptions.map(
-      (value) => (value.startsWith('$') ? '' : '$') + value + (value.endsWith('$') ? '' : '$')
-    );
+  untrack(() => {
+    buttonsGaps = codeBlock.match(reCode);
 
-    showButtons =
-      shuffle === true
-        ? [...buttonsGaps, ...fakeOptions].sort(() => 0.5 - Math.random())
-        : [...buttonsGaps, ...fakeOptions];
-  } catch (e) {
-    showButtons = [];
-    buttonsGaps = [];
-  }
+    try {
+      const normalizedFakeOptions = fakeOptions.map(
+        (value) => (value.startsWith('$') ? '' : '$') + value + (value.endsWith('$') ? '' : '$')
+      );
 
-  onMount(async () => {
-    inTestMode = inTestMode === 'true';
+      showButtons =
+        shuffle === true
+          ? [...buttonsGaps, ...normalizedFakeOptions].sort(() => 0.5 - Math.random())
+          : [...buttonsGaps, ...normalizedFakeOptions];
+    } catch (e) {
+      showButtons = [];
+      buttonsGaps = [];
+    }
   });
 
-  try {
-    prismBlock = Prism.highlight(codeBlock, Prism.languages[codeLang], codeLang);
-  } catch (e) {
-    prismBlock = Prism.highlight(codeBlock, nullishLang, '');
-    console.warn(`Warning! "${codeLang}" is not valid Prism language for Codi :(`);
-  }
+  const prismBlock = untrack(() => {
+    try {
+      return Prism.highlight(codeBlock, Prism.languages[codeLang], codeLang);
+    } catch (e) {
+      console.warn(`Warning! "${codeLang}" is not valid Prism language for Codi :(`);
+      return Prism.highlight(codeBlock, nullishLang, '');
+    }
+  });
 
   let inputOrder = 0;
   for (const line of prismBlock.split('\n')) {
@@ -89,11 +93,11 @@
     isSolved = answers.toString() === buttonsGaps.toString();
 
     if (isSolved) {
-      if (!inTestMode) {
+      if (!testMode) {
         buttonsLocked = true;
         isFailed = false;
       } else {
-        dispatch('message', {
+        onMessage?.({
           isSolved,
           order
         });
@@ -121,11 +125,11 @@
     gapSize = 0;
   }
 
-  $: {
-    if (inTestMode && answers.length == buttonsGaps.length) {
+  $effect(() => {
+    if (testMode && answers.length == buttonsGaps.length) {
       checkSolution();
     }
-  }
+  });
 </script>
 
 <div translate="no" class="mockup-code overflow-x-auto">
@@ -163,7 +167,7 @@
       <button
         class="btn no-animation w-1/4"
         disabled={buttonsLocked || buttonArray.includes(index)}
-        on:click={() => handleClick(button, index)}
+        onclick={() => handleClick(button, index)}
       >
         {button.replace(reButton, '$1')}
       </button>
@@ -171,33 +175,39 @@
   </div>
   <div class="float-right flex w-full sm:w-auto md:w-1/3 gap-2 mt-2 sm:mt-auto overflow-hidden">
     <button
-      class="btn btn-primary w-fit flex-auto"
-      on:click={checkSolution}
-      class:btn-disabled={answers.length <= buttonsGaps.length - 1 || isSolved}
-      class:hidden={inTestMode === true || isSolved}
+      class={[
+        'btn btn-primary w-fit flex-auto',
+        answers.length <= buttonsGaps.length - 1 || isSolved ? 'btn-disabled' : '',
+        testMode === true || isSolved ? 'hidden' : ''
+      ]}
+      onclick={checkSolution}
     >
       Comprobar
     </button>
 
     <button
-      class="btn btn-accent no-animation w-fit flex-auto"
-      class:btn-disabled={answers.length == 0 || gapSize == 0}
-      class:hidden={isSolved && !inTestMode}
-      on:click={undo}
+      class={[
+        'btn btn-accent no-animation w-fit flex-auto',
+        answers.length == 0 || gapSize == 0 ? 'btn-disabled' : '',
+        isSolved && !testMode ? 'hidden' : ''
+      ]}
+      onclick={undo}
     >
       Back
     </button>
     <button
-      class="btn btn-secondary no-animation w-fit flex-auto"
-      class:btn-disabled={answers.length == 0 || gapSize == 0}
-      class:hidden={isSolved && !inTestMode}
-      on:click={reset}
+      class={[
+        'btn btn-secondary no-animation w-fit flex-auto',
+        answers.length == 0 || gapSize == 0 ? 'btn-disabled' : '',
+        isSolved && !testMode ? 'hidden' : ''
+      ]}
+      onclick={reset}
     >
       Reset
     </button>
 
-    <div class:w-full={isSolved} class="overflow-x-hidden">
-      <NextLevelButton {isSolved} {inTestMode} />
+    <div class={['overflow-x-hidden', isSolved ? 'w-full' : '']}>
+      <NextLevelButton {isSolved} inTestMode={testMode} />
     </div>
   </div>
 </div>

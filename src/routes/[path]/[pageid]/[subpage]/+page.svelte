@@ -9,7 +9,7 @@
   const levelParam = page.params.pageid;
   const subpage = page.params.subpage;
 
-  let levelIndex = null;
+  let levelIndex = $state(null);
 
   const modulePromise = loadModule(tech).then((mod) => {
     if (!isNaN(levelParam)) {

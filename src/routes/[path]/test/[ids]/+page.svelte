@@ -7,8 +7,7 @@
   import { selectQuestionsByIds } from '#lib/domain/quiz.js';
 
   const tech = page.params.path;
-  let ids = page.params.ids;
-  ids = ids.split(',');
+  const ids = page.params.ids.split(',');
 </script>
 
 <BreadCrumbs

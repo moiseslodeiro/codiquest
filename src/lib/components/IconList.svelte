@@ -1,7 +1,7 @@
 <script>
   import { base } from '#lib/services/paths.js';
 
-  export let list = [];
+  let { list = [] } = $props();
 
   const icons = {
     'youtube.com': 'youtube.svg',
@@ -29,13 +29,13 @@
 <ul class="max-w list-decimal list-inside">
   {#each list as item, index (index)}
     <li>
-      <a href={item.url} target="_blank">
+      <a href={item.url} target="_blank" rel="external noopener noreferrer">
         <button class="btn btn-sm btn-link no-animation">
           <img
             width="16"
             src="{base}/icons/{getIcon(item.url)}"
             alt={item.title}
-            on:error={(event) => (event.currentTarget.src = `${base}/icons/url.svg`)}
+            onerror={(event) => (event.currentTarget.src = `${base}/icons/url.svg`)}
           />
           {item.title}
         </button>

@@ -20,7 +20,7 @@
   {#await loadPageComponent(tech, module.levels[0].page)}
     <span class="loading loading-spinner loading-md m-5"></span>
   {:then content}
-    <svelte:component this={content.default} />
+    <content.default />
   {:catch}
     {#if module.levels[0].html}
       {@html sanitize(module.levels[0].html)}

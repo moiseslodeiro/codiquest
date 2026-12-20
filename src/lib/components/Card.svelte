@@ -3,13 +3,16 @@
   import { resolve } from '$app/paths';
   import { onMount } from 'svelte';
 
-  export let image = 'codibg.webp';
-  export let hasShadow = false;
-  export let linksTo = '';
-  export let isNew = false;
-  export let title = '';
-  export let tags = [];
-  export let color = 'decoration-amber-300';
+  let {
+    image = 'codibg.webp',
+    hasShadow = false,
+    linksTo = '',
+    isNew = false,
+    title = '',
+    tags = [],
+    color = 'decoration-amber-300',
+    children
+  } = $props();
 
   onMount(async () => {
     try {
@@ -30,7 +33,7 @@
   <figure class="max-h-32 overflow-hidden">
     <img
       src="{base}/img/{image}"
-      on:error={(event) => (event.currentTarget.src = `${base}/img/codibg.webp`)}
+      onerror={(event) => (event.currentTarget.src = `${base}/img/codibg.webp`)}
       alt={title}
     />
   </figure>
@@ -41,7 +44,7 @@
       </a>
       {#if isNew}<div class="badge badge-secondary">Nuevo</div>{/if}
     </h2>
-    <p><a href={resolve(linksTo)}><slot /></a></p>
+    <p><a href={resolve(linksTo)}>{@render children?.()}</a></p>
     {#if tags.length > 0}
       <div class="card-actions justify-end">
         {#each tags as tag (tag)}

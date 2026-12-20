@@ -2,14 +2,10 @@
   import { base } from '#lib/services/paths.js';
   import { onMount } from 'svelte';
 
-  export let src = '';
-  export let alt = '';
-  export let width = 'w-1/4';
-  export let modal = false;
-  export let alignment = 'center';
+  let { src = '', alt = '', width = 'w-1/4', modal = false, alignment = 'center' } = $props();
 
-  let showModal = false;
-  let isModalEnabled = undefined;
+  let showModal = $state(false);
+  let isModalEnabled = $state(false);
 
   function resolveSrc(path) {
     return path.startsWith('http://') || path.startsWith('https://') ? path : `${base}/${path}`;
@@ -23,7 +19,9 @@
     showModal = false;
   }
 
-  $: alignmentClass = alignment === 'center' ? 'mx-auto block clear-both' : `float-${alignment}`;
+  let alignmentClass = $derived(
+    alignment === 'center' ? 'mx-auto block clear-both' : `float-${alignment}`
+  );
 
   onMount(async () => {
     modal = modal === 'true' ? true : false;
@@ -33,7 +31,7 @@
 
 {#if isModalEnabled}
   <button
-    on:click={openModal}
+    onclick={openModal}
     aria-label="Abrir imagen ampliada"
     data-testid="image-button"
     class="rounded mx-2 p-2 mb-4 border-2 bg-transparent cursor-pointer w-full sm:{width} {alignmentClass}"
@@ -60,7 +58,7 @@
       type="button"
       aria-label="Cerrar modal"
       class="absolute inset-0 z-40 bg-black/60 backdrop-blur-sm cursor-pointer"
-      on:click={closeModal}
+      onclick={closeModal}
     ></button>
     <div
       class="relative z-50 bg-white rounded-lg shadow-lg w-[90vw] max-w-5xl max-h-[90vh] overflow-auto"

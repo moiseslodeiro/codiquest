@@ -11,8 +11,8 @@
   const num = page.params.num;
   const tech = page.params.path;
 
-  let finalQuestions = [];
-  let finalQuestionsIds = [];
+  let finalQuestions = $state([]);
+  let finalQuestionsIds = $state([]);
   onMount(async () => {
     const questions = await loadModule(tech);
     const questionsWithIds = withRealIds(questions.questions ?? []);
