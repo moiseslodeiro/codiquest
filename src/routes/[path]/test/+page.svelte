@@ -6,6 +6,7 @@
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
   import Tab from '$lib/components/Tab.svelte';
   import { loadModule } from '$lib/services/modules.js';
+  import { formatQuestionPreview, toggleQuestionSelection } from '$lib/domain/quiz.js';
 
   let questionsNumber = 0;
   let selectedNumber = 1;
@@ -30,22 +31,8 @@
   });
 
   function toggleSelectedQuestion(id) {
-    if (selectedQuestions.includes(id)) {
-      selectedQuestions.splice(selectedQuestions.indexOf(id), 1);
-    } else {
-      selectedQuestions.push(id);
-    }
+    selectedQuestions = toggleQuestionSelection(selectedQuestions, id);
     selectedQuestionsAsText = selectedQuestions.join(',');
-  }
-
-  function clearText(text, cut = 200) {
-    text = text || 'Pregunta sin enunciado';
-
-    let cleanText = text.replace(/<[^>]*>/g, '');
-    if (cleanText.length > cut) {
-      cleanText = cleanText.substring(0, cut) + '...';
-    }
-    return cleanText;
   }
 </script>
 
@@ -154,7 +141,7 @@
             {#each module.questions as question, id}
               <tr>
                 <td class="badge badge-secondary badge-outline mt-4">#{id + 1}</td>
-                <td><p class="select-none">{clearText(question.content.text)}</p></td>
+                <td><p class="select-none">{formatQuestionPreview(question.content.text)}</p></td>
                 <td>
                   <input
                     type="checkbox"

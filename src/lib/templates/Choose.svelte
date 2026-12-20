@@ -10,6 +10,12 @@
   import NextLevelButton from '$lib/components/NextLevelButton.svelte';
   import { createEventDispatcher } from 'svelte';
   import PrevLevelButton from '$lib/components/PrevLevelButton.svelte';
+  import {
+    applyAnswerSelection,
+    countCheckedAnswers,
+    isChooseAnswerSolved,
+    prepareChooseAnswers
+  } from '$lib/domain/quiz.js';
 
   export let resources = [];
   export let text = '';
@@ -45,11 +51,7 @@
   }
 
   function checkSolution() {
-    const correctMarked = answers.filter((a) => a.correct && a.checked).length;
-    const incorrectMarked = answers.filter((a) => !a.correct && a.checked).length;
-    const totalCorrect = answers.filter((a) => a.correct).length;
-
-    isSolved = correctMarked === totalCorrect && incorrectMarked === 0;
+    isSolved = isChooseAnswerSolved(answers);
 
     if (isSolved) {
       if (!inTestMode) {
@@ -65,22 +67,10 @@
 
   //--[ Handlers ]-------------------------------------------------
   function handleButtonEvent(event, id) {
-    // Reset checked if radio type
-    if (questionType == 'radio') {
-      answers.forEach((answer) => {
-        answer.checked = false;
-      });
-    }
-
-    answers = answers.map((answer) => {
-      if (answer.order == id) {
-        return { ...answer, checked: event.detail.isFocused };
-      }
-      return answer;
-    });
+    answers = applyAnswerSelection(answers, questionType, id, event.detail.isFocused);
 
     if (inTestMode) checkSolution();
-    responsesNumber = answers.filter((answer) => answer.checked === true).length;
+    responsesNumber = countCheckedAnswers(answers);
   }
 
   //--[ UI Functions ]---------------------------------------------
@@ -106,17 +96,10 @@
 
     showCorrectAnswers = false;
 
-    answers.forEach((element, index) => {
-      answers[index].order = index;
-      answers[index].checked = false;
-    });
-
-    if (shuffle) {
-      answers = answers.sort(() => 0.5 - Math.random());
-    }
-
-    correctAnswersNumber = answers.filter((answer) => answer.correct === true).length;
-    if (correctAnswersNumber > 1) questionType = 'checkbox';
+    const prepared = prepareChooseAnswers(answers, shuffle);
+    answers = prepared.answers;
+    correctAnswersNumber = prepared.correctAnswersNumber;
+    questionType = prepared.questionType;
   });
 </script>
 

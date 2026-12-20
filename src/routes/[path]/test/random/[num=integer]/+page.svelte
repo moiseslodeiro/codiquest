@@ -5,29 +5,18 @@
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
   import QuestionTest from '$lib/templates/Test.svelte';
   import { loadModule } from '$lib/services/modules.js';
+  import { pickRandomQuestions, withRealIds } from '$lib/domain/quiz.js';
 
   export let num = $page.params.num;
   export let tech = $page.params.path;
-
-  function getRandomList(elementList, limit) {
-    return elementList
-      .slice()
-      .sort(() => {
-        return Math.random() - 0.5;
-      })
-      .slice(0, limit);
-  }
 
   let finalQuestions = [];
   let finalQuestionsIds = [];
   onMount(async () => {
     const questions = await loadModule(tech);
+    const questionsWithIds = withRealIds(questions.questions);
 
-    questions.questions.map((element, index) => {
-      return (element.realId = index);
-    });
-
-    finalQuestions = getRandomList(questions.questions, num);
+    finalQuestions = pickRandomQuestions(questionsWithIds, num);
     finalQuestionsIds = finalQuestions.map((o) => o.realId);
   });
 </script>

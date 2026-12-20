@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
+  import { countCorrectAnswers, tickCountdown } from '$lib/domain/quiz.js';
 
   export let questions = [];
 
@@ -26,13 +27,16 @@
   let timer;
   function countdownTimer() {
     timer = setInterval(() => {
-      if (secondsLeft === 0 && minutesLeft > 0) {
-        minutesLeft -= 1;
-        secondsLeft = 59;
-      } else if (secondsLeft === 0 && minutesLeft === 0 && hoursLeft > 0) {
-        hoursLeft -= 1;
-        minutesLeft = 59;
-      } else if (secondsLeft === 0 && minutesLeft === 0 && hoursLeft === 0) {
+      const next = tickCountdown({
+        hours: hoursLeft,
+        minutes: minutesLeft,
+        seconds: secondsLeft
+      });
+      hoursLeft = next.hours;
+      minutesLeft = next.minutes;
+      secondsLeft = next.seconds;
+
+      if (next.expired) {
         if (paramHours > 0 || paramMinutes > 0) {
           blockButtons();
           checkSolution();
@@ -40,15 +44,13 @@
 
         clearInterval(timer);
         return;
-      } else {
-        secondsLeft -= 1;
       }
     }, 1000);
   }
 
   let showCorrectAnswers = false;
   function checkSolution() {
-    correctAnswers = answers.filter((answer) => answer == true).length;
+    correctAnswers = countCorrectAnswers(answers);
     checkAnswers = [...answers];
     clearInterval(timer);
     blockButtons();
