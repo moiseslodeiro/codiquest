@@ -1,13 +1,13 @@
 <script>
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { base } from '$lib/services/paths.js';
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
   import QuestionTest from '$lib/templates/Test.svelte';
   import { loadModule } from '$lib/services/modules.js';
   import { selectQuestionsByIds } from '$lib/domain/quiz.js';
 
-  export let tech = $page.params.path;
-  export let ids = $page.params.ids;
+  export let tech = page.params.path;
+  export let ids = page.params.ids;
   ids = ids.split(',');
 </script>
 

@@ -1,8 +1,8 @@
 <script>
   import { onMount } from 'svelte';
   import { base } from '$lib/services/paths.js';
-  import { page } from '$app/stores';
-  export let tech = $page.params.path;
+  import { page } from '$app/state';
+  export let tech = page.params.path;
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
   import Tab from '$lib/components/Tab.svelte';
   import { loadModule } from '$lib/services/modules.js';

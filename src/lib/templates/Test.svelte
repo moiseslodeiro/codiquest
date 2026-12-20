@@ -1,6 +1,6 @@
 <script>
   import { onDestroy, onMount } from 'svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { countCorrectAnswers, tickCountdown } from '$lib/domain/quiz.js';
 
   export let questions = [];
@@ -13,8 +13,8 @@
   let minutesLeft = 0;
   let secondsLeft = 0;
 
-  const paramHours = $page.url.searchParams.get('h');
-  const paramMinutes = $page.url.searchParams.get('m');
+  const paramHours = page.url.searchParams.get('h');
+  const paramMinutes = page.url.searchParams.get('m');
   let timeHidden = false;
   let root;
 

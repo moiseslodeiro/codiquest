@@ -4,7 +4,7 @@
   import ChooseOption from '$lib/components/ChooseOption.svelte';
   import Alert from '$lib/components/Alert.svelte';
   import { onMount } from 'svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { sanitize } from '$lib/services/sanitize.js';
   import CheckButton from '$lib/components/CheckButton.svelte';
   import NextLevelButton from '$lib/components/NextLevelButton.svelte';
@@ -108,7 +108,7 @@
       {#each answers as answer}
         <div
           class="mb-1 border-green-300 rounded"
-          class:border-2={$page.url.searchParams.get('ac') == 'true' &&
+          class:border-2={page.url.searchParams.get('ac') == 'true' &&
             showCorrectAnswers &&
             answer.correct === true}
         >

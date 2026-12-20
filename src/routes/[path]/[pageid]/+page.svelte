@@ -3,12 +3,12 @@
   import Alert from '$lib/components/Alert.svelte';
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
   import NextLevelButton from '$lib/components/NextLevelButton.svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { findLevelIndexBySlug } from '$lib/domain/navigation.js';
   import { hasPageComponent, loadModule, loadPageComponent } from '$lib/services/modules.js';
 
-  export let tech = $page.params.path;
-  export let levelParam = $page.params.pageid;
+  export let tech = page.params.path;
+  export let levelParam = page.params.pageid;
 
   async function loadModuleAndData() {
     let module = null;

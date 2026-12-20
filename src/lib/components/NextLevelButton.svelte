@@ -1,5 +1,5 @@
 <script>
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import Alert from '$lib/components/Alert.svelte';
   import { resolveNextLevelHref } from '$lib/domain/navigation.js';
   import { loadModule } from '$lib/services/modules.js';
@@ -8,9 +8,9 @@
   export let inTestMode = false;
   export let isSolved = undefined;
 
-  const id = $page.params.id || $page.params.pageid;
-  const subpage = $page.params.subpage;
-  const tech = $page.params.path;
+  const id = page.params.id || page.params.pageid;
+  const subpage = page.params.subpage;
+  const tech = page.params.path;
 </script>
 
 <div class="w-full float-right" class:hidden={inTestMode == true || isSolved == false}>

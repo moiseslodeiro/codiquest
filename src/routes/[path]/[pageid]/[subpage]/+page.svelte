@@ -1,13 +1,13 @@
 <script>
   import Error from '$lib/components/Error.svelte';
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { findLevelIndexBySlug } from '$lib/domain/navigation.js';
   import { loadModule, loadPageComponent } from '$lib/services/modules.js';
 
-  export let tech = $page.params.path;
-  export let levelParam = $page.params.pageid;
-  export let subpage = $page.params.subpage;
+  export let tech = page.params.path;
+  export let levelParam = page.params.pageid;
+  export let subpage = page.params.subpage;
 
   let levelIndex = null;
 

@@ -1,5 +1,5 @@
 <script>
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { onMount } from 'svelte';
 
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
@@ -7,8 +7,8 @@
   import { loadModule } from '$lib/services/modules.js';
   import { pickRandomQuestions, withRealIds } from '$lib/domain/quiz.js';
 
-  export let num = $page.params.num;
-  export let tech = $page.params.path;
+  export let num = page.params.num;
+  export let tech = page.params.path;
 
   let finalQuestions = [];
   let finalQuestionsIds = [];

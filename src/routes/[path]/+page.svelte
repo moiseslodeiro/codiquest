@@ -1,6 +1,6 @@
 <script>
   import { base } from '$lib/services/paths.js';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
 
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
   import Error from '$lib/components/Error.svelte';
@@ -9,7 +9,7 @@
   import { sanitize } from '$lib/services/sanitize.js';
   import { loadModule, loadPageComponent } from '$lib/services/modules.js';
 
-  export let tech = $page.params.path;
+  export let tech = page.params.path;
 </script>
 
 <BreadCrumbs {tech} />
