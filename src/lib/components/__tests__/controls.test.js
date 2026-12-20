@@ -1,42 +1,46 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/svelte';
-import ChooseOption from '../ChooseOption.svelte';
-import CheckButton from '../CheckButton.svelte';
+import ChooseOptionHarness from './ChooseOptionHarness.svelte';
+import CheckButtonHarness from './CheckButtonHarness.svelte';
 import Tab from '../Tab.svelte';
 import Alert from '../Alert.svelte';
 
 describe('ChooseOption', () => {
   it('emits the selected order and state for a radio option', async () => {
-    const { container, component } = render(ChooseOption, {
-      props: { text: 'Opción', order: 3, questionType: 'radio', id: 1 }
+    const onMessage = vi.fn();
+    const { container } = render(ChooseOptionHarness, {
+      props: { text: 'Opción', order: 3, questionType: 'radio', id: 1, onMessage }
     });
-    const handler = vi.fn();
-    component.$on('message', handler);
 
     await fireEvent.click(container.querySelector('input'));
 
-    expect(handler).toHaveBeenCalledTimes(1);
-    expect(handler.mock.calls[0][0].detail).toEqual({ order: 3, isFocused: true });
+    expect(onMessage).toHaveBeenCalledTimes(1);
+    expect(onMessage).toHaveBeenCalledWith({ order: 3, isFocused: true });
   });
 
   it('toggles checkbox options on and off', async () => {
-    const { container, component } = render(ChooseOption, {
-      props: { text: 'Opción', order: 1, questionType: 'checkbox', id: 2 }
+    const onMessage = vi.fn();
+    const { container } = render(ChooseOptionHarness, {
+      props: { text: 'Opción', order: 1, questionType: 'checkbox', id: 2, onMessage }
     });
-    const handler = vi.fn();
-    component.$on('message', handler);
     const input = container.querySelector('input');
 
     await fireEvent.click(input);
     await fireEvent.click(input);
 
-    expect(handler.mock.calls[0][0].detail.isFocused).toBe(true);
-    expect(handler.mock.calls[1][0].detail.isFocused).toBe(false);
+    expect(onMessage.mock.calls[0][0].isFocused).toBe(true);
+    expect(onMessage.mock.calls[1][0].isFocused).toBe(false);
   });
 
   it('sanitizes the option text before rendering it', () => {
-    const { container } = render(ChooseOption, {
-      props: { text: '<strong>Hola</strong><script>alert(1)</script>' }
+    const { container } = render(ChooseOptionHarness, {
+      props: {
+        text: '<strong>Hola</strong><script>alert(1)</script>',
+        order: 0,
+        questionType: 'radio',
+        id: 0,
+        onMessage: vi.fn()
+      }
     });
 
     expect(container.innerHTML).toContain('<strong>Hola</strong>');
@@ -46,19 +50,18 @@ describe('ChooseOption', () => {
 
 describe('CheckButton', () => {
   it('stays disabled until enableCheckButton is true and emits checkSolution when clicked', async () => {
-    const { container, component, rerender } = render(CheckButton, {
-      props: { enableCheckButton: false }
+    const onCheckSolution = vi.fn();
+    const { container, rerender } = render(CheckButtonHarness, {
+      props: { enableCheckButton: false, onCheckSolution }
     });
-    const handler = vi.fn();
-    component.$on('checkSolution', handler);
     const button = container.querySelector('button');
 
     expect(button.disabled).toBe(true);
 
-    await rerender({ enableCheckButton: true });
+    await rerender({ enableCheckButton: true, onCheckSolution });
     await fireEvent.click(button);
 
-    expect(handler).toHaveBeenCalledTimes(1);
+    expect(onCheckSolution).toHaveBeenCalledTimes(1);
   });
 });
 

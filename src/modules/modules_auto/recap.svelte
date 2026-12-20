@@ -16,9 +16,9 @@
         </li>
         <li>Usa Markdown básico y con bloques extendidos.</li>
         <li>
-          Convierte el código con <code
-            >node tools/module.js &lt;tufichero.md&gt; &lt;tuModulo&gt;</code
-          >.
+          Convierte el código con <code>
+            node tools/module.js &lt;tufichero.md&gt; &lt;tuModulo&gt;
+          </code>.
           <ul>
             <li>
               Puedes usarlo cuantas veces quieras, que solo cambiará el contenido del módulo, no el
@@ -35,9 +35,9 @@
         <li>Separa las secciones/preguntas con <code>---</code>.</li>
         <li>Pon preguntas de tipo respuesta simple, múltiple o de rellenar huecos.</li>
         <li>
-          Convierte las preguntas en código con <code
-            >node tools/convert.js &lt;tufichero.md&gt; &lt;tuModulo&gt;</code
-          >.
+          Convierte las preguntas en código con <code>
+            node tools/convert.js &lt;tufichero.md&gt; &lt;tuModulo&gt;
+          </code>.
           <ul>
             <li>Esto creará el módulo en caso de que no exista.</li>
           </ul>

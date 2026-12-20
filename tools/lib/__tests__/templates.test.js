@@ -81,7 +81,7 @@ describe('renderPageFile', () => {
       resources: []
     });
 
-    expect(output).toContain("import { base } from '$app/paths';");
+    expect(output).toContain("import { base } from '$lib/services/paths.js';");
   });
 
   it('declares resources and passes them to Page when present', () => {
@@ -102,14 +102,14 @@ describe('renderIndexFile', () => {
 
     expect(output).toContain('<section>');
     expect(output).toContain('<p>Hola</p>');
-    expect(output).not.toContain("import { base } from '$app/paths';");
+    expect(output).not.toContain("import { base } from '$lib/services/paths.js';");
     expect(output).toContain('p {');
   });
 
   it('adds the base import when the intro uses {base}', () => {
     const output = renderIndexFile({ introBody: '<p><a href="{base}/docs">Docs</a></p>' });
 
-    expect(output).toContain("import { base } from '$app/paths';");
+    expect(output).toContain("import { base } from '$lib/services/paths.js';");
     expect(output).toContain('<a href="{base}/docs">Docs</a>');
   });
 

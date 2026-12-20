@@ -18,11 +18,11 @@
     resaltar y, en su interior, el código que queramos mostrar.
   </p>
   <blockquote>
-    <Message type="NOTE"
-      >Aunque lo mencionaremos más adelante, en este segmento también importamos el template `Page`,
+    <Message type="NOTE">
+      Aunque lo mencionaremos más adelante, en este segmento también importamos el template `Page`,
       que servirá para añadir algo de estilo a esa página en concreto y, además, añadir, de forma
-      automática, componentes como los botones para avanzar o retroceder de página.</Message
-    >
+      automática, componentes como los botones para avanzar o retroceder de página.
+    </Message>
   </blockquote>
   <!-- prettier-ignore -->
   <Code codeLang="js">
@@ -58,12 +58,12 @@
     <strong>no tendremos que preocuparnos</strong>.
   </p>
   <blockquote>
-    <Message type="IMPORTANT"
-      >Hasta la fecha, solo es necesario reemplazar `&#123;` por `&amp;#123;` o `&amp;lbrace;`,
+    <Message type="IMPORTANT">
+      Hasta la fecha, solo es necesario reemplazar `&#123;` por `&amp;#123;` o `&amp;lbrace;`,
       `&#125;` por `&amp;#125;` o `&amp;rbrace;`, `&lt;` por `&amp;#60;` o `&amp;lt;` y `&gt;` por
       `&amp;#62;` o `&amp;gt;`. Si algún otro carácter causa problemas, habría que encontrar una
-      solución similar.</Message
-    >
+      solución similar.
+    </Message>
   </blockquote>
   <p>
     De este modo, si quieres mostrar una función, el resultado <strong>dentro</strong> del bloque
@@ -90,8 +90,8 @@ function suma(a, b) &#123;
 if (suma(1, 2) &lt; 4) &#123;
   console.log('Las matemáticas siguen siendo matemáticas');
 &#125;
-</Code></Browser
-  >
+</Code>
+  </Browser>
   <p>Para que luego pueda aparecer así:</p>
   <Browser>
     <!-- prettier-ignore -->
@@ -103,17 +103,18 @@ function suma(a, b) &#123;
 if (suma(1, 2) &lt; 4) &#123;
   console.log('Las matemáticas siguen siendo matemáticas');
 &#125;
-</Code></Browser
-  >
+</Code>
+  </Browser>
   <h2>Usando codeBlock</h2>
   <p>
     La primera opción es limpia en cuanto a formato, pero, como habíamos comentado, algo engorrosa
-    si se quiere hacer uso de elementos que pueden ser disruptivos para Svelte (como los <code
-      >&#123;&#125;</code
-    >). ¡Pero existen alternativas! En lugar de hacer uso del bloque <code>Code</code> tal cual, con
-    el código dentro, se puede incluir el código dentro del atributo <code>codeBlock</code> o
-    utilizar una <code>constante</code> con una <code>string multilínea</code> y pasar esa variable como
-    parámetro al componente. Dos ejemplos:
+    si se quiere hacer uso de elementos que pueden ser disruptivos para Svelte (como los <code>
+      &#123;&#125;
+    </code>). ¡Pero existen alternativas! En lugar de hacer uso del bloque <code>Code</code> tal
+    cual, con el código dentro, se puede incluir el código dentro del atributo
+    <code>codeBlock</code>
+    o utilizar una <code>constante</code> con una <code>string multilínea</code> y pasar esa variable
+    como parámetro al componente. Dos ejemplos:
   </p>
   <!-- prettier-ignore -->
   <Code codeLang="js">
@@ -146,11 +147,11 @@ if (suma(1, 2) &lt; 4) &#123;
     &lt;/p&gt; &lt;Code codeLang="js" codeBlock=&#123;codeBlock&#125; /&gt; &lt;/Page&gt;
   </Code>
   <blockquote>
-    <Message type="TIP"
-      >Aquí lo único que hay que tener en cuenta es que se debe tener cuidado con las comillas de
+    <Message type="TIP">
+      Aquí lo único que hay que tener en cuenta es que se debe tener cuidado con las comillas de
       acento grave (backtick) (`), debido a que es el carácter que se utiliza como inicio y fin de
-      una `string` multilínea.</Message
-    >
+      una `string` multilínea.
+    </Message>
   </blockquote>
   <h2>Añadiendo lenguajes al resaltado de sintaxis</h2>
   <p>
@@ -171,8 +172,10 @@ if (suma(1, 2) &lt; 4) &#123;
       href="https://prismjs.com/download#themes=prism-funky&amp;languages=markup+css+clike+javascript+docker+git+go+go-module+hcl+java+kotlin+markdown+markup-templating+php+plsql+powershell+python+regex+ruby+rust+sql+typescript+yaml"
       class="link link-primary external"
       target="_blank"
-      rel="noopener noreferrer">prismjs</a
-    > con los lenguajes comentados con anterioridad pre-marcados.
+      rel="noopener noreferrer"
+    >
+      prismjs
+    </a> con los lenguajes comentados con anterioridad pre-marcados.
   </p>
   <p>
     Una vez abierta la página, solo debes seleccionar aquellos lenguajes o sintaxis que quieras
@@ -211,8 +214,10 @@ Prism.languages.clike=&#123;comment:[&#123;pattern:/(^|[^\\])\/\*[\s\S]*?(?:\*\/
         href="https://prismjs.com/download#themes=prism-okaidia&amp;languages=smali"
         class="link link-primary external"
         target="_blank"
-        rel="noopener noreferrer">prism.js</a
+        rel="noopener noreferrer"
       >
+        prism.js
+      </a>
     </li>
     <li>Seleccionamos el código <code>Smali</code></li>
     <li>
@@ -283,7 +288,7 @@ var _self =
             &#125;
           &#125;,
           getLanguage: function (e) &#123;
-            for (; e; ) &#123;
+            for (; e;) &#123;
               var t = n.exec(e.className);
               if (t) return t[1].toLowerCase();
               e = e.parentElement;
@@ -310,7 +315,7 @@ var _self =
             &#125;
           &#125;,
           isActive: function (e, n, t) &#123;
-            for (var r = 'no-' + n; e; ) &#123;
+            for (var r = 'no-' + n; e;) &#123;
               var a = e.classList;
               if (a.contains(n)) return !0;
               if (a.contains(r)) return !1;
@@ -374,7 +379,7 @@ var _self =
           (a.hooks.run('before-highlightall', r),
             (r.elements = Array.prototype.slice.apply(r.container.querySelectorAll(r.selector))),
             a.hooks.run('before-all-elements-highlight', r));
-          for (var i, l = 0; (i = r.elements[l++]); ) a.highlightElement(i, !0 === n, r.callback);
+          for (var i, l = 0; (i = r.elements[l++]);) a.highlightElement(i, !0 === n, r.callback);
         &#125;,
         highlightElement: function (n, t, r) &#123;
           var i = a.util.getLanguage(n),
@@ -433,7 +438,7 @@ var _self =
             u(a, a.head, e),
             o(e, a, n, a.head, 0),
             (function (e) &#123;
-              for (var n = [], t = e.head.next; t !== e.tail; ) (n.push(t.value), (t = t.next));
+              for (var n = [], t = e.head.next; t !== e.tail;) (n.push(t.value), (t = t.next));
               return n;
             &#125;)(a)
           );
@@ -446,7 +451,7 @@ var _self =
           &#125;,
           run: function (e, n) &#123;
             var t = a.hooks.all[e];
-            if (t &amp;&amp; t.length) for (var r, i = 0; (r = t[i++]); ) r(n);
+            if (t &amp;&amp; t.length) for (var r, i = 0; (r = t[i++]);) r(n);
           &#125;
         &#125;,
         Token: i
@@ -494,7 +499,7 @@ var _self =
                   var L = E.index,
                     O = E.index + E[0].length,
                     C = A;
-                  for (C += w.value.length; L &gt;= C; ) C += (w = w.next).value.length;
+                  for (C += w.value.length; L &gt;= C;) C += (w = w.next).value.length;
                   if (((A = C -= w.value.length), w.value instanceof i)) continue;
                   for (var j = w; j !== n.tail &amp;&amp; (C &lt; O || 'string' == typeof j.value); j = j.next)
                     (S++, (C += j.value.length));

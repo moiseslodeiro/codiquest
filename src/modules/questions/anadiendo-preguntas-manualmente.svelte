@@ -13,9 +13,9 @@
     apartado del módulo. ¡Veámoslo con un ejemplo!
   </p>
   <p>
-    En este caso, queremos introducir un ejercicio de rellenar los huecos del código (<em
-      >fill the gap</em
-    >) entre el nivel 1 y el 3. Para ello, localizamos el índice del array de nuestra constante
+    En este caso, queremos introducir un ejercicio de rellenar los huecos del código (<em>
+      fill the gap
+    </em>) entre el nivel 1 y el 3. Para ello, localizamos el índice del array de nuestra constante
     <code>questions</code>
     (recuerda que empieza en <strong>0</strong>) e ingresaremos un bloque como el que vemos a
     continuación dentro de nuestra constante <code>levels</code>:

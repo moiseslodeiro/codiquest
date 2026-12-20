@@ -1,7 +1,7 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
   import Page from '$lib/templates/Page.svelte';
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
 </script>
 
 <Page>
@@ -12,15 +12,15 @@
   </p>
   <ul>
     <li>
-      Añadir <a href="{base}/questions" class="link link-primary internal"
-        >preguntas de tipo cuestionario</a
-      >
+      Añadir <a href="{base}/questions" class="link link-primary internal">
+        preguntas de tipo cuestionario
+      </a>
       a nuestra constante <code>questions</code>.
     </li>
     <li>
-      Crear módulos de contenido <a href="{base}/modules_auto" class="link link-primary internal"
-        >automatizados con Markdown</a
-      > en Codiquest.
+      Crear módulos de contenido <a href="{base}/modules_auto" class="link link-primary internal">
+        automatizados con Markdown
+      </a> en Codiquest.
     </li>
   </ul>
 </Page>

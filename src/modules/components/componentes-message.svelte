@@ -13,8 +13,10 @@
       href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts"
       class="link link-primary github"
       target="_blank"
-      rel="noopener noreferrer">extendido de GitHub</a
-    >, equivale a mostrar un mensaje en pantalla de un tipo en concreto como consejos (tips),
+      rel="noopener noreferrer"
+    >
+      extendido de GitHub
+    </a>, equivale a mostrar un mensaje en pantalla de un tipo en concreto como consejos (tips),
     anotaciones (note), mensajes importantes (important), alertas (warning) y cosas con las que hay
     que tener precaución (caution).
   </p>
@@ -82,12 +84,12 @@
 &lt;Message icon="quote" label="Cita" colorClass="bg-amber-100 border-amber-900 text-amber-950"&gt;Un libro es un sueño que tienes en tus manos - Neil Gaiman&lt;/Message&gt;
 </Code>
   <blockquote>
-    <Message type="CAUTION"
-      >Aunque el contenido es estático y no recibe entradas de usuarios, estás incluyendo HTML
-      dentro del Markdown. Codiquest lo limpia con una lista blanca (`src/lib/services/sanitize.js`)
-      que elimina scripts, manejadores de eventos, `iframe`, `svg` y esquemas peligrosos, pero
-      conviene usar solo etiquetas y atributos permitidos.</Message
-    >
+    <Message type="CAUTION">
+      Aunque el contenido es estático y no recibe entradas de usuarios, estás incluyendo HTML dentro
+      del Markdown. Codiquest lo limpia con una lista blanca (`src/lib/services/sanitize.js`) que
+      elimina scripts, manejadores de eventos, `iframe`, `svg` y esquemas peligrosos, pero conviene
+      usar solo etiquetas y atributos permitidos.
+    </Message>
   </blockquote>
   <h2>Atributos</h2>
   <ul>

@@ -307,7 +307,7 @@ En la cabecera (parte superior de la página), podemos encontrar un pequeño log
 
 ```File icon="html" route="src,routes" name="+layout.svelte" codeLang="html"
 <script>
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
   import { fly } from 'svelte/transition';
   import '../app.css';
   export let data;
@@ -541,7 +541,7 @@ Cuando estés haciendo cambios y subas los `commits` a tu rama:
 ---
 
 1. Es la pestaña de acciones de GitHub. Aquí podemos ver qué acciones automatizadas, flujos de trabajo o _workflows_ hemos llevado a cabo en nuestro repositorio.
-2. Haz clic sobre la acción que quieras visualizar. En este caso, sobre `Process Module Files and Publish`. Esta acción servirá para inspeccionar **todos** los ficheros dentro de `src/raw` con el patrón antes mencionado (en este caso, _<nombre_modulo>.module.md_).
+2. Haz clic sobre la acción que quieras visualizar. En este caso, sobre `Process Module Files and Publish`. Esta acción servirá para inspeccionar **todos** los ficheros dentro de `src/raw` con el patrón antes mencionado (en este caso, `<nombre_modulo>.module.md`).
 3. Por último, selecciona la rama desde la que quieres ejecutar el _workflow_ (por defecto, será `main`, `develop` o aquella donde subieras los cambios).
 
 Esto disparará un flujo que transformará tu contenido de Markdown a formato HTML y publicará una rama `gh-pages` (aunque se puede cambiar el nombre) en tu repositorio. Así, el contenido de la carpeta `build` quedará listo para ser servido más adelante. 😊

@@ -27,17 +27,19 @@
             href="https://lenguajejs.com/npm/introduccion/instalacion-node-con-nvm/"
             class="link link-primary manz"
             target="_blank"
-            rel="noopener noreferrer">este enlace</a
-          > de lenguajejs.com como guía para instalar node.
+            rel="noopener noreferrer"
+          >
+            este enlace
+          </a> de lenguajejs.com como guía para instalar node.
         </li>
       </ul>
     </li>
   </ul>
   <blockquote>
-    <Message type="NOTE"
-      >Se asume que para la instalación local (a diferencia de la remota) se presuponen ciertos
-      conocimientos sobre cómo manejar una terminal, clonar un repositorio, etc.</Message
-    >
+    <Message type="NOTE">
+      Se asume que para la instalación local (a diferencia de la remota) se presuponen ciertos
+      conocimientos sobre cómo manejar una terminal, clonar un repositorio, etc.
+    </Message>
   </blockquote>
   <h2>Clonando el repositorio</h2>
   <p>
@@ -45,8 +47,10 @@
       href="https://github.com/moiseslodeiro/codiquest"
       class="link link-primary github"
       target="_blank"
-      rel="noopener noreferrer">repositorio</a
+      rel="noopener noreferrer"
     >
+      repositorio
+    </a>
     en su rama principal, <strong>main</strong>:
   </p>
   <!-- prettier-ignore -->
@@ -116,11 +120,11 @@ devDependencies:
 Done in 3.9s using pnpm v10.17.0
 </Code>
   <blockquote>
-    <Message type="IMPORTANT"
-      >Si ejecutas `pnpm audit` pueden aparecer avisos de vulnerabilidades en dependencias de
+    <Message type="IMPORTANT">
+      Si ejecutas `pnpm audit` pueden aparecer avisos de vulnerabilidades en dependencias de
       desarrollo. Esas dependencias no forman parte del sitio estático final, así que no afectan al
-      entorno de producción.</Message
-    >
+      entorno de producción.
+    </Message>
   </blockquote>
   <h2>Ejecutando Codiquest en local</h2>
   <p>
@@ -160,8 +164,9 @@ codi@local:~/Workspaces/codiquest$ pnpm run dev
 (...)
 </Code>
   <p>
-    Finalmente, si accedemos a la URL que nos indica (por defecto, <code>http://localhost:5173</code
-    >), deberíamos ver algo así:
+    Finalmente, si accedemos a la URL que nos indica (por defecto, <code>
+      http://localhost:5173
+    </code>), deberíamos ver algo así:
   </p>
   <ModalImage
     src="img/install/03.png"
@@ -173,9 +178,9 @@ codi@local:~/Workspaces/codiquest$ pnpm run dev
 
   <h2>Compilando</h2>
   <p>
-    Una de las características de Codiquest es que, realmente, todo se ejecuta en el <em
-      >frontend</em
-    >
+    Una de las características de Codiquest es que, realmente, todo se ejecuta en el <em>
+      frontend
+    </em>
     (es decir, en tu navegador), por lo que no hace falta disponer de un <em>backend</em> para almacenar
     la información, ya que esta es estática.
   </p>
@@ -206,16 +211,16 @@ pnpm run build
 pnpm run preview
 </Code>
   <blockquote>
-    <Message type="NOTE"
-      >Por defecto, el servidor (a diferencia de `pnpm run dev`, que se ejecutaba en el puerto 5173)
-      se ejecutará en el puerto **4173** y, posiblemente, en una ruta `/codiquest`.</Message
-    >
+    <Message type="NOTE">
+      Por defecto, el servidor (a diferencia de `pnpm run dev`, que se ejecutaba en el puerto 5173)
+      se ejecutará en el puerto **4173** y, posiblemente, en una ruta `/codiquest`.
+    </Message>
   </blockquote>
   <blockquote>
-    <Message type="IMPORTANT"
-      >Cualquier cambio que ahora hagas a nivel de código NO se mostrará automáticamente en esta
-      previsualización, ya que necesita volver a compilarse con `pnpm run build`.</Message
-    >
+    <Message type="IMPORTANT">
+      Cualquier cambio que ahora hagas a nivel de código NO se mostrará automáticamente en esta
+      previsualización, ya que necesita volver a compilarse con `pnpm run build`.
+    </Message>
   </blockquote>
   <h2>Comprobaciones y tests</h2>
   <p>

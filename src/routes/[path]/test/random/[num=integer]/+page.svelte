@@ -27,9 +27,9 @@
   <span class="loading loading-spinner loading-md m-5"></span>
 {:then _module}
   <QuestionTest questions={finalQuestions} />
-  <a class="btn btn-lg btn-accent btn-block" href="/{tech}/test/{finalQuestionsIds.join(',')}"
-    >Repite el mismo cuestionario</a
-  >
+  <a class="btn btn-lg btn-accent btn-block" href="/{tech}/test/{finalQuestionsIds.join(',')}">
+    Repite el mismo cuestionario
+  </a>
 {:catch error}
   {error}
 {/await}

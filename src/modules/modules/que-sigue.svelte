@@ -2,7 +2,7 @@
 <script>
   import ModalImage from '$lib/components/ModalImage.svelte';
   import Page from '$lib/templates/Page.svelte';
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
 </script>
 
 <Page>
@@ -18,8 +18,10 @@
   <p>
     Ahora, es el momento de dar un paso adelante y de echarle un vistazo a los <a
       href="{base}/components/"
-      class="link link-primary internal">componentes</a
+      class="link link-primary internal"
     >
+      componentes
+    </a>
     de Codiquest. Seguiremos con el ejemplo de <code>dummy</code>, pero explicando de una forma
     práctica cómo sacarle partido a nuestro módulo.
   </p>

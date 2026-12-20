@@ -1,5 +1,5 @@
 <script>
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
   import { onMount } from 'svelte';
   import { sanitize } from '$lib/services/sanitize.js';
 
@@ -44,7 +44,7 @@
               width="14"
               height="14"
               alt="Módulo"
-              onerror="this.src='{base}/icons/{techIcon}.svg'"
+              on:error={(event) => (event.currentTarget.src = `${base}/icons/${techIcon}.svg`)}
             />
             {techTitle}
           </span>

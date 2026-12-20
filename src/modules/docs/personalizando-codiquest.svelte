@@ -4,7 +4,7 @@
   import Message from '$lib/components/Message.svelte';
   import Page from '$lib/templates/Page.svelte';
   import File from '$lib/components/File.svelte';
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
 </script>
 
 <Page>
@@ -147,7 +147,7 @@ a.link::after &#123;
   <!-- prettier-ignore -->
   <File icon="html" route="src,routes" name="+layout.svelte" codeLang="html">
 &lt;script&gt;
-  import &#123; base &#125; from '$app/paths';
+  import &#123; base &#125; from '$lib/services/paths.js';
   import &#123; fly &#125; from 'svelte/transition';
   import '../app.css';
   export let data;
@@ -175,11 +175,11 @@ a.link::after &#123;
 &lt;/nav&gt;
 </File>
   <blockquote>
-    <Message type="TIP"
-      >Por defecto, el tema que trae precargado Codiquest es `synthwave` de DaisyUI. Puedes
+    <Message type="TIP">
+      Por defecto, el tema que trae precargado Codiquest es `synthwave` de DaisyUI. Puedes
       modificarlo tanto en el propio fichero `app.html` (a nivel de cabecera) como en el fichero
-      `tailwind.config.js`. Consulta la documentación de DaisyUI para más información.</Message
-    >
+      `tailwind.config.js`. Consulta la documentación de DaisyUI para más información.
+    </Message>
   </blockquote>
   <h3>Animación de entrada</h3>
   <p>
@@ -251,9 +251,10 @@ out:fly=&#123;&#123; duration: 300 &#125;&#125;
       iconSize="10"
       label="Plsss"
       colorClass="bg-stone-50 border-pink-800 text-lime-950"
-      >Por favor, no elimines ni modifiques este pie de página. Ayuda a dar visibilidad y a apoyar
-      el proyecto CodiQuest. 🫶</Message
     >
+      Por favor, no elimines ni modifiques este pie de página. Ayuda a dar visibilidad y a apoyar el
+      proyecto CodiQuest. 🫶
+    </Message>
   </p>
   <!-- prettier-ignore -->
   <File icon="html" route="src" name="app.html" codeLang="html">
@@ -287,15 +288,15 @@ out:fly=&#123;&#123; duration: 300 &#125;&#125;
     Existe una carpeta dentro de <code>src/lib/</code> llamada <code>partials</code> con los
     componentes parciales (normalmente estáticos) que representa algún bloque de texto. En este caso
     podemos editar el contenido para, por ejemplo, editar el contenido de la cabecera en la página
-    principal (<code>MainMessage.svelte</code>), poner un mensaje debajo de la cabecera (<code
-      >HeaderMessage.svelte</code
-    >), etc.
+    principal (<code>MainMessage.svelte</code>), poner un mensaje debajo de la cabecera (<code>
+      HeaderMessage.svelte
+    </code>), etc.
   </p>
   <h2>Quitando el módulo Documentación</h2>
   <p>
-    Ahora mismo, al clonar el repositorio, por defecto, aparecerá la sección <code
-      >Documentación</code
-    > en nuestra página.
+    Ahora mismo, al clonar el repositorio, por defecto, aparecerá la sección <code>
+      Documentación
+    </code> en nuestra página.
   </p>
   <p>Quitarla es muy sencillo, basta con:</p>
   <ol>

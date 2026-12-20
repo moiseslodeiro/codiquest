@@ -3,14 +3,13 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
-  plugins: [sveltekit()],
+  plugins: [sveltekit({ alias: { $lib: 'src/lib' } })],
   resolve: {
+    conditions: ['browser'],
     alias: [
       {
-        find: /^svelte$/,
-        replacement: fileURLToPath(
-          new URL('./node_modules/svelte/src/runtime/index.js', import.meta.url)
-        )
+        find: /^prettier$/,
+        replacement: fileURLToPath(new URL('./node_modules/prettier/index.mjs', import.meta.url))
       }
     ]
   },

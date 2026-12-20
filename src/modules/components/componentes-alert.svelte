@@ -31,8 +31,8 @@
       type="warning"
     >
       Algo ha ido mal...
-    </Alert><Alert type="info">Todo ha salido a pedir de Milhouse</Alert></Browser
-  >
+    </Alert><Alert type="info">Todo ha salido a pedir de Milhouse</Alert>
+  </Browser>
   <h2>Atributos</h2>
   <ul>
     <li><code>message</code>: Mensaje que se quiera incluir dentro del cuadro de alerta.</li>

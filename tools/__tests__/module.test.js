@@ -40,7 +40,7 @@ describe('tools/module.js', () => {
     sandbox.run('module.js', ['fixtures/test.module.md', 'modulo_prueba']);
 
     const index = sandbox.readFile('src/modules/modulo_prueba/index.svelte');
-    expect(index).toContain("import { base } from '$app/paths';");
+    expect(index).toContain("import { base } from '$lib/services/paths.js';");
     expect(index).toContain('href="{base}/docs"');
     expect(index).toContain('class="link link-primary internal"');
     expect(index).toContain('>guía</a');

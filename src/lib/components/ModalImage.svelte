@@ -1,5 +1,5 @@
 <script>
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
   import { onMount } from 'svelte';
 
   export let src = '';

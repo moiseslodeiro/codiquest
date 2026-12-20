@@ -18,5 +18,7 @@
   id="checksolution"
   on:click={handleClick}
   class="btn btn-primary w-full lg:w-1/4"
-  class:hidden={isSolved || inTestMode}>{text}</button
+  class:hidden={isSolved || inTestMode}
 >
+  {text}
+</button>

@@ -1,7 +1,7 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
   import Page from '$lib/templates/Page.svelte';
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
 </script>
 
 <Page>

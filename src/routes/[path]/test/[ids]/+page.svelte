@@ -1,6 +1,6 @@
 <script>
   import { page } from '$app/stores';
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
   import QuestionTest from '$lib/templates/Test.svelte';
   import { loadModule } from '$lib/services/modules.js';
@@ -24,9 +24,9 @@
     <QuestionTest questions={selectQuestionsByIds(module.questions ?? [], ids)} />
     <div class="divider">O</div>
     <div class="grid h-20 card bg-base-300 rounded-box place-items-center">
-      <a class="btn btn-lg btn-accent btn-block" href="/{tech}/test/random/10"
-        >¡Prueba con uno aleatorio!</a
-      >
+      <a class="btn btn-lg btn-accent btn-block" href="/{tech}/test/random/10">
+        ¡Prueba con uno aleatorio!
+      </a>
     </div>
   </div>
 {:catch error}

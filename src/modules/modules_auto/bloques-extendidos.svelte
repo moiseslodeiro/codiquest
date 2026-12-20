@@ -15,9 +15,9 @@
       y <code>[!CAUTION]</code>.
     </li>
     <li>
-      Las imágenes modales, los bloques de código/sintaxis y otros tipos de bloques, como los de <code
-        >Ficheros</code
-      >
+      Las imágenes modales, los bloques de código/sintaxis y otros tipos de bloques, como los de <code>
+        Ficheros
+      </code>
       (<code>File</code>).
     </li>
   </ul>

@@ -163,8 +163,10 @@
       <button
         class="btn no-animation w-1/4"
         disabled={buttonsLocked || buttonArray.includes(index)}
-        on:click={() => handleClick(button, index)}>{button.replace(reButton, '$1')}</button
+        on:click={() => handleClick(button, index)}
       >
+        {button.replace(reButton, '$1')}
+      </button>
     {/each}
   </div>
   <div class="float-right flex w-full sm:w-auto md:w-1/3 gap-2 mt-2 sm:mt-auto overflow-hidden">
@@ -172,21 +174,27 @@
       class="btn btn-primary w-fit flex-auto"
       on:click={checkSolution}
       class:btn-disabled={answers.length <= buttonsGaps.length - 1 || isSolved}
-      class:hidden={inTestMode === true || isSolved}>Comprobar</button
+      class:hidden={inTestMode === true || isSolved}
     >
+      Comprobar
+    </button>
 
     <button
       class="btn btn-accent no-animation w-fit flex-auto"
       class:btn-disabled={answers.length == 0 || gapSize == 0}
       class:hidden={isSolved && !inTestMode}
-      on:click={undo}>Back</button
+      on:click={undo}
     >
+      Back
+    </button>
     <button
       class="btn btn-secondary no-animation w-fit flex-auto"
       class:btn-disabled={answers.length == 0 || gapSize == 0}
       class:hidden={isSolved && !inTestMode}
-      on:click={reset}>Reset</button
+      on:click={reset}
     >
+      Reset
+    </button>
 
     <div class:w-full={isSolved} class="overflow-x-hidden">
       <NextLevelButton {isSolved} {inTestMode} />

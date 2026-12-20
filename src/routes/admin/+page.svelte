@@ -1,5 +1,5 @@
 <script>
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
   import BreadCrumb from '$lib/components/BreadCrumbs.svelte';
 </script>
 

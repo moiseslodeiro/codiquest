@@ -25,9 +25,9 @@
   <p>
     En primer lugar, hay que acudir al apartado <code>Settings &gt; Pages</code>
     <strong>dentro de tu repositorio</strong>
-    y, una vez dentro, seleccionar desde qué rama quieres hacer el despliegue del contenido estático
-    creado en la carpeta <code>build</code>. Recuerda que, por defecto, la rama que hemos creado ha
-    sido <code>gh-pages</code>, aunque puedes seleccionar cualquiera.
+    y, una vez dentro, seleccionar desde qué rama quieres hacer el despliegue del contenido estático creado
+    en la carpeta <code>build</code>. Recuerda que, por defecto, la rama que hemos creado ha sido
+    <code>gh-pages</code>, aunque puedes seleccionar cualquiera.
   </p>
   <ModalImage
     src="img/install/10.png"
@@ -50,13 +50,14 @@
   </p>
   <h3>Capa gratuita</h3>
   <p>
-    Para poder utilizar la capa gratuita y publicar tu sitio, el repositorio debe ser <strong
-      >público</strong
-    >, o bien debes disponer de la capa <code>enterprise</code>. ¿Significa esto que debo publicar
-    mi código, con todo el contenido, etc.? No necesariamente. <strong>Compartir es vivir</strong>,
-    pero si, por un casual, quieres separar la parte <em>privada</em> (el código fuente en sí) de la
-    parte visible, siempre puedes publicar la carpeta <code>build</code> en otro repositorio, manteniendo
-    el repositorio de código en privado.
+    Para poder utilizar la capa gratuita y publicar tu sitio, el repositorio debe ser <strong>
+      público
+    </strong>, o bien debes disponer de la capa <code>enterprise</code>. ¿Significa esto que debo
+    publicar mi código, con todo el contenido, etc.? No necesariamente.
+    <strong>Compartir es vivir</strong>, pero si, por un casual, quieres separar la parte
+    <em>privada</em>
+    (el código fuente en sí) de la parte visible, siempre puedes publicar la carpeta
+    <code>build</code> en otro repositorio, manteniendo el repositorio de código en privado.
   </p>
   <!-- prettier-ignore -->
   <Code codeLang="bash">
@@ -78,9 +79,9 @@ npx gh-pages -d build -f -t -r git@github.com:TU_USUARIO/TU_REPO_PUBLICO.git
   <ul>
     <li>Sitio principal (de usuario/organización): <code>https://tu-usuario.github.io</code></li>
     <li>
-      Sitio de un repositorio específico: <code
-        >https://tu-usuario.github.io/nombre-repositorio</code
-      >
+      Sitio de un repositorio específico: <code>
+        https://tu-usuario.github.io/nombre-repositorio
+      </code>
     </li>
   </ul>
   <h4>Recomendaciones</h4>
@@ -92,12 +93,12 @@ npx gh-pages -d build -f -t -r git@github.com:TU_USUARIO/TU_REPO_PUBLICO.git
   </ul>
   <h3>Dominio personalizado y DNS</h3>
   <p>
-    Dentro de GitHub Pages, es posible configurar un dominio personalizado (del estilo <code
-      >codiquest.com</code
-    >, <code>www.codiquest.com</code>, etc.). El dominio debe ser <strong>único</strong> dentro de GitHub.
-    Si ya tienes un dominio registrado en GitHub Pages que apunta a otro repositorio, no puedes sobreescribirlo,
-    aunque sea dentro de tu misma cuenta. Para ello, debes quitar el vínculo del anterior y añadirlo
-    al nuevo.
+    Dentro de GitHub Pages, es posible configurar un dominio personalizado (del estilo <code>
+      codiquest.com
+    </code>, <code>www.codiquest.com</code>, etc.). El dominio debe ser <strong>único</strong> dentro
+    de GitHub. Si ya tienes un dominio registrado en GitHub Pages que apunta a otro repositorio, no puedes
+    sobreescribirlo, aunque sea dentro de tu misma cuenta. Para ello, debes quitar el vínculo del anterior
+    y añadirlo al nuevo.
   </p>
   <h4>Configurar DNS</h4>
   <p>
@@ -171,28 +172,28 @@ npx gh-pages -d build -f -t -r git@github.com:TU_USUARIO/TU_REPO_PUBLICO.git
     mismo (editando el fichero que ya existe en el repositorio).
   </p>
   <blockquote>
-    <Message type="IMPORTANT"
-      >Es importante que el fichero esté presente en la raíz (`/`) de la rama donde se va a
-      desplegar el contenido estático.</Message
-    >
+    <Message type="IMPORTANT">
+      Es importante que el fichero esté presente en la raíz (`/`) de la rama donde se va a desplegar
+      el contenido estático.
+    </Message>
   </blockquote>
   <blockquote>
-    <Message type="CAUTION"
-      >Si se borra el fichero `CNAME`, GitHub revertirá los cambios del dominio a
-      `usuario.github.io`.</Message
-    >
+    <Message type="CAUTION">
+      Si se borra el fichero `CNAME`, GitHub revertirá los cambios del dominio a
+      `usuario.github.io`.
+    </Message>
   </blockquote>
   <p>
-    El contenido del fichero es el dominio en sí, sin nada más (p. ej., <code
-      >www.codiquest.com</code
-    >).
+    El contenido del fichero es el dominio en sí, sin nada más (p. ej., <code>
+      www.codiquest.com
+    </code>).
   </p>
   <h2>Fichero .nojekyll</h2>
   <p>
     Es un fichero vacío cuya función es desactivar el procesamiento de Jekyll (el generador de
-    sitios estáticos de GitHub). Es necesario porque pueden existir carpetas que empiecen por <code
-      >_</code
-    >
+    sitios estáticos de GitHub). Es necesario porque pueden existir carpetas que empiecen por <code>
+      _
+    </code>
     y, además, porque el sitio de Codiquest es un sitio compilado. <strong>Debe</strong> ir en la
     raíz del repositorio (actualmente está en <code>static/.nojekyll</code> y, al hacer el
     <code>build</code>, se copia a la raíz).

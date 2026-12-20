@@ -63,10 +63,10 @@ export const levels = [
 ];
 </File>
   <blockquote>
-    <Message type="NOTE"
-      >Aunque suene repetitivo, no hay que olvidar escapar las llaves (`&#123;&#125;` y `&#125;`) y
-      los símbolos de menor/mayor que (`&lt;` y `&gt;`).</Message
-    >
+    <Message type="NOTE">
+      Aunque suene repetitivo, no hay que olvidar escapar las llaves (`&#123;&#125;` y `&#125;`) y
+      los símbolos de menor/mayor que (`&lt;` y `&gt;`).
+    </Message>
   </blockquote>
   <h2>Atributos</h2>
   <ul>

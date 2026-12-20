@@ -172,7 +172,7 @@ import { questions } from './ejemplo_auto/questions.auto.js'; // <-- Aquí impor
 export { levels, questions };
 ```
 
-El nombre de los ficheros, tanto de niveles como de preguntas, es `levels.auto.js` y `questions.auto.js`, lo que indica que es un fichero que se ha generado automáticamente, por lo que **no** debe editarse manualmente, ya que, si se vuelve a ejecutar el comando de convertir (ya sea mediante un _workflow_ de GitHub, de forma automatizada o por otra vía), **los cambios se perderán**. El generador también crea `levels.meta.json` y `questions.meta.json`, que usa `svelte.config.js` para preparar las rutas de prerender. Tampoco se editan a mano.
+El nombre de los ficheros, tanto de niveles como de preguntas, es `levels.auto.js` y `questions.auto.js`, lo que indica que es un fichero que se ha generado automáticamente, por lo que **no** debe editarse manualmente, ya que, si se vuelve a ejecutar el comando de convertir (ya sea mediante un _workflow_ de GitHub, de forma automatizada o por otra vía), **los cambios se perderán**. El generador también crea `levels.meta.json` y `questions.meta.json`, que usa `vite.config.js` para preparar las rutas de prerender. Tampoco se editan a mano.
 
 Ahora bien, _¿Qué pasa con el fichero `ejemplo_auto.js` de `src/modules`?_ En este caso, el fichero es estático e inmutable (desde el punto de vista del _parser_) una vez que se crea. Lo que implica que ese fichero sí puedes modificarlo a tu antojo para, por ejemplo, cambiar los atributos de `moduleInfo` u organizar los niveles de una forma diferente, sin necesidad del fichero `levels.auto.js` (o su equivalente para las preguntas). 😄
 

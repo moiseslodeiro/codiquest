@@ -21,9 +21,9 @@
 
     {#if levelIndex > 1}
       {@const prevLevel = resolvePreviousLevelHref(module.levels, levelIndex, path)}
-      <a class="rounded btn btn-outline btn-primary w-full no-animation" href={prevLevel}
-        >{message}</a
-      >
+      <a class="rounded btn btn-outline btn-primary w-full no-animation" href={prevLevel}>
+        {message}
+      </a>
     {/if}
   {:catch error}
     <Alert type="error" message={error} showAlert="true" />

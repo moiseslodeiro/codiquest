@@ -3,7 +3,7 @@
   import Message from '$lib/components/Message.svelte';
   import Page from '$lib/templates/Page.svelte';
   import File from '$lib/components/File.svelte';
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
 </script>
 
 <Page>
@@ -15,11 +15,11 @@
     respuestas e incluso añadir respuestas falsas.
   </p>
   <blockquote>
-    <Message type="IMPORTANT"
-      >Ten en cuenta que no hay una validación de código como tal, sino que se comprueba que el
+    <Message type="IMPORTANT">
+      Ten en cuenta que no hay una validación de código como tal, sino que se comprueba que el
       código original (eliminando las coincidencias `$x$`) sea el mismo que el resultante tras haber
-      rellenado los huecos.</Message
-    >
+      rellenado los huecos.
+    </Message>
   </blockquote>
   <!-- prettier-ignore -->
   <File icon="svelte" name="fill.svelte" codeLang="javascript">
@@ -57,10 +57,10 @@
 &lt;FillCode &#123;text&#125; &#123;title&#125; &#123;codeLang&#125; &#123;codeBlock&#125; &#123;shuffle&#125; &#123;fakeOptions&#125; /&gt;
 </File>
   <blockquote>
-    <Message type="NOTE"
-      >Este elemento no está pensado para renderizarse como parte de un componente sino como una
-      template, por lo que la previsualización aquí no sería posible ahora mismo</Message
-    >
+    <Message type="NOTE">
+      Este elemento no está pensado para renderizarse como parte de un componente sino como una
+      template, por lo que la previsualización aquí no sería posible ahora mismo
+    </Message>
   </blockquote>
   <h2>Parámetros</h2>
   <ul>
@@ -73,17 +73,17 @@
     <li>
       <code>codeLang</code>: Lenguaje de sintaxis que se pasa a Prism para resaltar el código
       (consulta el
-      <a href="{base}/components/componentes-code" class="link link-primary internal"
-        >componente code</a
-      > para más información).
+      <a href="{base}/components/componentes-code" class="link link-primary internal">
+        componente code
+      </a> para más información).
     </li>
     <li>
       <code>shuffle</code>: Determina si las opciones de respuesta se mezclan aleatoriamente
       (true/false).
     </li>
     <li>
-      <code>codeBlock</code>: Código fuente con marcadores <code>($…$)</code> que indican los huecos
-      a rellenar.
+      <code>codeBlock</code>: Código fuente con marcadores <code>($…$)</code> que indican los huecos a
+      rellenar.
     </li>
     <li>
       <code>inTestMode</code>: Establece el modo de prueba (examen): no muestra la descripción, solo

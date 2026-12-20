@@ -1,5 +1,5 @@
 <script>
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
   import { fly } from 'svelte/transition';
   import '../app.css';
   export let data;
@@ -56,8 +56,10 @@
         Basado en <a
           href="https://github.com/moiseslodeiro/codiquest"
           target="_blank"
-          data-svelte-h="svelte-1nqafas">CodiQuest</a
+          data-svelte-h="svelte-1nqafas"
         >
+          CodiQuest
+        </a>
         - <a href="/LICENSE" target="_blank" data-svelte-h="svelte-7quxjq">Licencia MIT</a>
       </p>
     </div>

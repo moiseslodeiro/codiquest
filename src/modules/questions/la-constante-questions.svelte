@@ -4,16 +4,18 @@
   import ModalImage from '$lib/components/ModalImage.svelte';
   import Page from '$lib/templates/Page.svelte';
   import File from '$lib/components/File.svelte';
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
 </script>
 
 <Page>
   <p>
     Cuando creábamos un módulo de <a
       href="{base}/modules/crear-un-nuevo-modulo"
-      class="link link-primary internal">forma manual</a
-    >, inicialmente, exportábamos una constante <code>levels</code> para disponer de un listado de
-    niveles y una constante <code>questions</code> que dijimos que comentaríamos más adelante. ¡Pues
+      class="link link-primary internal"
+    >
+      forma manual
+    </a>, inicialmente, exportábamos una constante <code>levels</code> para disponer de un listado
+    de niveles y una constante <code>questions</code> que dijimos que comentaríamos más adelante. ¡Pues
     ha llegado ese momento! 🥳
   </p>
   <h2>Estructura</h2>
@@ -60,14 +62,14 @@ export const questions = []; // &lt;-- Hemos añadido esta constante
     </li>
   </ul>
   <blockquote>
-    <Message type="IMPORTANT"
-      >No te olvides de importar la plantilla correspondiente al inicio de la definición del módulo.</Message
-    >
+    <Message type="IMPORTANT">
+      No te olvides de importar la plantilla correspondiente al inicio de la definición del módulo.
+    </Message>
     <p>
-      El fichero del módulo también debe importar y exportar <code>questions</code> (<code
-        >import &#123; questions &#125; from &#39;./dummy/questions.auto.js&#39;; export &#123;
-        questions &#125;;</code
-      >
+      El fichero del módulo también debe importar y exportar <code>questions</code> (<code>
+        import &#123; questions &#125; from &#39;./dummy/questions.auto.js&#39;; export &#123;
+        questions &#125;;
+      </code>
       o la constante que hayas definido a mano). Si no lo exporta, la página <code>/test</code> del módulo
       no tendrá preguntas.
     </p>
@@ -158,10 +160,10 @@ resource "google_compute_instance" "codivm" &#123;
   <ModalImage src="img/install/04.png" alignment="center" width="" alt="Muestra" modal="false" />
 
   <blockquote>
-    <Message type="WARNING"
-      >La ruta que se utiliza por defecto para la página de los cuestionarios es `test`, de forma
-      que ninguna de nuestras secciones o páginas debe llamarse así.</Message
-    >
+    <Message type="WARNING">
+      La ruta que se utiliza por defecto para la página de los cuestionarios es `test`, de forma que
+      ninguna de nuestras secciones o páginas debe llamarse así.
+    </Message>
   </blockquote>
 </Page>
 

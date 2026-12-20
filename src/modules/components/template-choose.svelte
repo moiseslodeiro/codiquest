@@ -8,10 +8,10 @@
 <Page>
   <p>
     La plantilla <code>Choose</code> ha sido diseñada para crear preguntas de opción simple o
-    múltiple, ya sea de respuesta única (<code>radio button</code>) o de respuesta múltiple (<code
-      >checkbox</code
-    >). Es un componente reutilizable que se puede configurar con diferentes textos, respuestas y
-    comportamientos para construir cuestionarios o ejercicios interactivos.
+    múltiple, ya sea de respuesta única (<code>radio button</code>) o de respuesta múltiple (<code>
+      checkbox
+    </code>). Es un componente reutilizable que se puede configurar con diferentes textos,
+    respuestas y comportamientos para construir cuestionarios o ejercicios interactivos.
   </p>
   <!-- prettier-ignore -->
   <Code codeLang="js">
@@ -78,9 +78,9 @@
 &lt;Choose &#123;...multipleChoose&#125; /&gt;
 </Code>
   <blockquote>
-    <Message type="TIP"
-      >Si quieres probar el resultado, las respuestas correctas están marcadas con 👀.</Message
-    >
+    <Message type="TIP">
+      Si quieres probar el resultado, las respuestas correctas están marcadas con 👀.
+    </Message>
   </blockquote>
   <h2>Parámetros</h2>
   <ul>

@@ -1,5 +1,5 @@
 <script>
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
   import { onMount } from 'svelte';
 
   export let image = 'codibg.webp';
@@ -27,13 +27,17 @@
     : ''}"
 >
   <figure class="max-h-32 overflow-hidden">
-    <img src="{base}/img/{image}" onerror="this.src='{base}/img/codibg.webp'" alt={title} />
+    <img
+      src="{base}/img/{image}"
+      on:error={(event) => (event.currentTarget.src = `${base}/img/codibg.webp`)}
+      alt={title}
+    />
   </figure>
   <div class="card-body px-0 py-2">
     <h2 class="card-title">
-      <a class="underline decoration-1 {color} underline-offset-8" href="{base}/{linksTo}"
-        >{title}</a
-      >
+      <a class="underline decoration-1 {color} underline-offset-8" href="{base}/{linksTo}">
+        {title}
+      </a>
       {#if isNew}<div class="badge badge-secondary">Nuevo</div>{/if}
     </h2>
     <p><a href="{base}/{linksTo}"><slot /></a></p>

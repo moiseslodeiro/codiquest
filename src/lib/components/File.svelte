@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { sanitize } from '$lib/services/sanitize.js';
   import { decodeHtmlEntities, highlightCode, waitForPrism } from '$lib/services/prism.js';
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
 
   import '$lib/third/prism/prism.css';
   import '$lib/third/prism/prism.js';

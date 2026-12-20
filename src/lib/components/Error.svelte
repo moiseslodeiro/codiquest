@@ -1,5 +1,5 @@
 <script>
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
   import { sanitize } from '$lib/services/sanitize.js';
 
   export let message;

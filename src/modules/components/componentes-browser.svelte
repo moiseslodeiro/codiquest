@@ -30,13 +30,13 @@
 &lt;/Page&gt;
 </File>
   <p>El resultado de este fichero sería:</p>
-  <Browser
-    ><p>Vamos a ver cómo crear una constante x y asignarle el valor 1 + 2</p>
+  <Browser>
+    <p>Vamos a ver cómo crear una constante x y asignarle el valor 1 + 2</p>
     <!-- prettier-ignore -->
     <Code codeLang="js">
 const x = 1 + 2;
-</Code></Browser
-  >
+</Code>
+  </Browser>
   <h2>Atributos</h2>
   <p>El componente <code>Browser</code> no tiene atributos.</p>
 </Page>

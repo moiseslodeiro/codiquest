@@ -5,10 +5,10 @@
 
 <Page>
   <p>
-    Hasta ahora, hemos visto cómo crear cuestionarios con las preguntas de la constante <code
-      >questions</code
-    >. ¿Y si queremos que todas o algunas formen parte de nuestro contenido teórico? ¡Vamos a ver
-    cómo podemos hacerlo de una forma fácil y sencilla para toda la familia! 🤠
+    Hasta ahora, hemos visto cómo crear cuestionarios con las preguntas de la constante <code>
+      questions
+    </code>. ¿Y si queremos que todas o algunas formen parte de nuestro contenido teórico? ¡Vamos a
+    ver cómo podemos hacerlo de una forma fácil y sencilla para toda la familia! 🤠
   </p>
 </Page>
 

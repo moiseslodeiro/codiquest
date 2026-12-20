@@ -4,20 +4,20 @@
   import Message from '$lib/components/Message.svelte';
   import Page from '$lib/templates/Page.svelte';
   import File from '$lib/components/File.svelte';
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
 </script>
 
 <Page>
   <p>
-    Vamos a dar un salto de calidad. Hasta ahora, los niveles los habíamos definido con la etiqueta <code
-      >html</code
-    >, pero ya sabemos que <code>page</code> sirve para cargar contenido dinámico dentro del módulo.
-    Para tenerlo un poco más organizado, vamos a crear una carpeta dentro del módulo que se llame
-    <code>basic</code>
-    (o como quieras llamarla) y, dentro, un fichero llamado <code>holamundo.svelte</code> y,
-    adicionalmente (y <strong>una vez más</strong>), un fichero <code>+page.js</code> con el mismo
-    contenido de antes (en lugar de crearlo desde cero, puedes copiar el mismo fichero a la carpeta
-    <code>basic</code>).
+    Vamos a dar un salto de calidad. Hasta ahora, los niveles los habíamos definido con la etiqueta <code>
+      html
+    </code>, pero ya sabemos que <code>page</code> sirve para cargar contenido dinámico dentro del
+    módulo. Para tenerlo un poco más organizado, vamos a crear una carpeta dentro del módulo que se
+    llame <code>basic</code> (o como quieras llamarla) y, dentro, un fichero llamado
+    <code>holamundo.svelte</code>
+    y, adicionalmente (y <strong>una vez más</strong>), un fichero <code>+page.js</code> con el
+    mismo contenido de antes (en lugar de crearlo desde cero, puedes copiar el mismo fichero a la
+    carpeta <code>basic</code>).
   </p>
   <h2>Creando la carpeta basics</h2>
   <h3>src/modules/dummy/basic/+page.js</h3>
@@ -53,17 +53,17 @@ export const levels = [
     incluso añadirle un título que nos sirva como referencia dentro del propio módulo.
   </p>
   <blockquote>
-    <Message type="TIP"
-      >Hay un comando dentro del proyecto que es `pnpm run newmodule &lt;nombre&gt;` para crear
-      módulos con mayor facilidad 😇 (igual debí haber puesto esto antes...).</Message
-    >
+    <Message type="TIP">
+      Hay un comando dentro del proyecto que es `pnpm run newmodule &lt;nombre&gt;` para crear
+      módulos con mayor facilidad 😇 (igual debí haber puesto esto antes...).
+    </Message>
   </blockquote>
   <blockquote>
-    <Message type="IMPORTANT"
-      >Por limitaciones de la propia app y de cómo se hace el prerrenderizado estático, solo sería
+    <Message type="IMPORTANT">
+      Por limitaciones de la propia app y de cómo se hace el prerrenderizado estático, solo sería
       posible establecer un nivel de jerarquía. Es decir, `src/modules/dummy/basic/helloworld` sí es
-      posible, mientras que `src/modules/dummy/basic/otronivel/helloworld` no.</Message
-    >
+      posible, mientras que `src/modules/dummy/basic/otronivel/helloworld` no.
+    </Message>
   </blockquote>
   <h2>Otros tipos de enlaces</h2>
   <p>
@@ -117,18 +117,19 @@ export const levels = [
     </li>
     <li>
       <strong>Module</strong>: Para contenidos que, a su vez, tengan más subniveles. Por ejemplo, el
-      contenido de &quot;<a href="{base}/modules" class="link link-primary internal">módulos</a
-      >&quot; es, en sí, un minicurso sobre cómo crear módulos manualmente. En este caso, prefiero
-      crearlo aparte y enlazarlo por otra vía, como, por ejemplo, dentro del módulo
+      contenido de &quot;<a href="{base}/modules" class="link link-primary internal">
+        módulos
+      </a>&quot; es, en sí, un minicurso sobre cómo crear módulos manualmente. En este caso,
+      prefiero crearlo aparte y enlazarlo por otra vía, como, por ejemplo, dentro del módulo
       <code>docs</code> como parte de su contenido. 😊
     </li>
   </ul>
   <blockquote>
-    <Message type="TIP"
-      >En el caso del ejemplo donde se enlaza al módulo `chuchu`, suelo configurar este como
-      `public: false` para que no se muestre en el listado principal de módulos. Sigue siendo
-      accesible, pero no es visible a simple vista.</Message
-    >
+    <Message type="TIP">
+      En el caso del ejemplo donde se enlaza al módulo `chuchu`, suelo configurar este como `public:
+      false` para que no se muestre en el listado principal de módulos. Sigue siendo accesible, pero
+      no es visible a simple vista.
+    </Message>
   </blockquote>
 </Page>
 

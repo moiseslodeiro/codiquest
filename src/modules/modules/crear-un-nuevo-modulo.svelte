@@ -4,7 +4,7 @@
   import Message from '$lib/components/Message.svelte';
   import ModalImage from '$lib/components/ModalImage.svelte';
   import Page from '$lib/templates/Page.svelte';
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
 </script>
 
 <Page>
@@ -12,8 +12,10 @@
     Hay varias formas de crear un módulo. Empezaremos por la forma manual para que luego puedas
     entender cómo funciona la creación <a
       href="{base}/modules_auto"
-      class="link link-primary internal">automática</a
+      class="link link-primary internal"
     >
+      automática
+    </a>
     a partir de otros medios, como la conversión de Markdown a módulos. Para ilustrarlo, vamos a crear
     un módulo llamado <code>dummy</code>. <em>¡Allá voy!</em>
   </p>
@@ -42,16 +44,16 @@ export const levels = [&#123;&#125;];
 export const questions = [];
 </Code>
   <blockquote>
-    <Message type="TIP"
-      >Puedes cambiar la descripción y el título si quieres. Para el ejemplo, hemos quitado el
-      módulo de Documentación.</Message
-    >
+    <Message type="TIP">
+      Puedes cambiar la descripción y el título si quieres. Para el ejemplo, hemos quitado el módulo
+      de Documentación.
+    </Message>
   </blockquote>
   <p>
-    Aunque sea básico, si ya tenías en ejecución tu entorno de desarrollo con <code
-      >pnpm run dev</code
-    >, deberías ver tu nuevo módulo en la pantalla principal y poder entrar en él, aunque todavía
-    esté vacío.
+    Aunque sea básico, si ya tenías en ejecución tu entorno de desarrollo con <code>
+      pnpm run dev
+    </code>, deberías ver tu nuevo módulo en la pantalla principal y poder entrar en él, aunque
+    todavía esté vacío.
   </p>
   <ModalImage
     src="img/install/01.png"
@@ -97,16 +99,16 @@ export const questions = [];
     cuestionario, etc.).
   </p>
   <blockquote>
-    <Message type="IMPORTANT"
-      >El primer elemento del array no es un nivel en sí, sino que se toma como la descripción del
-      módulo (lo que se verá en la cabecera).</Message
-    >
+    <Message type="IMPORTANT">
+      El primer elemento del array no es un nivel en sí, sino que se toma como la descripción del
+      módulo (lo que se verá en la cabecera).
+    </Message>
   </blockquote>
   <h3>Constante <code>questions</code></h3>
   <p>
-    Como mencionábamos en la lección anterior, vamos a disponer de una constante <code
-      >questions</code
-    > que nos servirá para almacenar preguntas a modo de cuestionario. Estas preguntas son independientes,
+    Como mencionábamos en la lección anterior, vamos a disponer de una constante <code>
+      questions
+    </code> que nos servirá para almacenar preguntas a modo de cuestionario. Estas preguntas son independientes,
     pero también puedes crear preguntas de tipo cuestionario e incluirlas como un nivel más. Más adelante,
     entraremos en detalle.
   </p>

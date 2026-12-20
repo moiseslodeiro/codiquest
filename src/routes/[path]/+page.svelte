@@ -1,5 +1,5 @@
 <script>
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
   import { page } from '$app/stores';
 
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
@@ -75,8 +75,8 @@
     </Tab>
     {#if module.questions && module.questions.length >= 1}
       <Tab title="Cuestionarios">
-        Este módulo dispone de {module.questions.length} preguntas para practicar tus conocimientos,
-        haz click
+        Este módulo dispone de {module.questions.length} preguntas para practicar tus conocimientos, haz
+        click
         <a class="link link-primary underline-offset-4" href="{base}/{tech}/test">aquí</a> para ir al
         configurador.
       </Tab>

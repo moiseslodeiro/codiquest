@@ -1,15 +1,17 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
 </script>
 
 <section>
   <p>
     ¿Ya sabes cómo crear módulos de forma <a
       href="{base}/modules"
-      class="link link-primary internal">manual</a
-    > y entiendes cómo funcionan los componentes? Pues es hora de automatizar la creación de nuevos módulos
-    haciendo uso únicamente de Markdown. 🎉
+      class="link link-primary internal"
+    >
+      manual
+    </a> y entiendes cómo funcionan los componentes? Pues es hora de automatizar la creación de nuevos
+    módulos haciendo uso únicamente de Markdown. 🎉
   </p>
 </section>
 

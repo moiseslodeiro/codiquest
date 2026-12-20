@@ -3,7 +3,7 @@
   import Code from '$lib/components/Code.svelte';
   import Message from '$lib/components/Message.svelte';
   import Page from '$lib/templates/Page.svelte';
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
   const resources = [
     {
       title: 'Primeros pasos en Git',
@@ -15,10 +15,10 @@
 <Page {resources}>
   <h2>Prefacio</h2>
   <blockquote>
-    <Message type="NOTE"
-      >Antes de empezar este módulo, se asume que ya dispones de una cuenta gratuita de GitHub y que
-      la tienes configurada en tu equipo local. 🐱</Message
-    >
+    <Message type="NOTE">
+      Antes de empezar este módulo, se asume que ya dispones de una cuenta gratuita de GitHub y que
+      la tienes configurada en tu equipo local. 🐱
+    </Message>
   </blockquote>
   <p>
     En este módulo, no se explicará cómo subir a GitHub los cambios que hayas podido hacer en tu
@@ -28,8 +28,10 @@
       href="https://www.terminaldelinux.com"
       class="link link-primary external"
       target="_blank"
-      rel="noopener noreferrer">terminaldelinux</a
-    > que hay en los recursos.
+      rel="noopener noreferrer"
+    >
+      terminaldelinux
+    </a> que hay en los recursos.
   </p>
   <p>
     Pero antes de meternos en faena, vamos a repasar lo que hacían los comandos <code>build</code> y
@@ -39,8 +41,10 @@
   <p>
     ¿Recuerdas cuando en el módulo de <a
       href="{base}/docs/instalacion-en-local"
-      class="link link-primary internal">instalación local</a
+      class="link link-primary internal"
     >
+      instalación local
+    </a>
     vimos el comando <code>pnpm run build</code> y <code>pnpm run preview</code>? Pues era solo un
     adelanto de lo que vamos a ver a continuación.
   </p>
@@ -53,16 +57,17 @@
     tu contenido estático. ¡Wow! 🤩
   </p>
   <p>
-    Esta carpeta será la responsable de mostrar tu contenido en lo que se denomina <code
-      >GitHub Pages</code
-    >, que no es más que un servidor de contenido estático alojado en el propio GitHub. De esta
-    forma, podremos mostrar el contenido generado de una forma optimizada directamente desde GitHub,
-    sin necesidad de recurrir a un <em>hosting</em> externo de pago.
+    Esta carpeta será la responsable de mostrar tu contenido en lo que se denomina <code>
+      GitHub Pages
+    </code>, que no es más que un servidor de contenido estático alojado en el propio GitHub. De
+    esta forma, podremos mostrar el contenido generado de una forma optimizada directamente desde
+    GitHub, sin necesidad de recurrir a un <em>hosting</em> externo de pago.
   </p>
   <h3>Preview</h3>
   <p>
-    Pero antes de subir ningún contenido, repasemos qué hace el comando <code>pnpm run preview</code
-    >:
+    Pero antes de subir ningún contenido, repasemos qué hace el comando <code>
+      pnpm run preview
+    </code>:
   </p>
   <p>
     El comando <code>pnpm run preview</code> crea un servidor local que sirve la carpeta
@@ -74,8 +79,8 @@
   <p>
     Ahora sí, vamos a subir nuestro contenido de la carpeta <code>build</code> a GitHub para preparar
     el entorno que luego veremos reflejado en GitHub Pages. Aquí hay varias opciones: la más manual y
-    un poco más complicada (con la que vamos a aprender y a nutrir nuestro cerebro de información) o
-    la opción aburrida y automática. ¡Ambas opciones tendrán el mismo resultado! 🤠
+    un poco más complicada (con la que vamos a aprender y a nutrir nuestro cerebro de información) o la
+    opción aburrida y automática. ¡Ambas opciones tendrán el mismo resultado! 🤠
   </p>
   <h3>De forma manual</h3>
   <p>
@@ -90,16 +95,16 @@
     historial para hacerlo de forma automática.
   </p>
   <blockquote>
-    <Message type="IMPORTANT"
-      >A estas alturas, es necesario que ya hayas ejecutado `pnpm run build` y que tengas la carpeta
-      `build` en tu directorio. 😊</Message
-    >
+    <Message type="IMPORTANT">
+      A estas alturas, es necesario que ya hayas ejecutado `pnpm run build` y que tengas la carpeta
+      `build` en tu directorio. 😊
+    </Message>
   </blockquote>
   <blockquote>
-    <Message type="NOTE"
-      >Se asume que tu remoto se llama, por convención, `origin` y que tu rama actual es `main`.
-      Cámbialo según tus necesidades.</Message
-    >
+    <Message type="NOTE">
+      Se asume que tu remoto se llama, por convención, `origin` y que tu rama actual es `main`.
+      Cámbialo según tus necesidades.
+    </Message>
   </blockquote>
   <!-- prettier-ignore -->
   <Code codeLang="bash">
@@ -121,9 +126,9 @@ git branch -D gh-pages # Borramos la rama gh-pages
   </p>
   <h3>De forma automática</h3>
   <p>
-    Dentro de los comandos que pueden ejecutarse en el entorno local, se encuentra <code
-      >pnpm run publish:gh</code
-    >, que, automáticamente, hará lo siguiente:
+    Dentro de los comandos que pueden ejecutarse en el entorno local, se encuentra <code>
+      pnpm run publish:gh
+    </code>, que, automáticamente, hará lo siguiente:
   </p>
   <ol>
     <li>
@@ -136,11 +141,11 @@ git branch -D gh-pages # Borramos la rama gh-pages
   </ol>
   <p>Vale, es más cómodo... pero, ¿y lo bien que sienta saber lo que hace algo por dentro? 🙃</p>
   <blockquote>
-    <Message type="IMPORTANT"
-      >Si la rama remota ya existe, puede que este comando dé problemas. Para asegurarte, borra la
+    <Message type="IMPORTANT">
+      Si la rama remota ya existe, puede que este comando dé problemas. Para asegurarte, borra la
       rama remota ejecutando `git push origin --delete gh-pages` antes de lanzar `pnpm run
-      publish:gh`.</Message
-    >
+      publish:gh`.
+    </Message>
   </blockquote>
 </Page>
 

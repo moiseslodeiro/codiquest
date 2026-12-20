@@ -2,15 +2,17 @@
 <script>
   import Page from '$lib/templates/Page.svelte';
   import File from '$lib/components/File.svelte';
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
 </script>
 
 <Page>
   <p>
     Hace un par de niveles, vimos <a
       href="{base}/modules_auto/creando-un-modulo-automatizado"
-      class="link link-primary internal">Creando un módulo automatizado</a
-    >, donde se explicaba el uso de la herramienta <code>module.js</code> para automatizar la
+      class="link link-primary internal"
+    >
+      Creando un módulo automatizado
+    </a>, donde se explicaba el uso de la herramienta <code>module.js</code> para automatizar la
     creación de módulos basados en Markdown (lo que hemos visto hasta ahora, vamos). Pero, ¿qué hay
     de las preguntas y de la constante <code>questions</code>? Pues... ¡Sorpresa! 🥳 También hay un
     conversor, aunque funciona de manera algo diferente.

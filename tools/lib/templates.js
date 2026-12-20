@@ -129,7 +129,7 @@ export function renderPageFile({ safeHtml, resources }) {
     imports.push("import Browser from '$lib/components/Browser.svelte';");
   }
   if (safeHtml.includes('{base}')) {
-    imports.push("import { base } from '$app/paths';");
+    imports.push("import { base } from '$lib/services/paths.js';");
   }
 
   let resourcesDeclaration = '';
@@ -153,7 +153,7 @@ ${styleBlock}`.trim();
 export function renderIndexFile({ introBody }) {
   const introBaseImport = introBody.includes('{base}')
     ? `<script>
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
 </script>
 `
     : '';

@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { base } from '$app/paths';
+  import { base } from '$lib/services/paths.js';
   import { page } from '$app/stores';
   export let tech = $page.params.path;
   import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
@@ -63,13 +63,15 @@
           <a
             href="test/{selectedQuestionsAsText}?{urlParams}"
             class="btn btn-primary"
-            class:btn-disabled={selectedQuestionsAsText.length == 0}>Empezar</a
+            class:btn-disabled={selectedQuestionsAsText.length == 0}
           >
+            Empezar
+          </a>
         </div>
         <div>
-          <label for="my-modal" class="btn modal-button"
-            ><img src="{base}/icons/gear.svg" class="h-6 w-6" alt="Botón de configuración" /></label
-          >
+          <label for="my-modal" class="btn modal-button">
+            <img src="{base}/icons/gear.svg" class="h-6 w-6" alt="Botón de configuración" />
+          </label>
         </div>
       </div>
       <!-- Put this part before </body> tag -->

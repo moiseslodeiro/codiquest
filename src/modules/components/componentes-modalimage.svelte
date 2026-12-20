@@ -26,10 +26,10 @@
     alignment="center" width="w-1/2" alt="Mi descripcion" modal="false" /&gt;
   </Code>
   <blockquote>
-    <Message type="CAUTION"
-      >El componente no está optimizado, por lo que las imágenes se cargarán a su tamaño original.
-      Evita usar imágenes muy grandes.</Message
-    >
+    <Message type="CAUTION">
+      El componente no está optimizado, por lo que las imágenes se cargarán a su tamaño original.
+      Evita usar imágenes muy grandes.
+    </Message>
   </blockquote>
   <h2>Atributos</h2>
   <ul>
@@ -48,8 +48,10 @@
         href="https://tailwindcss.com/docs/width"
         class="link link-primary external"
         target="_blank"
-        rel="noopener noreferrer">parámetros</a
-      >.
+        rel="noopener noreferrer"
+      >
+        parámetros
+      </a>.
       <ul>
         <li>Ejemplo: <code>w-[500px]</code>, <code>w-1/2</code>, etc.</li>
       </ul>
