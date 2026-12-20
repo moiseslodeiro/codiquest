@@ -58,7 +58,8 @@
 <style>
   .mockup-code {
     background-color: #1b1825;
-    padding: 0px;
+    border-radius: 0.5rem;
+    padding: 1.75rem 0 0;
   }
 
   .mockup-code::before {
