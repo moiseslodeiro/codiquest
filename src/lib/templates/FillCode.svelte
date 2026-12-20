@@ -1,9 +1,9 @@
 <script>
-  import Gaps from '$lib/components/Gap.svelte';
-  import Tab from '$lib/components/Tab.svelte';
-  import IconList from '$lib/components/IconList.svelte';
-  import { sanitize } from '$lib/services/sanitize.js';
-  import PrevLevelButton from '$lib/components/PrevLevelButton.svelte';
+  import Gaps from '#lib/components/Gap.svelte';
+  import Tab from '#lib/components/Tab.svelte';
+  import IconList from '#lib/components/IconList.svelte';
+  import { sanitize } from '#lib/services/sanitize.js';
+  import PrevLevelButton from '#lib/components/PrevLevelButton.svelte';
 
   export let text = '';
   export let title = '';

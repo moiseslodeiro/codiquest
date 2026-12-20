@@ -1,9 +1,9 @@
 <script>
-  import { base } from '$lib/services/paths.js';
-  import BreadCrumb from '$lib/components/BreadCrumbs.svelte';
+  import { base } from '#lib/services/paths.js';
+  import BreadCrumb from '#lib/components/BreadCrumbs.svelte';
 </script>
 
-<BreadCrumb title="Secret zone" linksTo="{base}/" />
+<BreadCrumb title="Secret zone" linksTo="/" />
 
 <div class="flex card lg:card-side bg-base-100">
   <figure class="w-1/4"><img src="{base}/img/nev.webp" alt="Never gonna git you up!" /></figure>

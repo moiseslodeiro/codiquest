@@ -1,9 +1,9 @@
 <script>
-  import BreadCrumb from '$lib/components/BreadCrumbs.svelte';
-  import { base } from '$lib/services/paths.js';
+  import BreadCrumb from '#lib/components/BreadCrumbs.svelte';
+  import { base } from '#lib/services/paths.js';
 </script>
 
-<BreadCrumb linksTo="about" title="Acerca de" />
+<BreadCrumb linksTo="/about" title="Acerca de" />
 <div class="container md:mx-auto py-2">
   <h1 class="text-2xl mt-2">Acerca de</h1>
   <article class="mt-2 leading-relaxed text-lg">

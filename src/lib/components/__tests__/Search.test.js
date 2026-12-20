@@ -21,7 +21,7 @@ const { goto, loadSearchIndex } = vi.hoisted(() => ({
 }));
 
 vi.mock('$app/navigation', () => ({ goto }));
-vi.mock('$lib/services/modules.js', () => ({ loadSearchIndex }));
+vi.mock('#lib/services/modules.js', () => ({ loadSearchIndex }));
 
 import Search from '../Search.svelte';
 

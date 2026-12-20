@@ -42,7 +42,7 @@ describe('renderPageFile', () => {
   it('imports only Page and omits styles when the content needs nothing else', () => {
     const output = renderPageFile({ safeHtml: '<p>Hola</p>', resources: [] });
 
-    expect(output).toContain("import Page from '$lib/templates/Page.svelte';");
+    expect(output).toContain("import Page from '#lib/templates/Page.svelte';");
     expect(output).not.toContain('import Alert from');
     expect(output).not.toContain('import Code from');
     expect(output).not.toContain('import Browser from');
@@ -58,7 +58,7 @@ describe('renderPageFile', () => {
       resources: []
     });
 
-    expect(output).toContain("import Code from '$lib/components/Code.svelte';");
+    expect(output).toContain("import Code from '#lib/components/Code.svelte';");
     expect(output).not.toContain('import Browser from');
     expect(output).toContain('ul {');
     expect(output).not.toContain('ol {');
@@ -81,7 +81,16 @@ describe('renderPageFile', () => {
       resources: []
     });
 
-    expect(output).toContain("import { base } from '$lib/services/paths.js';");
+    expect(output).toContain("import { base } from '#lib/services/paths.js';");
+  });
+
+  it('imports resolve when the content uses resolve links', () => {
+    const output = renderPageFile({
+      safeHtml: "<a href={resolve('/docs')}>Docs</a>",
+      resources: []
+    });
+
+    expect(output).toContain("import { resolve } from '$app/paths';");
   });
 
   it('declares resources and passes them to Page when present', () => {
@@ -102,15 +111,23 @@ describe('renderIndexFile', () => {
 
     expect(output).toContain('<section>');
     expect(output).toContain('<p>Hola</p>');
-    expect(output).not.toContain("import { base } from '$lib/services/paths.js';");
+    expect(output).not.toContain("import { base } from '#lib/services/paths.js';");
     expect(output).toContain('p {');
   });
 
   it('adds the base import when the intro uses {base}', () => {
     const output = renderIndexFile({ introBody: '<p><a href="{base}/docs">Docs</a></p>' });
 
-    expect(output).toContain("import { base } from '$lib/services/paths.js';");
+    expect(output).toContain("import { base } from '#lib/services/paths.js';");
     expect(output).toContain('<a href="{base}/docs">Docs</a>');
+  });
+
+  it('adds the resolve import when the intro uses resolve links', () => {
+    const output = renderIndexFile({
+      introBody: "<p><a href={resolve('/docs')}>Docs</a></p>"
+    });
+
+    expect(output).toContain("import { resolve } from '$app/paths';");
   });
 
   it('omits styles when the intro has no styled elements', () => {
@@ -130,7 +147,7 @@ describe('renderFillCodeFile', () => {
       after: '<p>Después.</p>'
     });
 
-    expect(output).toContain("import FillCode from '$lib/templates/FillCode.svelte';");
+    expect(output).toContain("import FillCode from '#lib/templates/FillCode.svelte';");
     expect(output).not.toContain('import Message from');
     expect(output).toContain('<p>Completa:</p>');
     expect(output).toContain('<p>Después.</p>');
@@ -147,7 +164,7 @@ describe('renderFillCodeFile', () => {
       after: ''
     });
 
-    expect(output).toContain("import Message from '$lib/components/Message.svelte';");
+    expect(output).toContain("import Message from '#lib/components/Message.svelte';");
   });
 });
 

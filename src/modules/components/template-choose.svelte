@@ -1,8 +1,8 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
 </script>
 
 <Page>
@@ -16,7 +16,7 @@
   <!-- prettier-ignore -->
   <Code codeLang="js">
 &lt;script&gt;
-  import Choose from '$lib/templates/Choose.svelte';
+  import Choose from '#lib/templates/Choose.svelte';
 
   const chooseConfig = &#123;
     checkboxes: true,
@@ -59,7 +59,7 @@
   <!-- prettier-ignore -->
   <Code codeLang="js">
 &lt;script&gt;
-  import Choose from '$lib/templates/Choose.svelte';
+  import Choose from '#lib/templates/Choose.svelte';
 
   const multipleChoose = &#123;
     checkboxes: true,

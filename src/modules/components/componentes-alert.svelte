@@ -1,9 +1,9 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Alert from '$lib/components/Alert.svelte';
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import Browser from '$lib/components/Browser.svelte';
+  import Alert from '#lib/components/Alert.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import Browser from '#lib/components/Browser.svelte';
 </script>
 
 <Page>
@@ -14,8 +14,8 @@
   <!-- prettier-ignore -->
   <Code codeLang="js">
 &lt;script&gt;
-  import Alert from '$lib/components/Alert.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Alert from '#lib/components/Alert.svelte';
+  import Page from '#lib/templates/Page.svelte';
 &lt;/script&gt;
 
 &lt;Page&gt;

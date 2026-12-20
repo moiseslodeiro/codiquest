@@ -30,7 +30,7 @@
 
 <nav aria-label={ariaLabel} class="hidden md:block">
   <ul class="menu menu-horizontal px-1">
-    {#each items as item}
+    {#each items as item, index (index)}
       <li>
         <a href={item.href}>{item.label}</a>
       </li>
@@ -53,7 +53,7 @@
     class="menu dropdown-content bg-base-100 rounded-box z-[1] mt-4 w-52 p-2 shadow"
     aria-label={ariaLabel}
   >
-    {#each items as item}
+    {#each items as item, index (index)}
       <li>
         <a href={item.href} on:click={closeMenu}>{item.label}</a>
       </li>

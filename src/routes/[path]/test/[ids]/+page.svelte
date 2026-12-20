@@ -1,20 +1,20 @@
 <script>
   import { page } from '$app/state';
-  import { base } from '$lib/services/paths.js';
-  import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
-  import QuestionTest from '$lib/templates/Test.svelte';
-  import { loadModule } from '$lib/services/modules.js';
-  import { selectQuestionsByIds } from '$lib/domain/quiz.js';
+  import { resolve } from '$app/paths';
+  import BreadCrumbs from '#lib/components/BreadCrumbs.svelte';
+  import QuestionTest from '#lib/templates/Test.svelte';
+  import { loadModule } from '#lib/services/modules.js';
+  import { selectQuestionsByIds } from '#lib/domain/quiz.js';
 
-  export let tech = page.params.path;
-  export let ids = page.params.ids;
+  const tech = page.params.path;
+  let ids = page.params.ids;
   ids = ids.split(',');
 </script>
 
 <BreadCrumbs
   {tech}
   title="Test de {ids.length} {ids.length > 1 ? 'preguntas' : 'pregunta'}"
-  linksTo="{base}/{tech}/test"
+  linksTo={`/${tech}/test`}
 />
 
 {#await loadModule(tech)}
@@ -24,7 +24,7 @@
     <QuestionTest questions={selectQuestionsByIds(module.questions ?? [], ids)} />
     <div class="divider">O</div>
     <div class="grid h-20 card bg-base-300 rounded-box place-items-center">
-      <a class="btn btn-lg btn-accent btn-block" href="/{tech}/test/random/10">
+      <a class="btn btn-lg btn-accent btn-block" href={resolve(`/${tech}/test/random/10`)}>
         ¡Prueba con uno aleatorio!
       </a>
     </div>

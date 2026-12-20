@@ -1,9 +1,9 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
 </script>
 
 <Page>
@@ -24,8 +24,8 @@
   <!-- prettier-ignore -->
   <File icon="svelte" route="src,modules,foo" name="test.svelte" codeLang="javascript">
 &lt;script&gt;
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
 &lt;/script&gt;
 
 &lt;Page&gt;

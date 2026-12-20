@@ -3,7 +3,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
-  plugins: [sveltekit({ alias: { $lib: 'src/lib' } })],
+  plugins: [sveltekit()],
   resolve: {
     conditions: ['browser'],
     alias: [

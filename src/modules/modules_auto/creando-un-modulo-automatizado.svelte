@@ -1,10 +1,10 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import ModalImage from '$lib/components/ModalImage.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import ModalImage from '#lib/components/ModalImage.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
 </script>
 
 <Page>
@@ -92,8 +92,8 @@ La primera forma es usar el bloque `Code`, indicando el lenguaje que queramos re
 
 ```js
 &lt;script&gt;
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
 &lt;/script&gt;
 
 &lt;Page&gt;

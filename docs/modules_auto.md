@@ -116,8 +116,8 @@ La primera forma es usar el bloque `Code`, indicando el lenguaje que queramos re
 
 ```js
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
 </script>
 
 <Page>

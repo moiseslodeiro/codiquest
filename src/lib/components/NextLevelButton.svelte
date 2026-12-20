@@ -1,8 +1,10 @@
 <script>
   import { page } from '$app/state';
-  import Alert from '$lib/components/Alert.svelte';
-  import { resolveNextLevelHref } from '$lib/domain/navigation.js';
-  import { loadModule } from '$lib/services/modules.js';
+  import Alert from '#lib/components/Alert.svelte';
+  import { resolveNextLevelHref } from '#lib/domain/navigation.js';
+  import { resolve } from '$app/paths';
+  import { toRoutePath } from '#lib/services/paths.js';
+  import { loadModule } from '#lib/services/modules.js';
 
   export let message = 'Siguiente nivel';
   export let inTestMode = false;
@@ -23,7 +25,12 @@
         Esto es todo, ¡vuelve pronto para más!
       </span>
     {:else}
-      <a class="rounded btn btn-primary w-full no-animation" href={nextLevel}>{message}</a>
+      <a
+        class="rounded btn btn-primary w-full no-animation"
+        href={resolve(toRoutePath(nextLevel, page.url))}
+      >
+        {message}
+      </a>
     {/if}
   {:catch error}
     <Alert type="error" message={error} showAlert="true" />

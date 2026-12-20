@@ -1,10 +1,10 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import Browser from '$lib/components/Browser.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
+  import Browser from '#lib/components/Browser.svelte';
 </script>
 
 <Page>
@@ -27,8 +27,8 @@
   <!-- prettier-ignore -->
   <Code codeLang="js">
 &lt;script&gt;
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
 &lt;/script&gt;
 
 &lt;Page&gt;
@@ -119,8 +119,8 @@ if (suma(1, 2) &lt; 4) &#123;
   <!-- prettier-ignore -->
   <Code codeLang="js">
 &lt;script&gt;
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
 &lt;/script&gt;
 
 &lt;Page&gt;
@@ -139,8 +139,8 @@ if (suma(1, 2) &lt; 4) &#123;
 &lt;/Page&gt;
 
 </Code><Code codeLang="js">
-    &lt;script&gt; import Code from '$lib/components/Code.svelte'; import Page from
-    '$lib/templates/Page.svelte'; const codeBlock = `function suma(a, b) &#123; return a + b; &#125;
+    &lt;script&gt; import Code from '#lib/components/Code.svelte'; import Page from
+    '#lib/templates/Page.svelte'; const codeBlock = `function suma(a, b) &#123; return a + b; &#125;
     if (suma(1, 2) &lt; 4) &#123; console.log('Las matemáticas siguen siendo matemáticas'); &#125;`
     &lt;/script&gt; &lt;Page&gt; &lt;p&gt; En el siguiente bloque podemos ver cómo, haciendo uso de
     la librería Prisma, podemos mostrar bloques de código (en este caso, del lenguaje javascript)

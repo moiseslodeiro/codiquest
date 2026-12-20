@@ -9,7 +9,7 @@ const domainFiles = readdirSync(domainDir).filter((file) => file.endsWith('.js')
 const forbiddenImports = [
   /from ['"]svelte/,
   /from ['"]\$app/,
-  /from ['"]\$lib\/(components|templates|services|utils|partials)/
+  /from ['"]#lib\/(components|templates|services|utils|partials)/
 ];
 
 function findBoundaryViolations(files) {

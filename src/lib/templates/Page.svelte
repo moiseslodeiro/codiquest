@@ -1,8 +1,8 @@
 <script>
-  import Tab from '$lib/components/Tab.svelte';
-  import IconList from '$lib/components/IconList.svelte';
-  import NextLevelButton from '$lib/components/NextLevelButton.svelte';
-  import PrevLevelButton from '$lib/components/PrevLevelButton.svelte';
+  import Tab from '#lib/components/Tab.svelte';
+  import IconList from '#lib/components/IconList.svelte';
+  import NextLevelButton from '#lib/components/NextLevelButton.svelte';
+  import PrevLevelButton from '#lib/components/PrevLevelButton.svelte';
 
   export let resources = [];
 </script>

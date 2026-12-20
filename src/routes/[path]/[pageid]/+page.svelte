@@ -1,14 +1,14 @@
 <script>
-  import Error from '$lib/components/Error.svelte';
-  import Alert from '$lib/components/Alert.svelte';
-  import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
-  import NextLevelButton from '$lib/components/NextLevelButton.svelte';
+  import Error from '#lib/components/Error.svelte';
+  import Alert from '#lib/components/Alert.svelte';
+  import BreadCrumbs from '#lib/components/BreadCrumbs.svelte';
+  import NextLevelButton from '#lib/components/NextLevelButton.svelte';
   import { page } from '$app/state';
-  import { findLevelIndexBySlug } from '$lib/domain/navigation.js';
-  import { hasPageComponent, loadModule, loadPageComponent } from '$lib/services/modules.js';
+  import { findLevelIndexBySlug } from '#lib/domain/navigation.js';
+  import { hasPageComponent, loadModule, loadPageComponent } from '#lib/services/modules.js';
 
-  export let tech = page.params.path;
-  export let levelParam = page.params.pageid;
+  const tech = page.params.path;
+  const levelParam = page.params.pageid;
 
   async function loadModuleAndData() {
     let module = null;

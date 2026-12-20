@@ -1,10 +1,10 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import { base } from '$lib/services/paths.js';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
+  import { base } from '#lib/services/paths.js';
 </script>
 
 <Page>
@@ -147,13 +147,13 @@ a.link::after &#123;
   <!-- prettier-ignore -->
   <File icon="html" route="src,routes" name="+layout.svelte" codeLang="html">
 &lt;script&gt;
-  import &#123; base &#125; from '$lib/services/paths.js';
+  import &#123; base &#125; from '#lib/services/paths.js';
   import &#123; fly &#125; from 'svelte/transition';
   import '../app.css';
   export let data;
 
   // Partials
-  import HeaderMessage from '$lib/partials/HeaderMessage.svelte';
+  import HeaderMessage from '#lib/partials/HeaderMessage.svelte';
 &lt;/script&gt;
 
 &lt;nav class="navbar bg-base-100" data-theme="synthwave"&gt;

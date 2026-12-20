@@ -1,12 +1,12 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import { base } from '$lib/services/paths.js';
+  import { resolve } from '$app/paths';
 </script>
 
 <section>
   <p>
     ¿Ya sabes cómo crear módulos de forma <a
-      href="{base}/modules"
+      href={resolve('/modules')}
       class="link link-primary internal"
     >
       manual

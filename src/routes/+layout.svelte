@@ -1,25 +1,26 @@
 <script>
-  import { base } from '$lib/services/paths.js';
+  import { base } from '#lib/services/paths.js';
+  import { resolve } from '$app/paths';
   import { fly } from 'svelte/transition';
   import '../app.css';
   export let data;
 
   // Partials
-  import HeaderMessage from '$lib/partials/HeaderMessage.svelte';
-  import SearchBar from '$lib/components/Search.svelte';
+  import HeaderMessage from '#lib/partials/HeaderMessage.svelte';
+  import SearchBar from '#lib/components/Search.svelte';
   import MenuList from '../lib/components/MenuList.svelte';
 
   // Config
   const menuItems = [
-    { href: `${base}/docs`, label: 'Documentación' },
-    { href: `${base}/about`, label: 'Acerca de' }
+    { href: resolve('/docs'), label: 'Documentación' },
+    { href: resolve('/about'), label: 'Acerca de' }
   ];
 </script>
 
 <nav class="navbar bg-base-100" data-theme="synthwave">
   <div class="container md:mx-auto max-w-5xl">
     <div class="flex-1">
-      <a class="btn btn-ghost text-xl" href="{base}/">
+      <a class="btn btn-ghost text-xl" href={resolve('/')}>
         <img src="{base}/favicon.png" alt="¡Hola! Soy Codi :-)" width="32" height="32" />
         <span class="max-md:hidden">CodiQuest</span>
         <div class="badge badge-secondary">Beta</div>
@@ -60,7 +61,8 @@
         >
           CodiQuest
         </a>
-        - <a href="/LICENSE" target="_blank" data-svelte-h="svelte-7quxjq">Licencia MIT</a>
+        -
+        <a href={resolve('/LICENSE')} target="_blank" data-svelte-h="svelte-7quxjq">Licencia MIT</a>
       </p>
     </div>
 

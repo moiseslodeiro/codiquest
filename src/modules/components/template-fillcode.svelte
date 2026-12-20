@@ -1,9 +1,9 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import { base } from '$lib/services/paths.js';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
+  import { resolve } from '$app/paths';
 </script>
 
 <Page>
@@ -24,7 +24,7 @@
   <!-- prettier-ignore -->
   <File icon="svelte" name="fill.svelte" codeLang="javascript">
 &lt;script&gt;
-  import FillCode from '$lib/templates/FillCode.svelte';
+  import FillCode from '#lib/templates/FillCode.svelte';
 
   let title = 'Creando una instancia en GCP';
   let text = 'A continuación vamos a poner a prueba los conocimientos del curso de terraform. ¿Serás capaz de completar bien el código para crear una instancia de tipo e2 que esté en la network default?';
@@ -73,7 +73,7 @@
     <li>
       <code>codeLang</code>: Lenguaje de sintaxis que se pasa a Prism para resaltar el código
       (consulta el
-      <a href="{base}/components/componentes-code" class="link link-primary internal">
+      <a href={resolve('/components/componentes-code')} class="link link-primary internal">
         componente code
       </a> para más información).
     </li>

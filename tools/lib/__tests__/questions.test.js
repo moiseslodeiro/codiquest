@@ -58,8 +58,8 @@ describe('renderQuestionsModule', () => {
     const output = renderQuestionsModule(parsed);
 
     expect(output).toContain('// | •⩊• | < codiquest importer!');
-    expect(output).toContain("import Choose from '$lib/templates/Choose.svelte';");
-    expect(output).toContain("import FillCode from '$lib/templates/FillCode.svelte';");
+    expect(output).toContain("import Choose from '#lib/templates/Choose.svelte';");
+    expect(output).toContain("import FillCode from '#lib/templates/FillCode.svelte';");
     expect(output).toContain(
       'export const moduleInfo = { "title":"Título del módulo","shortDescription":"","image":"","icon":"list.svg","public":false,"linksTo":"" };'
     );

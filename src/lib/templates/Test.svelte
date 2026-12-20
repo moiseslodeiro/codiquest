@@ -1,7 +1,7 @@
 <script>
   import { onDestroy, onMount } from 'svelte';
   import { page } from '$app/state';
-  import { countCorrectAnswers, tickCountdown } from '$lib/domain/quiz.js';
+  import { countCorrectAnswers, tickCountdown } from '#lib/domain/quiz.js';
 
   export let questions = [];
 
@@ -95,7 +95,7 @@
     </div>
   </div>
 
-  {#each questions as question, id}
+  {#each questions as question, id (id)}
     {@const content = { ...question.content, order: id }}
     <div class="divider divider-start">
       <div

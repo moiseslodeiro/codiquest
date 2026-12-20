@@ -1,4 +1,4 @@
-import { buildSearchItems } from '$lib/domain/search.js';
+import { buildSearchItems } from '#lib/domain/search.js';
 
 const moduleLoaders = import.meta.glob('/src/modules/*.js');
 const pageLoaders = import.meta.glob('/src/modules/**/*.svelte');

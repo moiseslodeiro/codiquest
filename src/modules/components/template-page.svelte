@@ -1,7 +1,7 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
 </script>
 
 <Page>
@@ -24,7 +24,7 @@ Hola mundo 🌍
   <!-- prettier-ignore -->
   <File icon="svelte" route="src,modules,dummy,basic" name="helloworld.svelte" codeLang="html">
 &lt;script&gt;
-  import Page from '$lib/templates/Page.svelte';
+  import Page from '#lib/templates/Page.svelte';
 &lt;/script&gt;
 &lt;Page&gt;
   &lt;p class="mt-4"&gt;Hola mundo 🌍&lt;/p&gt;
@@ -51,7 +51,7 @@ Hola mundo 🌍
   <!-- prettier-ignore -->
   <File icon="svelte" route="src,modules,dummy,basic" name="helloworld.svelte" codeLang="html">
 &lt;script&gt;
-  import Page from '$lib/templates/Page.svelte';
+  import Page from '#lib/templates/Page.svelte';
   export const resources = [
     &#123;
       url: 'https://es.wikipedia.org/wiki/Hola_mundo',

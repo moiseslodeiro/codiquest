@@ -1,6 +1,6 @@
 <script>
-  import { base } from '$lib/services/paths.js';
-  import { sanitize } from '$lib/services/sanitize.js';
+  import { base } from '#lib/services/paths.js';
+  import { sanitize } from '#lib/services/sanitize.js';
 
   export let message;
   export let title = 'Error';

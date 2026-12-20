@@ -1,8 +1,9 @@
 <script>
+  import { resolve } from '$app/paths';
   import { onMount, onDestroy, tick } from 'svelte';
   import { goto } from '$app/navigation';
-  import { searchModules } from '$lib/domain/search.js';
-  import { loadSearchIndex } from '$lib/services/modules.js';
+  import { searchModules } from '#lib/domain/search.js';
+  import { loadSearchIndex } from '#lib/services/modules.js';
 
   let searchTerm = '';
   let allModulesData = [];
@@ -99,13 +100,13 @@
     if (!result) return;
 
     if (dialogEl?.open && document.activeElement === inputEl) {
-      goto(`/${result.module.path}/${result.page}`);
+      goto(resolve(`/${result.module.path}/${result.page}`));
       closeSearchModal();
       return;
     }
 
     if (!isMobile && dropdownOpen && document.activeElement === desktopInputEl) {
-      goto(`/${result.module.path}/${result.page}`);
+      goto(resolve(`/${result.module.path}/${result.page}`));
       dropdownOpen = false;
     }
   }
@@ -147,10 +148,10 @@
       class="absolute left-0 right-0 mt-1 bg-base-200 border border-base-300 rounded-box shadow-lg z-50 max-h-80 overflow-y-auto w-full"
     >
       {#if filteredModules.length > 0}
-        {#each filteredModules as item, index}
+        {#each filteredModules as item, index (index)}
           <li>
             <a
-              href={`/${item.module.path}/${item.page}`}
+              href={resolve(`/${item.module.path}/${item.page}`)}
               class="flex items-center justify-between px-3 py-2 hover:bg-base-300 transition"
               class:bg-base-300={index === selectedIndex}
               on:click={() => (dropdownOpen = false)}
@@ -265,10 +266,10 @@
       <div class="overflow-y-auto flex-1 rounded-b-box">
         {#if filteredModules.length > 0}
           <ul>
-            {#each filteredModules as item, index}
+            {#each filteredModules as item, index (index)}
               <li>
                 <a
-                  href={`/${item.module.path}/${item.page}`}
+                  href={resolve(`/${item.module.path}/${item.page}`)}
                   class="flex items-center justify-between px-3 py-2 hover:bg-base-300 transition rounded-box"
                   class:bg-base-300={index === selectedIndex}
                   on:click={closeSearchModal}

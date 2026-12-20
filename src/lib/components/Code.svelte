@@ -1,10 +1,10 @@
 <script>
   import { onMount } from 'svelte';
-  import { sanitize } from '$lib/services/sanitize.js';
-  import { decodeHtmlEntities, highlightCode, waitForPrism } from '$lib/services/prism.js';
+  import { sanitize } from '#lib/services/sanitize.js';
+  import { decodeHtmlEntities, highlightCode, waitForPrism } from '#lib/services/prism.js';
 
-  import '$lib/third/prism/prism.css';
-  import '$lib/third/prism/prism.js';
+  import '#lib/third/prism/prism.css';
+  import '#lib/third/prism/prism.js';
 
   export let showLines = true;
   export let codeLang = 'hcl';

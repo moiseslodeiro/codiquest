@@ -1,14 +1,14 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import { base } from '$lib/services/paths.js';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
+  import { resolve } from '$app/paths';
 </script>
 
 <Page>
   <p>
     Hace un par de niveles, vimos <a
-      href="{base}/modules_auto/creando-un-modulo-automatizado"
+      href={resolve('/modules_auto/creando-un-modulo-automatizado')}
       class="link link-primary internal"
     >
       Creando un módulo automatizado

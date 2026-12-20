@@ -32,12 +32,6 @@ export default [
     rules: {
       // Rendered HTML is produced by sanitize-html or trusted static markup
       'svelte/no-at-html-tags': 'off',
-      // New plugin-svelte v3 rules kept off during the toolchain migration:
-      // navigation uses manual base paths, route pages derive params from $page,
-      // and existing each blocks are indexed; migrate them in a focused follow-up.
-      'svelte/no-navigation-without-resolve': 'off',
-      'svelte/require-each-key': 'off',
-      'svelte/valid-prop-names-in-kit-pages': 'off',
       'no-unused-vars': [
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none' }

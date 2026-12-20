@@ -1,17 +1,17 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import ModalImage from '$lib/components/ModalImage.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import { base } from '$lib/services/paths.js';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import ModalImage from '#lib/components/ModalImage.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import { resolve } from '$app/paths';
 </script>
 
 <Page>
   <p>
     Hay varias formas de crear un módulo. Empezaremos por la forma manual para que luego puedas
     entender cómo funciona la creación <a
-      href="{base}/modules_auto"
+      href={resolve('/modules_auto')}
       class="link link-primary internal"
     >
       automática

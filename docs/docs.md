@@ -307,13 +307,13 @@ En la cabecera (parte superior de la página), podemos encontrar un pequeño log
 
 ```File icon="html" route="src,routes" name="+layout.svelte" codeLang="html"
 <script>
-  import { base } from '$lib/services/paths.js';
+  import { base } from '#lib/services/paths.js';
   import { fly } from 'svelte/transition';
   import '../app.css';
   export let data;
 
   // Partials
-  import HeaderMessage from '$lib/partials/HeaderMessage.svelte';
+  import HeaderMessage from '#lib/partials/HeaderMessage.svelte';
 </script>
 
 <nav class="navbar bg-base-100" data-theme="synthwave">

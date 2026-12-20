@@ -1,12 +1,13 @@
 <script>
   import { onMount } from 'svelte';
-  import { base } from '$lib/services/paths.js';
+  import { base } from '#lib/services/paths.js';
+  import { resolve } from '$app/paths';
   import { page } from '$app/state';
-  export let tech = page.params.path;
-  import BreadCrumbs from '$lib/components/BreadCrumbs.svelte';
-  import Tab from '$lib/components/Tab.svelte';
-  import { loadModule } from '$lib/services/modules.js';
-  import { formatQuestionPreview, toggleQuestionSelection } from '$lib/domain/quiz.js';
+  const tech = page.params.path;
+  import BreadCrumbs from '#lib/components/BreadCrumbs.svelte';
+  import Tab from '#lib/components/Tab.svelte';
+  import { loadModule } from '#lib/services/modules.js';
+  import { formatQuestionPreview, toggleQuestionSelection } from '#lib/domain/quiz.js';
 
   let questionsNumber = 0;
   let selectedNumber = 1;
@@ -36,7 +37,7 @@
   }
 </script>
 
-<BreadCrumbs {tech} title="Cuestionarios" linksTo="test/" />
+<BreadCrumbs {tech} title="Cuestionarios" linksTo={`/${tech}/test`} />
 
 {#await loadModule(tech)}
   <span class="loading loading-spinner loading-md m-5"></span>
@@ -61,7 +62,7 @@
       <div class="flex justify-end gap-2">
         <div>
           <a
-            href="test/{selectedQuestionsAsText}?{urlParams}"
+            href={resolve(`/${tech}/test/${selectedQuestionsAsText}?${urlParams}`)}
             class="btn btn-primary"
             class:btn-disabled={selectedQuestionsAsText.length == 0}
           >
@@ -140,7 +141,7 @@
             </tr>
           </thead>
           <tbody>
-            {#each module.questions ?? [] as question, id}
+            {#each module.questions ?? [] as question, id (id)}
               <tr>
                 <td class="badge badge-secondary badge-outline mt-4">#{id + 1}</td>
                 <td><p class="select-none">{formatQuestionPreview(question.content.text)}</p></td>
@@ -227,7 +228,12 @@
           </label>
         </div>
         <div class="form-control w-80 mt-5">
-          <a href="test/random/{selectedNumber}?{urlParams}" class="btn btn-primary">Empezar</a>
+          <a
+            href={resolve(`/${tech}/test/random/${selectedNumber}?${urlParams}`)}
+            class="btn btn-primary"
+          >
+            Empezar
+          </a>
         </div>
       </div>
     </Tab>

@@ -47,6 +47,10 @@
     "vitest": "^5.1.2"
   },
   "type": "module",
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  },
   "dependencies": {
     "@rollup/plugin-dynamic-import-vars": "^2.1.2",
     "gh-pages": "^6.1.1",

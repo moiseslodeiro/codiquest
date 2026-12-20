@@ -1,15 +1,15 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import { base } from '$lib/services/paths.js';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
+  import { resolve } from '$app/paths';
 </script>
 
 <Page>
   <p>
     Aunque ya se explicó en el apartado de <a
-      href="{base}/components/componentes-message"
+      href={resolve('/components/componentes-message')}
       class="link link-primary internal"
     >
       componentes

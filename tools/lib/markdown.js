@@ -89,7 +89,7 @@ export function parseTestBlock(content, index) {
   return `
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Choose from '$lib/templates/Choose.svelte';
+  import Choose from '#lib/templates/Choose.svelte';
   const resources = ${JSON.stringify(resources, null, 2)};
   const quiz_${index} = {
     checkboxes: true,

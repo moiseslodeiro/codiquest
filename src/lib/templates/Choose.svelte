@@ -1,21 +1,21 @@
 <script>
-  import Tab from '$lib/components/Tab.svelte';
-  import IconList from '$lib/components/IconList.svelte';
-  import ChooseOption from '$lib/components/ChooseOption.svelte';
-  import Alert from '$lib/components/Alert.svelte';
+  import Tab from '#lib/components/Tab.svelte';
+  import IconList from '#lib/components/IconList.svelte';
+  import ChooseOption from '#lib/components/ChooseOption.svelte';
+  import Alert from '#lib/components/Alert.svelte';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import { sanitize } from '$lib/services/sanitize.js';
-  import CheckButton from '$lib/components/CheckButton.svelte';
-  import NextLevelButton from '$lib/components/NextLevelButton.svelte';
+  import { sanitize } from '#lib/services/sanitize.js';
+  import CheckButton from '#lib/components/CheckButton.svelte';
+  import NextLevelButton from '#lib/components/NextLevelButton.svelte';
   import { createEventDispatcher } from 'svelte';
-  import PrevLevelButton from '$lib/components/PrevLevelButton.svelte';
+  import PrevLevelButton from '#lib/components/PrevLevelButton.svelte';
   import {
     applyAnswerSelection,
     countCheckedAnswers,
     isChooseAnswerSolved,
     prepareChooseAnswers
-  } from '$lib/domain/quiz.js';
+  } from '#lib/domain/quiz.js';
 
   export let resources = [];
   export let text = '';
@@ -105,7 +105,7 @@
     </p>
 
     <div class="form-control">
-      {#each answers as answer}
+      {#each answers as answer, answerIndex (answerIndex)}
         <div
           class="mb-1 border-green-300 rounded"
           class:border-2={page.url.searchParams.get('ac') == 'true' &&
@@ -134,7 +134,7 @@
         <hr class="my-3" />
 
         <div class="form-control">
-          {#each answers as button}
+          {#each answers as button, buttonIndex (buttonIndex)}
             <ChooseOption
               {questionType}
               isCheckBox={checkboxes}

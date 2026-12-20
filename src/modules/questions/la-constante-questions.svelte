@@ -1,16 +1,16 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Message from '$lib/components/Message.svelte';
-  import ModalImage from '$lib/components/ModalImage.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import { base } from '$lib/services/paths.js';
+  import Message from '#lib/components/Message.svelte';
+  import ModalImage from '#lib/components/ModalImage.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
+  import { resolve } from '$app/paths';
 </script>
 
 <Page>
   <p>
     Cuando creábamos un módulo de <a
-      href="{base}/modules/crear-un-nuevo-modulo"
+      href={resolve('/modules/crear-un-nuevo-modulo')}
       class="link link-primary internal"
     >
       forma manual
@@ -51,9 +51,11 @@ export const questions = []; // &lt;-- Hemos añadido esta constante
   <ul>
     <li>
       <code>type</code>: Indica el tipo de pregunta. Actualmente, puede ser de tipo
-      <a href="{base}/components/template-choose" class="link link-primary internal">Choose</a>
+      <a href={resolve('/components/template-choose')} class="link link-primary internal">Choose</a>
       o
-      <a href="{base}/components/template-fillcode" class="link link-primary internal">FillCode</a>.
+      <a href={resolve('/components/template-fillcode')} class="link link-primary internal">
+        FillCode
+      </a>.
     </li>
     <li>
       <code>content</code>: El contenido de la pregunta, representado por los atributos de cada tipo
@@ -81,8 +83,8 @@ export const questions = []; // &lt;-- Hemos añadido esta constante
   </p>
   <!-- prettier-ignore -->
   <File icon="js" name="dummy.js" route="src,modules" codeLang="js">
-import Choose from '$lib/templates/Choose.svelte'; // No te olvides de importar esto.
-import FillCode from '$lib/templates/FillCode.svelte'; // Y esto.
+import Choose from '#lib/templates/Choose.svelte'; // No te olvides de importar esto.
+import FillCode from '#lib/templates/FillCode.svelte'; // Y esto.
 
 export const moduleInfo = &#123;
   title: 'Instalando Codiquest',

@@ -154,7 +154,7 @@ Ejemplo:
 
 ```File icon="svelte" route="src,modules,dummy" name="demo.svelte" codeLang="html"
 <script>
-  import Page from '$lib/templates/Page.svelte';
+  import Page from '#lib/templates/Page.svelte';
 </script>
 <Page>
   <p>Esta página no se mostraría en el índice de niveles pero es accesible 🫥</p>

@@ -1,10 +1,10 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import { base } from '$lib/services/paths.js';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
+  import { resolve } from '$app/paths';
 </script>
 
 <Page>
@@ -117,7 +117,7 @@ export const levels = [
     </li>
     <li>
       <strong>Module</strong>: Para contenidos que, a su vez, tengan más subniveles. Por ejemplo, el
-      contenido de &quot;<a href="{base}/modules" class="link link-primary internal">
+      contenido de &quot;<a href={resolve('/modules')} class="link link-primary internal">
         módulos
       </a>&quot; es, en sí, un minicurso sobre cómo crear módulos manualmente. En este caso,
       prefiero crearlo aparte y enlazarlo por otra vía, como, por ejemplo, dentro del módulo

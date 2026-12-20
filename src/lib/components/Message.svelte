@@ -1,5 +1,5 @@
 <script>
-  import { base } from '$lib/services/paths.js';
+  import { base } from '#lib/services/paths.js';
 
   export let type = '';
   export let message = undefined;

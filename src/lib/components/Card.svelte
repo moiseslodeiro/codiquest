@@ -1,5 +1,6 @@
 <script>
-  import { base } from '$lib/services/paths.js';
+  import { base } from '#lib/services/paths.js';
+  import { resolve } from '$app/paths';
   import { onMount } from 'svelte';
 
   export let image = 'codibg.webp';
@@ -35,15 +36,15 @@
   </figure>
   <div class="card-body px-0 py-2">
     <h2 class="card-title">
-      <a class="underline decoration-1 {color} underline-offset-8" href="{base}/{linksTo}">
+      <a class="underline decoration-1 {color} underline-offset-8" href={resolve(linksTo)}>
         {title}
       </a>
       {#if isNew}<div class="badge badge-secondary">Nuevo</div>{/if}
     </h2>
-    <p><a href="{base}/{linksTo}"><slot /></a></p>
+    <p><a href={resolve(linksTo)}><slot /></a></p>
     {#if tags.length > 0}
       <div class="card-actions justify-end">
-        {#each tags as tag}
+        {#each tags as tag (tag)}
           <div class="badge badge-outline">{tag}</div>
         {/each}
       </div>

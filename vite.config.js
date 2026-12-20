@@ -111,7 +111,6 @@ export default defineConfig(async () => {
     plugins: [
       sveltekit({
         adapter: adapter({ strict: false }),
-        alias: { $lib: 'src/lib' },
         prerender: { entries },
         preprocess: vitePreprocess()
       })

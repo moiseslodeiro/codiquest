@@ -15,8 +15,8 @@ La primera forma es usar el bloque `Code`, indicando el lenguaje que queramos re
 
 ```js
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
 </script>
 
 <Page>
@@ -87,8 +87,8 @@ La primera opción es limpia en cuanto a formato, pero, como habíamos comentado
 
 ```js
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
 </script>
 
 <Page>
@@ -110,8 +110,8 @@ if (suma(1, 2) < 4) {
 
 ```js
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
 
   const codeBlock = `function suma(a, b) {
   return a + b;
@@ -627,8 +627,8 @@ Si quieres incluir un mensaje de alerta en tu sección del módulo, puedes hacer
 
 ```js
 <script>
-  import Alert from '$lib/components/Alert.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Alert from '#lib/components/Alert.svelte';
+  import Page from '#lib/templates/Page.svelte';
 </script>
 
 <Page>
@@ -670,8 +670,8 @@ Este bloque simula un archivo dentro de un editor de código. Se puede personali
 
 ```js
 <script>
-import File from '$lib/components/File.svelte';
-import Page from '$lib/templates/Page.svelte';
+import File from '#lib/components/File.svelte';
+import Page from '#lib/templates/Page.svelte';
 const codeBlock = `export let moduleInfo = {
   title: 'Instalando Codiquest',
   shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
@@ -740,8 +740,8 @@ Toma como ejemplo este fichero svelte:
 
 ```File icon="svelte" route="src,modules,foo" name="test.svelte" codeLang="javascript"
 <script>
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
 </script>
 
 <Page>
@@ -820,10 +820,10 @@ El componente `Browser` es meramente decorativo. Sirve para encajar contenido (s
 
 ```File icon="svelte" route="src,modules,foo" name="test.svelte" codeLang="js"
 <script>
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import Code from '$lib/components/Code.svelte';
-  import Browser from '$lib/components/Browser.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Browser from '#lib/components/Browser.svelte';
 </script>
 
 <Page>
@@ -855,8 +855,8 @@ El componente `ModalImage` sirve para mostrar una imagen que, al hacer clic sobr
 
 ```File icon="svelte" route="src,modules,dummy,basic" name="helloworld.svelte" codeLang="html"
 <script>
-  import ModalImage from '$lib/components/ModalImage.svelte';
-  import Page from '$lib/templates/Page.svelte';
+  import ModalImage from '#lib/components/ModalImage.svelte';
+  import Page from '#lib/templates/Page.svelte';
 </script>
 <Page>
   <p>Aquí vemos cómo quedaría Codiquest recién instalado 🤭</p>
@@ -918,7 +918,7 @@ Vamos a cambiar el contenido del fichero helloworld.svelte para hacerlo visualme
 
 ```File icon="svelte" route="src,modules,dummy,basic" name="helloworld.svelte" codeLang="html"
 <script>
-  import Page from '$lib/templates/Page.svelte';
+  import Page from '#lib/templates/Page.svelte';
 </script>
 <Page>
   <p class="mt-4">Hola mundo 🌍</p>
@@ -935,7 +935,7 @@ Dentro de la plantilla `Page`, es posible añadir una pestaña que incluya un li
 
 ```File icon="svelte" route="src,modules,dummy,basic" name="helloworld.svelte" codeLang="html"
 <script>
-  import Page from '$lib/templates/Page.svelte';
+  import Page from '#lib/templates/Page.svelte';
   export const resources = [
     {
       url: 'https://es.wikipedia.org/wiki/Hola_mundo',
@@ -959,7 +959,7 @@ Es lo que conocemos como un `test` o `cuestionario`. Es una plantilla que hace u
 
 ```File icon="svelte" name="fill.svelte" codeLang="javascript"
 <script>
-  import FillCode from '$lib/templates/FillCode.svelte';
+  import FillCode from '#lib/templates/FillCode.svelte';
 
   let title = 'Creando una instancia en GCP';
   let text = 'A continuación vamos a poner a prueba los conocimientos del curso de terraform. ¿Serás capaz de completar bien el código para crear una instancia de tipo e2 que esté en la network default?';
@@ -1014,7 +1014,7 @@ La plantilla `Choose` ha sido diseñada para crear preguntas de opción simple o
 
 ```js
 <script>
-  import Choose from '$lib/templates/Choose.svelte';
+  import Choose from '#lib/templates/Choose.svelte';
 
   const chooseConfig = {
     checkboxes: true,
@@ -1055,7 +1055,7 @@ Además de crear preguntas de una sola respuesta, la plantilla `Choose` se puede
 
 ```js
 <script>
-  import Choose from '$lib/templates/Choose.svelte';
+  import Choose from '#lib/templates/Choose.svelte';
 
   const multipleChoose = {
     checkboxes: true,

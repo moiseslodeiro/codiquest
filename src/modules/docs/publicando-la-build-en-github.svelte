@@ -1,9 +1,9 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import { base } from '$lib/services/paths.js';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import { resolve } from '$app/paths';
   const resources = [
     {
       title: 'Primeros pasos en Git',
@@ -40,7 +40,7 @@
   <h2>Build y preview</h2>
   <p>
     ¿Recuerdas cuando en el módulo de <a
-      href="{base}/docs/instalacion-en-local"
+      href={resolve('/docs/instalacion-en-local')}
       class="link link-primary internal"
     >
       instalación local

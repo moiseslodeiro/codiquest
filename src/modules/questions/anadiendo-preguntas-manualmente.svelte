@@ -1,8 +1,8 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
 </script>
 
 <Page>
@@ -30,8 +30,8 @@
   <p>De forma que nuestro módulo <strong>dummy.js</strong> quedaría así:</p>
   <!-- prettier-ignore -->
   <File icon="js" name="dummy.js" route="src,modules" codeLang="js">
-import Choose from '$lib/templates/Choose.svelte';
-import FillCode from '$lib/templates/FillCode.svelte';
+import Choose from '#lib/templates/Choose.svelte';
+import FillCode from '#lib/templates/FillCode.svelte';
 
 export const moduleInfo = &#123;
   title: 'Instalando Codiquest',

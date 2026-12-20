@@ -1,6 +1,6 @@
 <script>
   import { createEventDispatcher } from 'svelte';
-  import { sanitize } from '$lib/services/sanitize.js';
+  import { sanitize } from '#lib/services/sanitize.js';
 
   export let text = '';
   export let order = 0;

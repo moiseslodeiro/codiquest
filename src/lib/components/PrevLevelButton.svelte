@@ -1,8 +1,10 @@
 <script>
   import { page } from '$app/state';
-  import Alert from '$lib/components/Alert.svelte';
-  import { resolveLevelIndex, resolvePreviousLevelHref } from '$lib/domain/navigation.js';
-  import { loadModule } from '$lib/services/modules.js';
+  import Alert from '#lib/components/Alert.svelte';
+  import { resolveLevelIndex, resolvePreviousLevelHref } from '#lib/domain/navigation.js';
+  import { resolve } from '$app/paths';
+  import { toRoutePath } from '#lib/services/paths.js';
+  import { loadModule } from '#lib/services/modules.js';
 
   export let message = 'Nivel anterior';
   export let inTestMode = false;
@@ -21,7 +23,10 @@
 
     {#if levelIndex > 1}
       {@const prevLevel = resolvePreviousLevelHref(module.levels, levelIndex, path)}
-      <a class="rounded btn btn-outline btn-primary w-full no-animation" href={prevLevel}>
+      <a
+        class="rounded btn btn-outline btn-primary w-full no-animation"
+        href={resolve(toRoutePath(prevLevel, page.url))}
+      >
         {message}
       </a>
     {/if}

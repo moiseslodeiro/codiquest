@@ -1,16 +1,16 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
-  import Browser from '$lib/components/Browser.svelte';
-  import { base } from '$lib/services/paths.js';
+  import Code from '#lib/components/Code.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
+  import Browser from '#lib/components/Browser.svelte';
+  import { resolve } from '$app/paths';
 </script>
 
 <Page>
   <p>
     En la introducción a los <a
-      href="{base}/componentes/componentes-code"
+      href={resolve('/componentes/componentes-code')}
       class="link link-primary internal"
     >
       componentes
@@ -54,7 +54,7 @@ for(let i = 0; i &lt; 10; i++) &#123;
     quieras mostrar entre tres comillas de acento grave (también conocidas como comillas invertidas
     o, en inglés, <em>backticks</em>), seguido del lenguaje que se quiera mostrar (revisa el
     apartado
-    <a href="{base}/components/componentes-code" class="link link-primary internal">
+    <a href={resolve('/components/componentes-code')} class="link link-primary internal">
       Componentes - Code
     </a> para saber cómo agregar más lenguajes al resaltado de sintaxis).
   </p>

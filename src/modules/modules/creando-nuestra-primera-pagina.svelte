@@ -1,10 +1,10 @@
 <!-- File created automatically by Codiquest Converter, do not modify because changes may be lost -->
 <script>
-  import Code from '$lib/components/Code.svelte';
-  import Message from '$lib/components/Message.svelte';
-  import ModalImage from '$lib/components/ModalImage.svelte';
-  import Page from '$lib/templates/Page.svelte';
-  import File from '$lib/components/File.svelte';
+  import Code from '#lib/components/Code.svelte';
+  import Message from '#lib/components/Message.svelte';
+  import ModalImage from '#lib/components/ModalImage.svelte';
+  import Page from '#lib/templates/Page.svelte';
+  import File from '#lib/components/File.svelte';
 </script>
 
 <Page>
@@ -124,7 +124,7 @@ export const levels = [
   <!-- prettier-ignore -->
   <File icon="svelte" route="src,modules,dummy" name="demo.svelte" codeLang="html">
 &lt;script&gt;
-  import Page from '$lib/templates/Page.svelte';
+  import Page from '#lib/templates/Page.svelte';
 &lt;/script&gt;
 &lt;Page&gt;
   &lt;p&gt;Esta página no se mostraría en el índice de niveles pero es accesible 🫥&lt;/p&gt;

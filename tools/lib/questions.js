@@ -63,8 +63,8 @@ export function parseQuestionFile(fileContent) {
 
 export function renderQuestionsModule(questions) {
   return `// | •⩊• | < codiquest importer!
-import Choose from '$lib/templates/Choose.svelte';
-import FillCode from '$lib/templates/FillCode.svelte';
+import Choose from '#lib/templates/Choose.svelte';
+import FillCode from '#lib/templates/FillCode.svelte';
 
 export const moduleInfo = '${
     questions[0].info

@@ -1,12 +1,12 @@
 <script>
   import { onMount, createEventDispatcher } from 'svelte';
-  import { sanitize } from '$lib/services/sanitize.js';
+  import { sanitize } from '#lib/services/sanitize.js';
 
-  import NextLevelButton from '$lib/components/NextLevelButton.svelte';
-  import Alert from '$lib/components/Alert.svelte';
+  import NextLevelButton from '#lib/components/NextLevelButton.svelte';
+  import Alert from '#lib/components/Alert.svelte';
 
-  import '$lib/third/prism/prism.css';
-  import '$lib/third/prism/prism.js';
+  import '#lib/third/prism/prism.css';
+  import '#lib/third/prism/prism.js';
 
   export let showLines = true;
   export let codeLang = 'hcl';
@@ -129,13 +129,13 @@
 </script>
 
 <div translate="no" class="mockup-code overflow-x-auto">
-  {#each gaps as line, lineNumber}
+  {#each gaps as line, lineNumber (lineNumber)}
     <!-- Do not indent "if" conditional line on this block -->
     <pre class="md:text-sm" data-prefix={showLines ? lineNumber + 1 : ''}>
 {#if line.length == 1}
         {@html sanitize(line[0])}
       {:else}
-        {#each line as gapLine}
+        {#each line as gapLine, gapLineIndex (gapLineIndex)}
           {#if gapLine.type}
             <span class="input input-bordered rounded input-xs min-w-1 min-h-1"
               >{gapValues[gapLine.value] || ''}</span
@@ -159,7 +159,7 @@
 
 <div class="flow-root mt-2 overflow-x-hidden">
   <div class="float-left flex-wrap flex gap-2 sm:w-full sm:w-auto md:w-2/3">
-    {#each showButtons as button, index}
+    {#each showButtons as button, index (index)}
       <button
         class="btn no-animation w-1/4"
         disabled={buttonsLocked || buttonArray.includes(index)}

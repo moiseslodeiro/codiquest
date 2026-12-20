@@ -1,5 +1,5 @@
 <script>
-  import { base } from '$lib/services/paths.js';
+  import { base } from '#lib/services/paths.js';
 
   export let list = [];
 
@@ -27,7 +27,7 @@
 </script>
 
 <ul class="max-w list-decimal list-inside">
-  {#each list as item}
+  {#each list as item, index (index)}
     <li>
       <a href={item.url} target="_blank">
         <button class="btn btn-sm btn-link no-animation">
