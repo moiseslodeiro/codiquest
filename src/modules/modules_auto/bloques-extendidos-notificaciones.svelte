@@ -16,20 +16,46 @@
     de un bloque HTML, sino que lo pondremos directamente con Markdown.
   </p>
   <p>Toma como ejemplo este fichero Markdown:</p>
+  <!-- prettier-ignore -->
   <File icon="markdown" route="src,foo" name="test.md" codeLang="markdown">
-    ¡Ahora veremos cómo funcionan estos mensajes! &gt; [!TIP] &gt; Este es un mensaje de tipo TIP
-    &gt; [!NOTE] &gt; Este es un mensaje de tipo NOTE &gt; [!IMPORTANT] &gt; Este es un mensaje de
-    tipo IMPORTANT &gt; [!WARNING] &gt; Este es un mensaje de tipo WARNING &gt; [!CAUTION] &gt; Este
-    es un mensaje de tipo CAUTION
-  </File>
+¡Ahora veremos cómo funcionan estos mensajes!
+
+&gt; [!TIP]
+&gt; Este es un mensaje de tipo TIP
+
+&gt; [!NOTE]
+&gt; Este es un mensaje de tipo NOTE
+
+&gt; [!IMPORTANT]
+&gt; Este es un mensaje de tipo IMPORTANT
+
+&gt; [!WARNING]
+&gt; Este es un mensaje de tipo WARNING
+
+&gt; [!CAUTION]
+&gt; Este es un mensaje de tipo CAUTION
+</File>
   <p>El resultado, al ser procesado, sería:</p>
   <hr />
+  <!-- prettier-ignore -->
   <Code codeLang="Browser">
-    ¡Ahora veremos cómo funcionan estos mensajes! &gt; [!TIP] &gt; Este es un mensaje de tipo TIP
-    &gt; [!NOTE] &gt; Este es un mensaje de tipo NOTE &gt; [!IMPORTANT] &gt; Este es un mensaje de
-    tipo IMPORTANT &gt; [!WARNING] &gt; Este es un mensaje de tipo WARNING &gt; [!CAUTION] &gt; Este
-    es un mensaje de tipo CAUTION
-  </Code>
+¡Ahora veremos cómo funcionan estos mensajes!
+
+&gt; [!TIP]
+&gt; Este es un mensaje de tipo TIP
+
+&gt; [!NOTE]
+&gt; Este es un mensaje de tipo NOTE
+
+&gt; [!IMPORTANT]
+&gt; Este es un mensaje de tipo IMPORTANT
+
+&gt; [!WARNING]
+&gt; Este es un mensaje de tipo WARNING
+
+&gt; [!CAUTION]
+&gt; Este es un mensaje de tipo CAUTION
+</Code>
   <hr />
   <p>
     Cabe destacar que estos componentes, tal y como se mencionó, son compatibles con el Markdown de

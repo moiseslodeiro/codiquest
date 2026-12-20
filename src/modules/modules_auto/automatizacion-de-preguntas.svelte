@@ -20,22 +20,54 @@
     para, primero, explicar la estructura de las preguntas y, después, ver cómo hacer uso de la
     herramienta de conversión automática.
   </p>
+  <!-- prettier-ignore -->
   <File icon="markdown" route="src,raw" name="demo.md" codeLang="markdown">
-    --- # Demo test --- ¿De qué color es el caballo blanco de Santiago? [] Estilo unicornio con
-    mechas rosas [] Negro [x] Blanco --- ¿A qué se debe la lluvia? [x] A la condensación [x] A la
-    presión atmosférica [x] A la humedad atmosférica [] Nadie sabe por qué llueve --- Este es el
-    texto de descripción ```hcl resource "google_compute_instance" "codivm" &#123; name = "codivm"
-    machine_type = "$e2$-micro" zone = var.zone tags = ["demo", "codi"] boot_disk &#123;
-    initialize_params &#123; image = "debian-cloud/$debian-12$" &#125; &#125; network_interface
-    &#123; network = "$default$" access_config &#123;&#125; &#125; &#125; ```
-  </File>
+---
+# Demo test
+---
+¿De qué color es el caballo blanco de Santiago?
+[] Estilo unicornio con mechas rosas
+[] Negro
+[x] Blanco
+---
+¿A qué se debe la lluvia?
+[x] A la condensación
+[x] A la presión atmosférica
+[x] A la humedad atmosférica
+[] Nadie sabe por qué llueve
+---
+Este es el texto de descripción
+
+```hcl
+resource "google_compute_instance" "codivm" &#123;
+  name         = "codivm"
+  machine_type = "$e2$-micro"
+  zone         = var.zone
+  tags         = ["demo", "codi"]
+
+  boot_disk &#123;
+    initialize_params &#123;
+      image = "debian-cloud/$debian-12$"
+    &#125;
+  &#125;
+
+  network_interface &#123;
+    network = "$default$"
+    access_config &#123;&#125;
+  &#125;
+&#125;
+```
+</File>
   <h2>Bloques generales</h2>
   <p>
     Como puedes ver, el fichero se inicia con dos separaciones (que, normalmente, se traducirían
     como elementos <code>&lt;hr&gt;</code> en HTML) haciendo uso de <code>---</code>. Dentro de esta
     separación, tenemos el título:
   </p>
-  <File icon="markdown" route="src,raw" name="demo.md" codeLang="markdown">---</File>
+  <!-- prettier-ignore -->
+  <File icon="markdown" route="src,raw" name="demo.md" codeLang="markdown">
+---
+</File>
 </Page>
 
 <style>

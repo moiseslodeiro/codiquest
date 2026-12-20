@@ -46,30 +46,112 @@
       Crea una carpeta <code>.github/workflows</code> y añade el siguiente <em>workflow</em> a tu repositorio:
     </li>
   </ul>
+  <!-- prettier-ignore -->
   <File icon="html" route=".github,workflows" name="workflow.yaml" codeLang="yaml">
-    name: Publish Module Files, Questions and Publish on: push: branches: - main paths: -
-    'src/raw/**' workflow_dispatch: inputs: debug: description: 'Enable debug mode' type: choice
-    options: - 'true' - 'false' required: false default: 'false' delete_docs: description: 'Delete
-    docs module' type: choice options: - 'true' - 'false' required: false default: 'true'
-    permissions: contents: write jobs: build_and_deploy: runs-on: ubuntu-latest steps: - name:
-    Checkout self repo uses: actions/checkout@v4 - name: Checkout Codiquest uses:
-    actions/checkout@v4 with: repository: 'moiseslodeiro/codiquest' path: 'codiquest' ref: 'main' -
-    name: Installing node uses: actions/setup-node@v4 with: node-version: '22' - name: List local
-    resources if: $&#123;&#123; github.event.inputs.debug == 'true' &#125;&#125; run: | ls -lR src
-    ls -lR static - name: Copy resources to Codiquest run: | cp -r src/* codiquest/src/ cp -r
-    static/* codiquest/static/ - name: Check resources on Codiquest if: $&#123;&#123;
-    github.event.inputs.debug == 'true' &#125;&#125; run: | ls -lR codiquest/src/raw/ ls -lR
-    codiquest/static - name: Installing dependencies run: npm install working-directory:
-    './codiquest' - name: Parsing modules run: pnpm run module:all working-directory: './codiquest'
-    env: PUBLIC: 'true' - name: Parsing tests run: pnpm run convert:all working-directory:
-    './codiquest' - name: Check modules before build if: $&#123;&#123; github.event.inputs.debug ==
-    'true' &#125;&#125; run: | ls -lR ./codiquest/src/modules - name: Clean docs module if:
-    $&#123;&#123; github.event.inputs.delete_docs == 'true' &#125;&#125; run: | pnpm run clean:doc
-    rm -rf src/modules/docs.js working-directory: './codiquest' - name: Create build folder run:
-    pnpm run build working-directory: './codiquest' - name: Deploy to gh-pages branch uses:
-    peaceiris/actions-gh-pages@v4 with: github_token: $&#123;&#123; secrets.GITHUB_TOKEN
-    &#125;&#125; publish_dir: ./codiquest/build publish_branch: gh-pages force_orphan: true
-  </File>
+name: Publish Module Files, Questions and Publish
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/raw/**'
+  workflow_dispatch:
+    inputs:
+      debug:
+        description: 'Enable debug mode'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+        required: false
+        default: 'false'
+      delete_docs:
+        description: 'Delete docs module'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout self repo
+        uses: actions/checkout@v4
+
+      - name: Checkout Codiquest
+        uses: actions/checkout@v4
+        with:
+          repository: 'moiseslodeiro/codiquest'
+          path: 'codiquest'
+          ref: 'main'
+
+      - name: Installing node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: List local resources
+        if: $&#123;&#123; github.event.inputs.debug == 'true' &#125;&#125;
+        run: |
+          ls -lR src
+          ls -lR static
+
+      - name: Copy resources to Codiquest
+        run: |
+          cp -r src/* codiquest/src/
+          cp -r static/* codiquest/static/
+
+      - name: Check resources on Codiquest
+        if: $&#123;&#123; github.event.inputs.debug == 'true' &#125;&#125;
+        run: |
+          ls -lR codiquest/src/raw/
+          ls -lR codiquest/static
+
+      - name: Installing dependencies
+        run: npm install
+        working-directory: './codiquest'
+
+      - name: Parsing modules
+        run: pnpm run module:all
+        working-directory: './codiquest'
+        env:
+          PUBLIC: 'true'
+
+      - name: Parsing tests
+        run: pnpm run convert:all
+        working-directory: './codiquest'
+
+      - name: Check modules before build
+        if: $&#123;&#123; github.event.inputs.debug == 'true' &#125;&#125;
+        run: |
+          ls -lR ./codiquest/src/modules
+
+      - name: Clean docs module
+        if: $&#123;&#123; github.event.inputs.delete_docs == 'true' &#125;&#125;
+        run: |
+          pnpm run clean:doc
+          rm -rf src/modules/docs.js
+        working-directory: './codiquest'
+
+      - name: Create build folder
+        run: pnpm run build
+        working-directory: './codiquest'
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: $&#123;&#123; secrets.GITHUB_TOKEN &#125;&#125;
+          publish_dir: ./codiquest/build
+          publish_branch: gh-pages
+          force_orphan: true
+</File>
   <h3>Opción B - La fácil</h3>
   <p>
     Hay un repositorio creado a modo de demo para este mismo propósito. Sólo debes clonarlo y

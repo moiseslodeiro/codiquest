@@ -20,13 +20,31 @@
     con ese contenido. Con las etiquetas, la búsqueda encuentra el contenido por palabras clave además
     de por título y nombre de módulo. Así cuesta menos llegar a una página concreta. 🤗
   </p>
+  <!-- prettier-ignore -->
   <File icon="js" route="src,modules" name="dummy.js" codeLang="js">
-    export const moduleInfo = &#123; title: 'Instalando Codiquest', shortDescription: 'Este es mi
-    módulo de ejemplo, de momento un poco vacío, ¿no?', public: true, linksTo: 'dummy' &#125;;
-    export const levels = [ &#123; page: 'index' &#125;, &#123; page: 'basic/helloworld', title:
-    'Bienvenid@s' &#125;, &#123; title: 'Enlace al módulo chuchu', module: 'chuchu', labels: [
-    'etiquetaA', 'etiquetaB' ] &#125; ];
-  </File>
+export const moduleInfo = &#123;
+  title: 'Instalando Codiquest',
+  shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
+  public: true,
+  linksTo: 'dummy'
+&#125;;
+
+export const levels = [
+  &#123; page: 'index' &#125;,
+  &#123;
+    page: 'basic/helloworld',
+    title: 'Bienvenid@s'
+  &#125;,
+  &#123;
+    title: 'Enlace al módulo chuchu',
+    module: 'chuchu',
+    labels: [
+      'etiquetaA',
+      'etiquetaB'
+    ]
+  &#125;
+];
+</File>
   <p>
     De esta forma, además de poder encontrar la página por palabras sueltas como &quot;enlace&quot;,
     &quot;módulo&quot; o &quot;chuchu&quot;, también podremos localizarla mediante las etiquetas

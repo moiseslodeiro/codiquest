@@ -23,15 +23,26 @@
     <code>Page</code> en Codiquest.
   </p>
   <p>Dicho de otra manera, si tenemos un fichero Markdown con un contenido similar a este:</p>
+  <!-- prettier-ignore -->
   <File icon="markdown" route="src,foo" name="test.md" codeLang="markdown">
-    ¡Y ahora vamos a imprimir los números del 0 al 9 haciendo uso de javascript vanilla! ```js
-    for(let i = 0; i &lt; 10; i++) &#123; console.log(i); ) ```
-  </File>
+¡Y ahora vamos a imprimir los números del 0 al 9 haciendo uso de javascript vanilla!
+
+```js
+for(let i = 0; i &lt; 10; i++) &#123;
+  console.log(i);
+)
+```
+</File>
   <p>El resultado sería:</p>
   <hr />
   <Browser
     ><p>¡Y ahora vamos a imprimir los números del 0 al 9 haciendo uso de javascript vanilla!</p>
-    <Code codeLang="js">for(let i = 0; i &lt; 10; i++) &#123; console.log(i); )</Code></Browser
+    <!-- prettier-ignore -->
+    <Code codeLang="js">
+for(let i = 0; i &lt; 10; i++) &#123;
+  console.log(i);
+)
+</Code></Browser
   >
   <hr />
   <p>

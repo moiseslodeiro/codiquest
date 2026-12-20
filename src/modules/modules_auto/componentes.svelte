@@ -9,5 +9,8 @@
     En este bloque trataremos los temas A, B y C. No aparecen directamente en el título pero se
     puede usar el buscador para buscar por las labels A, B o C
   </p>
-  <Code codeLang=""></Code>
+  <!-- prettier-ignore -->
+  <Code codeLang="">
+
+</Code>
 </Page>

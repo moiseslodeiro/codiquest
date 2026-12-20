@@ -18,7 +18,10 @@
     o <strong>Resources</strong> que únicamente debe contener un
     <strong>listado de enlaces</strong>, tal y como se muestra a continuación.
   </p>
-  <File icon="markdown" route="src,raw,demo" name="test.md" codeLang="markdown"></File>
+  <!-- prettier-ignore -->
+  <File icon="markdown" route="src,raw,demo" name="test.md" codeLang="markdown">
+
+</File>
 </Page>
 
 <style>

@@ -21,7 +21,10 @@
     La herramienta en sí está alojada en <code>/tools/module.js</code> y se puede ejecutar de la siguiente
     manera:
   </p>
-  <Code codeLang="shell">node tools/module.js &lt;/ruta/entrada.md&gt; [nombre] [público]</Code>
+  <!-- prettier-ignore -->
+  <Code codeLang="shell">
+node tools/module.js &lt;/ruta/entrada.md&gt; [nombre] [público]
+</Code>
   <blockquote>
     <Message type="TIP"
       >Aunque no es necesario, sí es recomendable establecer los ficheros markdown en la carpeta
@@ -73,31 +76,49 @@
       >.
     </li>
   </ol>
+  <!-- prettier-ignore -->
   <File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown">
-    # Componentes Codiquest se planteó, en sus inicios, como una herramienta para enseñar
-    programación de forma dinámica y divertida. El primer módulo que se creó fue el de `Code`
-    (código), para poder ilustrar ejemplos en cualquier lenguaje. Vamos a ir paso a paso por los que
-    están disponibles actualmente, con ejemplos breves. # Componentes - Code Para hacer uso del
-    elemento `Code`, podemos importarlo directamente desde la carpeta de componentes y hacer uso del
-    componente de diferentes maneras, tal y como podemos ver a continuación: ## Bloque Code La
-    primera forma es usar el bloque `Code`, indicando el lenguaje que queramos resaltar y, en su
-    interior, poner el código que queramos resaltar. ```js &lt;script&gt; import Code from
-    '$lib/components/Code.svelte'; import Page from '$lib/templates/Page.svelte'; &lt;/script&gt;
-    &lt;Page&gt; &lt;p&gt; En el siguiente bloque podemos ver cómo, haciendo uso de la librería
-    Prisma, podemos pintar bloques de código (en este caso, del lenguaje javascript) &lt;/p&gt;
-    &lt;Code codeLang="js"&gt; const x = 25; let y = 2; const sum1 = x + y; // sum1 vale 27 y = 5;
-    const sum2 = x + y; // sum2 vale 32 console.log(sum1, sum2) &lt;/Code&gt; &lt;/Page&gt; ``` Si
-    ahora recargamos nuestra página, podremos ver el código que acabamos de poner 🤹. ¿Sencillo no?
-    Pues.. no tanto. ⚠️ Debido a **cómo Svelte interpreta algunos caracteres internos** de los
-    scripts, tiene sus limitaciones sobre cómo se interpretan caracteres como las llaves
-    `&#123;&#125;` o los símbolos de menor o mayor que `&lt;&gt;` (necesarios para funciones o
-    bloques HTML, entre otras), teniéndose que reemplazar por sus equivalentes en HTML. Más
-    adelante, cuando veamos cómo automatizar la creación de contenido, esto será un problema del
-    cual **no tendremos que preocuparnos**. &gt; [!IMPORTANT] &gt; Hasta la fecha, solo es necesario
-    cambiar `&#123;` por `&amp;#123;` o `&amp;lbrace;`, `&#125;` por `&amp;#125;` o `&amp;rbrace;`,
-    `&lt;` por `&amp;#60;` o `&amp;lt;` y `&gt;` por `&amp;#62;` o `&amp;gt;`. Pero si otro carácter
-    diera problemas, debería solucionarse de igual manera.
-  </File>
+# Componentes
+
+Codiquest se planteó, en sus inicios, como una herramienta para enseñar programación de forma dinámica y divertida. El primer módulo que se creó fue el de `Code` (código), para poder ilustrar ejemplos en cualquier lenguaje. Vamos a ir paso a paso por los que están disponibles actualmente, con ejemplos breves.
+
+# Componentes - Code
+
+Para hacer uso del elemento `Code`, podemos importarlo directamente desde la carpeta de componentes y hacer uso del componente de diferentes maneras, tal y como podemos ver a continuación:
+
+##  Bloque Code
+
+La primera forma es usar el bloque `Code`, indicando el lenguaje que queramos resaltar y, en su interior, poner el código que queramos resaltar.
+
+```js
+&lt;script&gt;
+  import Code from '$lib/components/Code.svelte';
+  import Page from '$lib/templates/Page.svelte';
+&lt;/script&gt;
+
+&lt;Page&gt;
+  &lt;p&gt;
+    En el siguiente bloque podemos ver cómo, haciendo uso de la librería Prisma, podemos pintar
+    bloques de código (en este caso, del lenguaje javascript)
+  &lt;/p&gt;
+  &lt;Code codeLang="js"&gt;
+    const x = 25;
+    let y = 2;
+    const sum1 = x + y; // sum1 vale 27
+    y = 5;
+    const sum2 = x + y; // sum2 vale 32
+    console.log(sum1, sum2)
+  &lt;/Code&gt;
+&lt;/Page&gt;
+```
+
+Si ahora recargamos nuestra página, podremos ver el código que acabamos de poner 🤹. ¿Sencillo no? Pues.. no tanto.
+
+⚠️ Debido a **cómo Svelte interpreta algunos caracteres internos** de los scripts, tiene sus limitaciones sobre cómo se interpretan caracteres como las llaves `&#123;&#125;` o los símbolos de menor o mayor que `&lt;&gt;` (necesarios para funciones o bloques HTML, entre otras), teniéndose que reemplazar por sus equivalentes en HTML. Más adelante, cuando veamos cómo automatizar la creación de contenido, esto será un problema del cual **no tendremos que preocuparnos**.
+
+&gt; [!IMPORTANT]
+&gt; Hasta la fecha, solo es necesario cambiar `&#123;` por `&amp;#123;` o `&amp;lbrace;`, `&#125;` por `&amp;#125;` o `&amp;rbrace;`, `&lt;` por `&amp;#60;` o `&amp;lt;` y `&gt;` por `&amp;#62;` o `&amp;gt;`. Pero si otro carácter diera problemas, debería solucionarse de igual manera.
+</File>
   <p>
     Si todo ha ido bien, deberías ver algo así en tu árbol de directorios y un nuevo módulo agregado
     a tu página de inicio en Codiquest.
@@ -118,14 +139,23 @@
     manualmente, con la salvedad de que, en este caso, tenemos un <code>import</code> dentro del
     fichero de ejemplo <code>ejemplo_auto.js</code>.
   </p>
+  <!-- prettier-ignore -->
   <Code codeLang="js">
-    export const moduleInfo = &#123; title: 'Ejemplo_auto', shortDescription: 'Welcome to my
-    ejemplo_auto module!', public: true, linksTo: 'ejemplo_auto', image: 'codibg.webp', tags:
-    ['ejemplo_auto'], isNew: true &#125;; import &#123; levels &#125; from
-    './ejemplo_auto/levels.auto.js'; // &lt;-- Aquí importamos los niveles import &#123; questions
-    &#125; from './ejemplo_auto/questions.auto.js'; // &lt;-- Aquí importamos las preguntas export
-    &#123; levels, questions &#125;;
-  </Code>
+export const moduleInfo = &#123;
+  title: 'Ejemplo_auto',
+  shortDescription: 'Welcome to my ejemplo_auto module!',
+  public: true,
+  linksTo: 'ejemplo_auto',
+  image: 'codibg.webp',
+  tags: ['ejemplo_auto'],
+  isNew: true
+&#125;;
+
+import &#123; levels &#125; from './ejemplo_auto/levels.auto.js'; // &lt;-- Aquí importamos los niveles
+import &#123; questions &#125; from './ejemplo_auto/questions.auto.js'; // &lt;-- Aquí importamos las preguntas
+
+export &#123; levels, questions &#125;;
+</Code>
   <p>
     El nombre de los ficheros, tanto de niveles como de preguntas, es <code>levels.auto.js</code> y
     <code>questions.auto.js</code>, lo que indica que es un fichero que se ha generado
@@ -166,7 +196,10 @@
       ># Componentes</code
     >).
   </p>
-  <File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown"></File>
+  <!-- prettier-ignore -->
+  <File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown">
+
+</File>
 </Page>
 
 <style>

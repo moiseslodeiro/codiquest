@@ -19,26 +19,48 @@
     que tener precaución (caution).
   </p>
   <p>Toma como ejemplo este fichero svelte:</p>
+  <!-- prettier-ignore -->
   <File icon="svelte" route="src,modules,foo" name="test.svelte" codeLang="javascript">
-    &lt;script&gt; import Message from '$lib/components/Message.svelte'; import Page from
-    '$lib/templates/Page.svelte'; &lt;/script&gt; &lt;Page&gt; &lt;p&gt;¡Ahora veremos cómo
-    funcionan estos mensajes!&lt;/p&gt; &lt;blockquote&gt; &lt;Message type="TIP"&gt;Este es un
-    mensaje de tipo TIP&lt;/Message&gt;&lt;/blockquote&gt; &lt;blockquote&gt; &lt;Message
-    type="NOTE"&gt;Este es un mensaje de tipo NOTE&lt;/Message&gt;&lt;/blockquote&gt;
-    &lt;blockquote&gt; &lt;Message type="IMPORTANT"&gt;Este es un mensaje de tipo
-    IMPORTANT&lt;/Message&gt;&lt;/blockquote&gt; &lt;blockquote&gt; &lt;Message
-    type="WARNING"&gt;Este es un mensaje de tipo WARNING&lt;/Message&gt;&lt;/blockquote&gt;
-    &lt;blockquote&gt; &lt;Message type="CAUTION"&gt;Este es un mensaje de tipo
-    CAUTION&lt;/Message&gt;&lt;/blockquote&gt; &lt;/Page&gt;
-  </File>
+&lt;script&gt;
+  import Message from '$lib/components/Message.svelte';
+  import Page from '$lib/templates/Page.svelte';
+&lt;/script&gt;
+
+&lt;Page&gt;
+  &lt;p&gt;¡Ahora veremos cómo funcionan estos mensajes!&lt;/p&gt;
+  &lt;blockquote&gt;
+  &lt;Message type="TIP"&gt;Este es un mensaje de tipo TIP&lt;/Message&gt;&lt;/blockquote&gt;
+  &lt;blockquote&gt;
+  &lt;Message type="NOTE"&gt;Este es un mensaje de tipo NOTE&lt;/Message&gt;&lt;/blockquote&gt;
+  &lt;blockquote&gt;
+  &lt;Message type="IMPORTANT"&gt;Este es un mensaje de tipo IMPORTANT&lt;/Message&gt;&lt;/blockquote&gt;
+  &lt;blockquote&gt;
+  &lt;Message type="WARNING"&gt;Este es un mensaje de tipo WARNING&lt;/Message&gt;&lt;/blockquote&gt;
+  &lt;blockquote&gt;
+  &lt;Message type="CAUTION"&gt;Este es un mensaje de tipo CAUTION&lt;/Message&gt;&lt;/blockquote&gt;
+&lt;/Page&gt;
+</File>
   <p>El resultado, al ser procesado, sería:</p>
   <hr />
+  <!-- prettier-ignore -->
   <Code codeLang="Browser">
-    ¡Ahora veremos cómo funcionan estos mensajes! &gt; [!TIP] &gt; Este es un mensaje de tipo TIP
-    &gt; [!NOTE] &gt; Este es un mensaje de tipo NOTE &gt; [!IMPORTANT] &gt; Este es un mensaje de
-    tipo IMPORTANT &gt; [!WARNING] &gt; Este es un mensaje de tipo WARNING &gt; [!CAUTION] &gt; Este
-    es un mensaje de tipo CAUTION
-  </Code>
+¡Ahora veremos cómo funcionan estos mensajes!
+
+&gt; [!TIP]
+&gt; Este es un mensaje de tipo TIP
+
+&gt; [!NOTE]
+&gt; Este es un mensaje de tipo NOTE
+
+&gt; [!IMPORTANT]
+&gt; Este es un mensaje de tipo IMPORTANT
+
+&gt; [!WARNING]
+&gt; Este es un mensaje de tipo WARNING
+
+&gt; [!CAUTION]
+&gt; Este es un mensaje de tipo CAUTION
+</Code>
   <p>
     Cabe destacar que estos componentes, tal y como se mencionó, son compatibles con el Markdown de
     GitHub y su diseño es muy similar, por lo que no habrá problemas a la hora de utilizarlos en tu
@@ -48,15 +70,17 @@
     No obstante, también podemos personalizarlo haciendo uso de sus atributos como icon, label, etc
     de la siguiente manera
   </p>
+  <!-- prettier-ignore -->
   <Code codeLang="html">
-    &lt;Message icon="quote" label="Cita" colorClass="bg-amber-100 border-amber-900 text-amber-950"
-    &gt;Un libro es un sueño que tienes en tus manos - Neil Gaiman&lt;/Message &gt;
-  </Code>
+&lt;Message icon="quote" label="Cita" colorClass="bg-amber-100 border-amber-900 text-amber-950"
+  &gt;Un libro es un sueño que tienes en tus manos - Neil Gaiman&lt;/Message
+&gt;
+</Code>
   <p>Cuyo resultado sería</p>
+  <!-- prettier-ignore -->
   <Code codeLang="Browser">
-    &lt;Message icon="quote" label="Cita" colorClass="bg-amber-100 border-amber-900
-    text-amber-950"&gt;Un libro es un sueño que tienes en tus manos - Neil Gaiman&lt;/Message&gt;
-  </Code>
+&lt;Message icon="quote" label="Cita" colorClass="bg-amber-100 border-amber-900 text-amber-950"&gt;Un libro es un sueño que tienes en tus manos - Neil Gaiman&lt;/Message&gt;
+</Code>
   <blockquote>
     <Message type="CAUTION"
       >Aunque el contenido es estático y no recibe entradas de usuarios, estás incluyendo HTML

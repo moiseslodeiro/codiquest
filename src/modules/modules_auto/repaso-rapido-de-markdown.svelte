@@ -32,19 +32,55 @@
     de Codiquest se han hecho así, partiendo de un fichero Markdown. A continuación, se muestra un
     ejemplo básico de un fichero <code>.md</code>:
   </p>
+  <!-- prettier-ignore -->
   <File icon="markdown" route="src,raw,test" name="test.md" codeLang="markdown">
-    # Título Principal Este es un archivo Markdown básico. A continuación se muestran algunos
-    ejemplos de sintaxis comunes (más adelante veremos sintaxis extendida) ## Subtítulo Aquí puedes
-    escribir párrafos normales. Markdown te permite **resaltar en negrita**, *en cursiva*, o incluso
-    ***ambos estilos a la vez***. ## # Lista - Elemento 1 - Elemento 2 - Elemento 3 ## # Lista
-    numerada 1. Primer paso 2. Segundo paso 3. Tercer paso ## # Enlace Puedes visitar
-    [Codiquest](https://www.codiquest.com) para más información. ## # Imagen ![Texto
-    alternativo](/static/img/logo.png) ![Texto
-    alternativo](/static/img/logo.png?size=...&amp;align=...) &lt;-- Este no es un estándar de
-    Markdown, pero se puede usar con total compatibilidad ## # Bloque de código ```js function
-    sum(a, b) &#123; return a + b; &#125; console.log(sum(1, 2))); ``` ## # Cita &gt; Esto es una
-    cita. &gt; Se puede extender en varias líneas. ## # Línea horizontal ---
-  </File>
+# Título Principal
+
+Este es un archivo Markdown básico. A continuación se muestran algunos ejemplos de sintaxis comunes (más adelante veremos sintaxis extendida)
+
+##  Subtítulo
+
+Aquí puedes escribir párrafos normales. Markdown te permite **resaltar en negrita**, *en cursiva*, o incluso ***ambos estilos a la vez***.
+
+## # Lista
+
+- Elemento 1
+- Elemento 2
+- Elemento 3
+
+## # Lista numerada
+
+1. Primer paso
+2. Segundo paso
+3. Tercer paso
+
+## # Enlace
+
+Puedes visitar [Codiquest](https://www.codiquest.com) para más información.
+
+## # Imagen
+
+![Texto alternativo](/static/img/logo.png)
+![Texto alternativo](/static/img/logo.png?size=...&amp;align=...) &lt;-- Este no es un estándar de Markdown, pero se puede usar con total compatibilidad
+
+## # Bloque de código
+
+```js
+function sum(a, b) &#123;
+  return a + b;
+&#125;
+console.log(sum(1, 2)));
+```
+
+## # Cita
+
+&gt; Esto es una cita.
+&gt; Se puede extender en varias líneas.
+
+## # Línea horizontal
+
+---
+</File>
   <blockquote>
     <Message type="NOTE"
       >Aunque el uso de Markdown no es obligatorio, sí que es recomendable, ya que te ahorra mucho

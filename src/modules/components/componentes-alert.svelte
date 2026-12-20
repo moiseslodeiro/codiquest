@@ -11,13 +11,20 @@
     Si quieres incluir un mensaje de alerta en tu sección del módulo, puedes hacer uso del
     componente <code>Alert</code>.
   </p>
+  <!-- prettier-ignore -->
   <Code codeLang="js">
-    &lt;script&gt; import Alert from '$lib/components/Alert.svelte'; import Page from
-    '$lib/templates/Page.svelte'; &lt;/script&gt; &lt;Page&gt; &lt;Alert type="success"
-    message="Guardado correctamente" /&gt; &lt;Alert type="error" message="Ups!" /&gt; &lt;Alert
-    type="warning" message="Algo ha ido mal..." /&gt; &lt;Alert type="info" message="Todo ha salido
-    a pedir de Milhouse" /&gt; &lt;/Page&gt;
-  </Code>
+&lt;script&gt;
+  import Alert from '$lib/components/Alert.svelte';
+  import Page from '$lib/templates/Page.svelte';
+&lt;/script&gt;
+
+&lt;Page&gt;
+  &lt;Alert type="success" message="Guardado correctamente" /&gt;
+  &lt;Alert type="error" message="Ups!" /&gt;
+  &lt;Alert type="warning" message="Algo ha ido mal..." /&gt;
+  &lt;Alert type="info" message="Todo ha salido a pedir de Milhouse" /&gt;
+&lt;/Page&gt;
+</Code>
   <p>Esto daría un resultado como este:</p>
   <Browser>
     <Alert type="success">Guardado correctamente</Alert><Alert type="error">Ups!</Alert><Alert

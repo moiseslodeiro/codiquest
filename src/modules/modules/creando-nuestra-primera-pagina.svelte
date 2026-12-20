@@ -19,13 +19,24 @@
     Para crear nuestra primera página dentro de nuestro módulo y, de paso, darle una descripción
     interna, vamos a cambiar el contenido de nuestro <code>dummy.js</code> por el siguiente:
   </p>
+  <!-- prettier-ignore -->
   <Code codeLang="js">
-    export const moduleInfo = &#123; title: 'Instalando Codiquest', shortDescription: 'Este es mi
-    módulo de ejemplo, de momento un poco vacío, ¿no?', public: true, linksTo: 'dummy' &#125;;
-    export const levels = [ &#123; html: '¡Hola! Este es mi primer &lt;b&gt;nivel&lt;/b&gt;' //
-    Recuerda, este nivel es la descripción del módulo &#125;, &#123; html: 'Esta es mi primera
-    página' &#125; ];
-  </Code>
+export const moduleInfo = &#123;
+  title: 'Instalando Codiquest',
+  shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
+  public: true,
+  linksTo: 'dummy'
+&#125;;
+
+export const levels = [
+  &#123;
+    html: '¡Hola! Este es mi primer &lt;b&gt;nivel&lt;/b&gt;' // Recuerda, este nivel es la descripción del módulo
+  &#125;,
+  &#123;
+    html: 'Esta es mi primera página'
+  &#125;
+];
+</Code>
   <p>
     Si recargamos y accedemos a nuestro módulo, podremos ver una breve descripción a modo de
     cabecera del módulo y, además, un Nivel 1 que, si entramos, veremos el texto &quot;Esta es mi
@@ -61,23 +72,34 @@
     <code>+</code>) e <code>index.svelte</code>, con este contenido, respectivamente:
   </p>
   <h3>📄 src/modules/dummy/+page.js</h3>
-  <Code codeLang="js">export const prerender = true;</Code>
+  <!-- prettier-ignore -->
+  <Code codeLang="js">
+export const prerender = true;
+</Code>
   <h3>📄 src/modules/dummy/index.svelte</h3>
+  <!-- prettier-ignore -->
   <Code codeLang="html">
-    &lt;b&gt;¡Mi primer módulo!&lt;/b&gt; &lt;br /&gt;&lt;br /&gt; Aquí va la introducción a lo que
-    será mi módulo. Puedes usar contenido html pero nada más.
-  </Code>
+&lt;b&gt;¡Mi primer módulo!&lt;/b&gt; &lt;br /&gt;&lt;br /&gt;
+Aquí va la introducción a lo que será mi módulo. Puedes usar contenido html pero nada más.
+</Code>
   <p>
     Ahora, una vez creados esos ficheros, vamos a modificar el fichero <code>dummy.js</code> (de la
     carpeta <code>src/modules</code>) por el siguiente contenido:
   </p>
+  <!-- prettier-ignore -->
   <Code codeLang="js">
-    export const moduleInfo = &#123; title: 'Instalando Codiquest', shortDescription: 'Este es mi
-    módulo de ejemplo, de momento un poco vacío, ¿no?', public: true, linksTo: 'dummy' &#125;;
-    export const levels = [ &#123; page: 'index' &#125;, // &lt;-- Hemos cambiado el contenido de
-    html a page, indicando que es la página "index.svelte" del módulo &#123; html: 'Esta es mi
-    primera página' &#125; ];
-  </Code>
+export const moduleInfo = &#123;
+  title: 'Instalando Codiquest',
+  shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
+  public: true,
+  linksTo: 'dummy'
+&#125;;
+
+export const levels = [
+  &#123; page: 'index' &#125;, // &lt;-- Hemos cambiado el contenido de html a page, indicando que es la página "index.svelte" del módulo
+  &#123; html: 'Esta es mi primera página' &#125;
+];
+</Code>
   <p>
     Si todo ha ido bien, el contenido que antes estaba definido en <code>html</code> para el bloque
     de la cabecera del módulo debería verse reflejado por el contenido del fichero
@@ -99,11 +121,15 @@
     >
   </blockquote>
   <p>Ejemplo:</p>
+  <!-- prettier-ignore -->
   <File icon="svelte" route="src,modules,dummy" name="demo.svelte" codeLang="html">
-    &lt;script&gt; import Page from '$lib/templates/Page.svelte'; &lt;/script&gt; &lt;Page&gt;
-    &lt;p&gt;Esta página no se mostraría en el índice de niveles pero es accesible 🫥&lt;/p&gt;
-    &lt;/Page&gt;
-  </File>
+&lt;script&gt;
+  import Page from '$lib/templates/Page.svelte';
+&lt;/script&gt;
+&lt;Page&gt;
+  &lt;p&gt;Esta página no se mostraría en el índice de niveles pero es accesible 🫥&lt;/p&gt;
+&lt;/Page&gt;
+</File>
   <p>
     Ahora, ve a la URL de tu módulo <code>dummy</code> (<code>localhost:5173/dummy/demo</code>) para
     poder visualizar el contenido.

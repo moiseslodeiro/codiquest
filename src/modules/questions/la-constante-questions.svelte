@@ -22,12 +22,25 @@
     en este caso, define el tipo de pregunta y la pregunta en sí. Sigamos con el ejemplo del módulo
     <code>dummy</code> que habíamos empezado.
   </p>
+  <!-- prettier-ignore -->
   <File icon="js" name="dummy.js" route="src,modules" codeLang="js">
-    export const moduleInfo = &#123; title: 'Instalando Codiquest', shortDescription: 'Este es mi
-    módulo de ejemplo, de momento un poco vacío, ¿no?', public: true, linksTo: 'dummy' &#125;;
-    export const levels = [ &#123; page: 'index' &#125;, &#123; page: 'basic/helloworld', title:
-    'Bienvenid@s' &#125; ]; export const questions = []; // &lt;-- Hemos añadido esta constante
-  </File>
+export const moduleInfo = &#123;
+  title: 'Instalando Codiquest',
+  shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
+  public: true,
+  linksTo: 'dummy'
+&#125;;
+
+export const levels = [
+  &#123; page: 'index' &#125;,
+  &#123;
+    page: 'basic/helloworld',
+    title: 'Bienvenid@s'
+  &#125;
+];
+
+export const questions = []; // &lt;-- Hemos añadido esta constante
+</File>
   <p>
     Ahora, como habíamos comentado, la constante <code>questions</code> tendrá un <code>array</code>
     de <code>objetos</code> con los siguientes atributos:
@@ -64,34 +77,80 @@
     Vamos a definir tres preguntas: una de tipo <code>Choose</code> simple, otra de
     <code>Choose</code> múltiple y otra de rellenar código.
   </p>
+  <!-- prettier-ignore -->
   <File icon="js" name="dummy.js" route="src,modules" codeLang="js">
-    import Choose from '$lib/templates/Choose.svelte'; // No te olvides de importar esto. import
-    FillCode from '$lib/templates/FillCode.svelte'; // Y esto. export const moduleInfo = &#123;
-    title: 'Instalando Codiquest', shortDescription: 'Este es mi módulo de ejemplo, de momento un
-    poco vacío, ¿no?', public: true, linksTo: 'dummy' &#125;; // Esto no cambia export const levels
-    = [ (...) ]; export const questions = [ &#123; type: Choose, content: &#123; text: `Estás
-    desarrollando una aplicación web en JavaScript que hace múltiples llamadas a una API externa.
-    Has notado que algunas funciones no esperan a que las respuestas lleguen antes de continuar.
-    ¿Qué deberías hacer para asegurar un flujo de ejecución correcto?`, answers: [ &#123; text:
-    `Usar la función setTimeout para simular la espera.`, correct: false &#125;, &#123; text:
-    `Convertir las funciones en asincrónicas utilizando async/await (esta es la correcta 🤫)`,
-    correct: true &#125;, &#123; text: `Reducir la velocidad de la conexión para que las respuestas
-    lleguen más tarde.`, correct: false &#125;, &#123; text: `Eliminar todas las promesas y usar
-    solo funciones síncronas.`, correct: false &#125; ] &#125; &#125;, &#123; type: Choose, content:
-    &#123; checkboxes: true, shuffle: true, text: `Estás colaborando en un proyecto con Git y varios
-    desarrolladores. ¿Cuáles de las siguientes son buenas prácticas recomendadas para mantener un
-    flujo de trabajo limpio y eficiente?`, answers: [ &#123; text: `Crear ramas específicas para
-    cada funcionalidad o corrección 👀`, correct: true &#125;, &#123; text: `Hacer commits
-    directamente en la rama main para ahorrar tiempo.`, correct: false &#125;, &#123; text:
-    `Escribir mensajes de commit claros y descriptivos 👀`, correct: true &#125;, &#123; text:
-    `Fusionar ramas sin revisar los cambios realizados por otros.`, correct: false &#125; ] &#125;
-    &#125;, &#123; // Sí, es un poco feo poner el código así... ¯\_(ツ)_/¯ type: FillCode, content:
-    &#123; codeLang: 'hcl', text: '', codeBlock: `# Alineado a la izquierda para mantener la
-    identación resource "google_compute_instance" "codivm" &#123; name = "codivm" machine_type =
-    "$e2$-micro" zone = var.zone tags = ["demo", "codi"] boot_disk &#123; initialize_params &#123;
-    image = "debian-cloud/$debian-12$" &#125; &#125; network_interface &#123; network = "$default$"
-    access_config &#123;&#125; &#125; &#125;`, shuffle: true, &#125; &#125; ];
-  </File>
+import Choose from '$lib/templates/Choose.svelte'; // No te olvides de importar esto.
+import FillCode from '$lib/templates/FillCode.svelte'; // Y esto.
+
+export const moduleInfo = &#123;
+  title: 'Instalando Codiquest',
+  shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
+  public: true,
+  linksTo: 'dummy'
+&#125;;
+
+// Esto no cambia
+export const levels = [
+  (...)
+];
+
+export const questions = [
+
+  &#123;
+    type: Choose,
+    content: &#123;
+      text: `Estás desarrollando una aplicación web en JavaScript que hace múltiples llamadas a una API externa. Has notado que algunas funciones no esperan a que las respuestas lleguen antes de continuar. ¿Qué deberías hacer para asegurar un flujo de ejecución correcto?`,
+      answers: [
+        &#123; text: `Usar la función setTimeout para simular la espera.`, correct: false &#125;,
+        &#123; text: `Convertir las funciones en asincrónicas utilizando async/await (esta es la correcta 🤫)`, correct: true &#125;,
+        &#123; text: `Reducir la velocidad de la conexión para que las respuestas lleguen más tarde.`, correct: false &#125;,
+        &#123; text: `Eliminar todas las promesas y usar solo funciones síncronas.`, correct: false &#125;
+      ]
+    &#125;
+  &#125;,
+  &#123;
+    type: Choose,
+    content: &#123;
+      checkboxes: true,
+      shuffle: true,
+      text: `Estás colaborando en un proyecto con Git y varios desarrolladores. ¿Cuáles de las siguientes son buenas prácticas recomendadas para mantener un flujo de trabajo limpio y eficiente?`,
+      answers: [
+        &#123; text: `Crear ramas específicas para cada funcionalidad o corrección 👀`, correct: true &#125;,
+        &#123; text: `Hacer commits directamente en la rama main para ahorrar tiempo.`, correct: false &#125;,
+        &#123; text: `Escribir mensajes de commit claros y descriptivos 👀`, correct: true &#125;,
+        &#123; text: `Fusionar ramas sin revisar los cambios realizados por otros.`, correct: false &#125;
+      ]
+    &#125;
+  &#125;,
+  &#123;
+    // Sí, es un poco feo poner el código así... ¯\_(ツ)_/¯
+    type: FillCode,
+    content: &#123;
+      codeLang: 'hcl',
+      text: '',
+      codeBlock: `# Alineado a la izquierda para mantener la identación
+resource "google_compute_instance" "codivm" &#123;
+  name         = "codivm"
+  machine_type = "$e2$-micro"
+  zone         = var.zone
+  tags         = ["demo", "codi"]
+
+  boot_disk &#123;
+    initialize_params &#123;
+      image = "debian-cloud/$debian-12$"
+    &#125;
+  &#125;
+
+  network_interface &#123;
+    network = "$default$"
+    access_config &#123;&#125;
+  &#125;
+&#125;`,
+    shuffle: true,
+    &#125;
+  &#125;
+];
+</File>
   <p>
     Si todo ha ido bien, al actualizar tu módulo <code>dummy</code>, verás que ahora aparece una
     nueva pestaña, &quot;<strong>Cuestionarios</strong>&quot;, tal y como vemos a continuación:

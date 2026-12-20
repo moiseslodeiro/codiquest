@@ -21,16 +21,33 @@
   </p>
   <h2>Creando la carpeta basics</h2>
   <h3>src/modules/dummy/basic/+page.js</h3>
-  <Code codeLang="js">export const prerender = true;</Code>
-  <h3>src/modules/dummy/basic/helloworld.svelte</h3>
-  <Code codeLang="svelte">Hola mundo 🌍</Code>
-  <p>Ahora, vamos a cambiar el fichero <code>dummy.js</code> por el siguiente contenido:</p>
+  <!-- prettier-ignore -->
   <Code codeLang="js">
-    export const moduleInfo = &#123; title: 'Instalando Codiquest', shortDescription: 'Este es mi
-    módulo de ejemplo, de momento un poco vacío, ¿no?', public: true, linksTo: 'dummy' &#125;;
-    export const levels = [ &#123; page: 'index' &#125;, &#123; page: 'basic/helloworld', // &lt;--
-    Carpeta basic, dentro del módulo dummy, fichero helloworld.svelte title: 'Bienvenid@s' &#125; ];
-  </Code>
+export const prerender = true;
+</Code>
+  <h3>src/modules/dummy/basic/helloworld.svelte</h3>
+  <!-- prettier-ignore -->
+  <Code codeLang="svelte">
+Hola mundo 🌍
+</Code>
+  <p>Ahora, vamos a cambiar el fichero <code>dummy.js</code> por el siguiente contenido:</p>
+  <!-- prettier-ignore -->
+  <Code codeLang="js">
+export const moduleInfo = &#123;
+  title: 'Instalando Codiquest',
+  shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
+  public: true,
+  linksTo: 'dummy'
+&#125;;
+
+export const levels = [
+  &#123; page: 'index' &#125;,
+  &#123;
+    page: 'basic/helloworld', // &lt;-- Carpeta basic, dentro del módulo dummy, fichero helloworld.svelte
+    title: 'Bienvenid@s'
+  &#125;
+];
+</Code>
   <p>
     Mucho mejor, ¿no? Ahora podemos crear páginas de una manera jerárquica con nuestros módulos e
     incluso añadirle un título que nos sirva como referencia dentro del propio módulo.
@@ -60,13 +77,27 @@
     índice (es decir, dentro de la lista de niveles del módulo <code>dummy</code>). Bastaría con
     hacerlo de la siguiente manera:
   </p>
+  <!-- prettier-ignore -->
   <File icon="js" route="src,modules" name="test.md" codeLang="js">
-    export const moduleInfo = &#123; title: 'Instalando Codiquest', shortDescription: 'Este es mi
-    módulo de ejemplo, de momento un poco vacío, ¿no?', public: true, linksTo: 'dummy' &#125;;
-    export const levels = [ &#123; page: 'index' &#125;, &#123; page: 'basic/helloworld', title:
-    'Bienvenid@s' &#125;, &#123; title: 'Enlace al módulo chuchu', module: 'chuchu' // &lt;-- Enlace
-    al módulo chuchu &#125; ];
-  </File>
+export const moduleInfo = &#123;
+  title: 'Instalando Codiquest',
+  shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
+  public: true,
+  linksTo: 'dummy'
+&#125;;
+
+export const levels = [
+  &#123; page: 'index' &#125;,
+  &#123;
+    page: 'basic/helloworld',
+    title: 'Bienvenid@s'
+  &#125;,
+  &#123;
+    title: 'Enlace al módulo chuchu',
+    module: 'chuchu' // &lt;-- Enlace al módulo chuchu
+  &#125;
+];
+</File>
   <p>
     De esta forma, podemos segmentar un poco más nuestros contenidos y crear vínculos entre ellos.
     Un ejemplo de esto es el módulo de <code>Documentación</code> de este mismo curso. Si te das

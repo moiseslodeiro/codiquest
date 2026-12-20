@@ -21,19 +21,41 @@
       rellenado los huecos.</Message
     >
   </blockquote>
+  <!-- prettier-ignore -->
   <File icon="svelte" name="fill.svelte" codeLang="javascript">
-    &lt;script&gt; import FillCode from '$lib/templates/FillCode.svelte'; let title = 'Creando una
-    instancia en GCP'; let text = 'A continuación vamos a poner a prueba los conocimientos del curso
-    de terraform. ¿Serás capaz de completar bien el código para crear una instancia de tipo e2 que
-    esté en la network default?'; let codeLang = 'hcl'; let shuffle = true; // Para la indentación,
-    ten en cuenta que la segunda línea del bloque empieza en la línea de `codeBlock` let codeBlock =
-    `resource "google_compute_instance" "codivm" &#123; name = "codivm" machine_type = "$e2$-micro"
-    zone = var.zone tags = ["demo", "codi"] boot_disk &#123; initialize_params &#123; image =
-    "debian-cloud/$debian-12$" &#125; &#125; network_interface &#123; network = "$default$"
-    access_config &#123;&#125; &#125; &#125;`; const fakeOptions = ['d1', 'fast', 'e3', 'alpine']
-    &lt;/script&gt; &lt;FillCode &#123;text&#125; &#123;title&#125; &#123;codeLang&#125;
-    &#123;codeBlock&#125; &#123;shuffle&#125; &#123;fakeOptions&#125; /&gt;
-  </File>
+&lt;script&gt;
+  import FillCode from '$lib/templates/FillCode.svelte';
+
+  let title = 'Creando una instancia en GCP';
+  let text = 'A continuación vamos a poner a prueba los conocimientos del curso de terraform. ¿Serás capaz de completar bien el código para crear una instancia de tipo e2 que esté en la network default?';
+  let codeLang = 'hcl';
+  let shuffle = true;
+
+  // Para la indentación, ten en cuenta que la segunda línea del bloque empieza en la línea de `codeBlock`
+  let codeBlock = `resource "google_compute_instance" "codivm" &#123;
+  name         = "codivm"
+  machine_type = "$e2$-micro"
+  zone         = var.zone
+  tags         = ["demo", "codi"]
+
+  boot_disk &#123;
+    initialize_params &#123;
+      image = "debian-cloud/$debian-12$"
+    &#125;
+  &#125;
+
+  network_interface &#123;
+    network = "$default$"
+    access_config &#123;&#125;
+  &#125;
+&#125;`;
+
+  const fakeOptions = ['d1', 'fast', 'e3', 'alpine']
+
+&lt;/script&gt;
+
+&lt;FillCode &#123;text&#125; &#123;title&#125; &#123;codeLang&#125; &#123;codeBlock&#125; &#123;shuffle&#125; &#123;fakeOptions&#125; /&gt;
+</File>
   <blockquote>
     <Message type="NOTE"
       >Este elemento no está pensado para renderizarse como parte de un componente sino como una

@@ -11,23 +11,57 @@
     Este bloque simula un archivo dentro de un editor de código. Se puede personalizar para agregar
     un icono, mostrar las líneas, cambiar el lenguaje, incluir la ruta donde está el archivo, etc.
   </p>
+  <!-- prettier-ignore -->
   <Code codeLang="js">
-    &lt;script&gt; import File from '$lib/components/File.svelte'; import Page from
-    '$lib/templates/Page.svelte'; const codeBlock = `export let moduleInfo = &#123; title:
-    'Instalando Codiquest', shortDescription: 'Este es mi módulo de ejemplo, de momento un poco
-    vacío, ¿no?', public: true, linksTo: 'dummy' &#125;; export const levels = [ &#123; page:
-    'index' &#125;, &#123; page: 'basic/helloworld', title: 'Bienvenid@s' &#125;, &#123; page:
-    'basic/goodbyeworld', title: 'Adios!' &#125; ];` &lt;/script&gt; &lt;Page&gt; &lt;File
-    name="dummy.js" codeLang="js" icon="js" route="src,modules" content=&#123; codeBlock &#125;
-    /&gt; &lt;/Page&gt;
-  </Code>
+&lt;script&gt;
+import File from '$lib/components/File.svelte';
+import Page from '$lib/templates/Page.svelte';
+const codeBlock = `export let moduleInfo = &#123;
+  title: 'Instalando Codiquest',
+  shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
+  public: true,
+  linksTo: 'dummy'
+&#125;;
+
+export const levels = [
+  &#123; page: 'index' &#125;,
+  &#123;
+    page: 'basic/helloworld',
+    title: 'Bienvenid@s'
+  &#125;,
+  &#123;
+    page: 'basic/goodbyeworld',
+    title: 'Adios!'
+  &#125;
+];`
+&lt;/script&gt;
+
+&lt;Page&gt;
+  &lt;File name="dummy.js" codeLang="js" icon="js" route="src,modules" content=&#123; codeBlock &#125; /&gt;
+&lt;/Page&gt;
+</Code>
   <p>Esto daría como resultado el siguiente bloque:</p>
+  <!-- prettier-ignore -->
   <File name="dummy.js" codeLang="js" icon="js" route="src,modules">
-    export let moduleInfo = &#123; title: 'Instalando Codiquest', shortDescription: 'Este es mi
-    módulo de ejemplo, de momento un poco vacío, ¿no?', public: true, linksTo: 'dummy' &#125;;
-    export const levels = [ &#123; page: 'index' &#125;, &#123; page: 'basic/helloworld', title:
-    'Bienvenid@s' &#125;, &#123; page: 'basic/goodbyeworld', title: 'Adios!' &#125; ];
-  </File>
+export let moduleInfo = &#123;
+  title: 'Instalando Codiquest',
+  shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
+  public: true,
+  linksTo: 'dummy'
+&#125;;
+
+export const levels = [
+  &#123; page: 'index' &#125;,
+  &#123;
+    page: 'basic/helloworld',
+    title: 'Bienvenid@s'
+  &#125;,
+  &#123;
+    page: 'basic/goodbyeworld',
+    title: 'Adios!'
+  &#125;
+];
+</File>
   <blockquote>
     <Message type="NOTE"
       >Aunque suene repetitivo, no hay que olvidar escapar las llaves (`&#123;&#125;` y `&#125;`) y

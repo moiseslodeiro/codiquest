@@ -13,22 +13,40 @@
     >). Es un componente reutilizable que se puede configurar con diferentes textos, respuestas y
     comportamientos para construir cuestionarios o ejercicios interactivos.
   </p>
+  <!-- prettier-ignore -->
   <Code codeLang="js">
-    &lt;script&gt; import Choose from '$lib/templates/Choose.svelte'; const chooseConfig = &#123;
-    checkboxes: true, shuffle: true, text: `Estás desarrollando una aplicación web en JavaScript que
-    hace múltiples llamadas a una API externa. Has notado que algunas funciones no esperan a que las
-    respuestas lleguen antes de continuar. ¿Qué deberías hacer para asegurar un flujo de ejecución
-    correcto?`, answers: [ &#123; text: `Usar la función setTimeout para simular la espera.`,
-    correct: false &#125;, &#123; text: `Convertir las funciones en asincrónicas utilizando
-    async/await (esta es la correcta 🤫)`, correct: true &#125;, &#123; text: `Reducir la velocidad
-    de la conexión para que las respuestas lleguen más tarde.`, correct: false &#125;, &#123; text:
-    `Eliminar todas las promesas y usar solo funciones síncronas.`, correct: false &#125; ],
-    resources: [ &#123; title: '(ENG) Entendiendo async/await en JavaScript', url:
-    'https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Promises'
-    &#125;, &#123; title: 'Promesas en JavaScript (MDN)', url:
-    'https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Promise' &#125; ]
-    &#125;; &lt;/script&gt; &lt;Choose &#123;...chooseConfig&#125; /&gt;
-  </Code>
+&lt;script&gt;
+  import Choose from '$lib/templates/Choose.svelte';
+
+  const chooseConfig = &#123;
+    checkboxes: true,
+    shuffle: true,
+    text: `Estás desarrollando una aplicación web en JavaScript que hace múltiples llamadas a una API externa. Has notado que algunas funciones no esperan a que las respuestas lleguen antes de continuar. ¿Qué deberías hacer para asegurar un flujo de ejecución correcto?`,
+    answers: [
+      &#123; text: `Usar la función setTimeout para simular la espera.`, correct: false &#125;,
+      &#123; text: `Convertir las funciones en asincrónicas utilizando async/await (esta es la correcta 🤫)`, correct: true &#125;,
+      &#123;
+        text: `Reducir la velocidad de la conexión para que las respuestas lleguen más tarde.`,
+        correct: false
+      &#125;,
+      &#123; text: `Eliminar todas las promesas y usar solo funciones síncronas.`, correct: false &#125;
+    ],
+    resources: [
+      &#123;
+        title: '(ENG) Entendiendo async/await en JavaScript',
+        url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Promises'
+      &#125;,
+      &#123;
+        title: 'Promesas en JavaScript (MDN)',
+        url: 'https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Promise'
+      &#125;
+    ]
+  &#125;;
+
+&lt;/script&gt;
+
+&lt;Choose &#123;...chooseConfig&#125; /&gt;
+</Code>
   <blockquote>
     <Message type="TIP">Si quieres probarlo, la respuesta correcta está marcada con 🤫.</Message>
   </blockquote>
@@ -38,17 +56,27 @@
     para crear preguntas de opción múltiple (permitiendo tanto respuestas únicas como múltiples), tal
     como vemos en el siguiente ejemplo:
   </p>
+  <!-- prettier-ignore -->
   <Code codeLang="js">
-    &lt;script&gt; import Choose from '$lib/templates/Choose.svelte'; const multipleChoose = &#123;
-    checkboxes: true, shuffle: true, text: `Estás colaborando en un proyecto con Git y varios
-    desarrolladores. ¿Cuáles de las siguientes son buenas prácticas recomendadas para mantener un
-    flujo de trabajo limpio y eficiente?`, answers: [ &#123; text: `Crear ramas específicas para
-    cada funcionalidad o corrección 👀`, correct: true &#125;, &#123; text: `Hacer commits
-    directamente en la rama main para ahorrar tiempo.`, correct: false &#125;, &#123; text:
-    `Escribir mensajes de commit claros y descriptivos 👀`, correct: true &#125;, &#123; text:
-    `Fusionar ramas sin revisar los cambios realizados por otros.`, correct: false &#125; ] &#125;;
-    &lt;/script&gt; &lt;Choose &#123;...multipleChoose&#125; /&gt;
-  </Code>
+&lt;script&gt;
+  import Choose from '$lib/templates/Choose.svelte';
+
+  const multipleChoose = &#123;
+    checkboxes: true,
+    shuffle: true,
+    text: `Estás colaborando en un proyecto con Git y varios desarrolladores. ¿Cuáles de las siguientes son buenas prácticas recomendadas para mantener un flujo de trabajo limpio y eficiente?`,
+    answers: [
+      &#123; text: `Crear ramas específicas para cada funcionalidad o corrección 👀`, correct: true &#125;,
+      &#123; text: `Hacer commits directamente en la rama main para ahorrar tiempo.`, correct: false &#125;,
+      &#123; text: `Escribir mensajes de commit claros y descriptivos 👀`, correct: true &#125;,
+      &#123; text: `Fusionar ramas sin revisar los cambios realizados por otros.`, correct: false &#125;
+    ]
+  &#125;;
+
+&lt;/script&gt;
+
+&lt;Choose &#123;...multipleChoose&#125; /&gt;
+</Code>
   <blockquote>
     <Message type="TIP"
       >Si quieres probar el resultado, las respuestas correctas están marcadas con 👀.</Message

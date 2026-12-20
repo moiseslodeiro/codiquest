@@ -58,9 +58,10 @@
     parte visible, siempre puedes publicar la carpeta <code>build</code> en otro repositorio, manteniendo
     el repositorio de código en privado.
   </p>
+  <!-- prettier-ignore -->
   <Code codeLang="bash">
-    npx gh-pages -d build -f -t -r git@github.com:TU_USUARIO/TU_REPO_PUBLICO.git
-  </Code>
+npx gh-pages -d build -f -t -r git@github.com:TU_USUARIO/TU_REPO_PUBLICO.git
+</Code>
   <h2>Configuración de dominio</h2>
   <p>
     Toda la configuración del <strong>dominio</strong> se realiza dentro del apartado

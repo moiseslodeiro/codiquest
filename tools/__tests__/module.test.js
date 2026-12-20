@@ -70,7 +70,7 @@ const x = { a: 1 };
     expect(section).toContain('&#123;llaves&#125;');
     expect(section).toContain('href="{base}/docs"');
     expect(section).toContain('class="link link-primary internal"');
-    expect(section).toContain('<Code codeLang="js">const x = &#123; a: 1 &#125;;</Code>');
+    expect(section).toContain('<Code codeLang="js">\nconst x = &#123; a: 1 &#125;;\n</Code>');
   });
 
   it('writes levels.auto.js with the index entry first and labeled sections after it', () => {

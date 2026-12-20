@@ -20,17 +20,26 @@
       cómo está representado esto. ⬇️</Message
     >
   </blockquote>
+  <!-- prettier-ignore -->
   <File icon="markdown" route="src" name="test.md" codeLang="md">
-    ¡Ahora veremos cómo imprimir los valores del 0 al 9 en javascript! ```` File icon="js"
-    route="src,foo" name="test.js" codeLang="js" for(let i = 0; i &lt; 10; i++) &#123;
-    console.log(i); ) ````
-  </File>
+¡Ahora veremos cómo imprimir los valores del 0 al 9 en javascript!
+
+```` File icon="js" route="src,foo" name="test.js" codeLang="js"
+for(let i = 0; i &lt; 10; i++) &#123;
+  console.log(i);
+)
+
+````
+</File>
   <p>Esto daría como resultado:</p>
   <hr />
   <p>¡Ahora veremos cómo imprimir los valores del 0 al 9 en javascript!</p>
+  <!-- prettier-ignore -->
   <File icon="js" route="src,foo" name="test.js" codeLang="js">
-    for(let i = 0; i &lt; 10; i++) &#123; console.log(i); )
-  </File>
+for(let i = 0; i &lt; 10; i++) &#123;
+  console.log(i);
+)
+</File>
   <blockquote>
     <Message type="NOTE"
       >Es el bloque más inestable; puede que, si le falta alguno de los parámetros, como `codeLang`,

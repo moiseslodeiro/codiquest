@@ -11,12 +11,17 @@
     El componente <code>ModalImage</code> sirve para mostrar una imagen que, al hacer clic sobre ella,
     se abrirá en un tamaño superior (modal).
   </p>
+  <!-- prettier-ignore -->
   <File icon="svelte" route="src,modules,dummy,basic" name="helloworld.svelte" codeLang="html">
-    &lt;script&gt; import ModalImage from '$lib/components/ModalImage.svelte'; import Page from
-    '$lib/templates/Page.svelte'; &lt;/script&gt; &lt;Page&gt; &lt;p&gt;Aquí vemos cómo quedaría
-    Codiquest recién instalado 🤭&lt;/p&gt; &lt;ModalImage src="img/install/01.png" alt="Mi
-    descripcion" modal="true" /&gt; &lt;/Page&gt;
-  </File><Code codeLang="Browser">
+&lt;script&gt;
+  import ModalImage from '$lib/components/ModalImage.svelte';
+  import Page from '$lib/templates/Page.svelte';
+&lt;/script&gt;
+&lt;Page&gt;
+  &lt;p&gt;Aquí vemos cómo quedaría Codiquest recién instalado 🤭&lt;/p&gt;
+  &lt;ModalImage src="img/install/01.png" alt="Mi descripcion" modal="true" /&gt;
+&lt;/Page&gt;
+</File><Code codeLang="Browser">
     Aquí vemos cómo quedaría Codiquest recién instalado 🤭 &lt;ModalImage src="img/install/03.png"
     alignment="center" width="w-1/2" alt="Mi descripcion" modal="false" /&gt;
   </Code>

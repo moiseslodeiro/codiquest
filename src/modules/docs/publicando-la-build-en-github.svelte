@@ -101,12 +101,20 @@
       Cámbialo según tus necesidades.</Message
     >
   </blockquote>
+  <!-- prettier-ignore -->
   <Code codeLang="bash">
-    git checkout --orphan gh-pages # Crea rama SIN historial git reset --hard git add build/ git
-    commit -m "Contenido inicial de gh-pages" git mv build/* ./ git mv build/.nojekyll ./ git rm -rf
-    build/ git commit -m "Mover build/ a raíz" git push origin gh-pages --force git switch main git
-    branch -D gh-pages # Borramos la rama gh-pages
-  </Code>
+git checkout --orphan gh-pages  # Crea rama SIN historial
+git reset --hard
+git add build/
+git commit -m "Contenido inicial de gh-pages"
+git mv build/* ./
+git mv build/.nojekyll ./
+git rm -rf build/
+git commit -m "Mover build/ a raíz"
+git push origin gh-pages --force
+git switch main
+git branch -D gh-pages # Borramos la rama gh-pages
+</Code>
   <p>
     De esta forma, tendremos una rama llamada <code>gh-pages</code> en nuestro repositorio, con el
     contenido de la carpeta <code>build</code> listo para ser servido por GitHub Pages.

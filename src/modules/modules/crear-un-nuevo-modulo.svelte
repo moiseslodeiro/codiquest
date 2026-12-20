@@ -29,11 +29,18 @@
     </li>
   </ol>
   <p>Ejemplo de cómo debería verse tu fichero:</p>
+  <!-- prettier-ignore -->
   <Code codeLang="js">
-    export const moduleInfo = &#123; title: 'Instalando Codiquest', shortDescription: 'Este es mi
-    módulo de ejemplo, de momento un poco vacío, ¿no?', public: true, linksTo: 'dummy' &#125;;
-    export const levels = [&#123;&#125;]; export const questions = [];
-  </Code>
+export const moduleInfo = &#123;
+  title: 'Instalando Codiquest',
+  shortDescription: 'Este es mi módulo de ejemplo, de momento un poco vacío, ¿no?',
+  public: true,
+  linksTo: 'dummy'
+&#125;;
+
+export const levels = [&#123;&#125;];
+export const questions = [];
+</Code>
   <blockquote>
     <Message type="TIP"
       >Puedes cambiar la descripción y el título si quieres. Para el ejemplo, hemos quitado el
