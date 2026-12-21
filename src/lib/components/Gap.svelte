@@ -125,6 +125,10 @@
     gapSize = 0;
   }
 
+  function preserveWhitespace(html) {
+    return sanitize(`<span>${html}</span>`);
+  }
+
   $effect(() => {
     if (testMode && answers.length == buttonsGaps.length) {
       checkSolution();
@@ -136,11 +140,11 @@
   {#each gaps as line, lineNumber (lineNumber)}
     <pre
       class="md:text-sm"
-      data-prefix={showLines ? lineNumber + 1 : ''}>{#if line.length == 1}{@html sanitize(
+      data-prefix={showLines ? lineNumber + 1 : ''}>{#if line.length == 1}{@html preserveWhitespace(
           line[0]
         )}{:else}{#each line as gapLine, gapLineIndex (gapLineIndex)}{#if gapLine.type}<span
               class="input gap-input rounded-sm">{gapValues[gapLine.value] || ''}</span
-            >{:else}{@html sanitize(gapLine.element)}{/if}{/each}{/if}</pre>
+            >{:else}{@html preserveWhitespace(gapLine.element)}{/if}{/each}{/if}</pre>
   {:else}
     <span class="loading loading-spinner loading-md m-5"></span>
   {/each}
