@@ -134,22 +134,13 @@
 
 <div translate="no" class="mockup-code overflow-x-auto">
   {#each gaps as line, lineNumber (lineNumber)}
-    <!-- Do not indent "if" conditional line on this block -->
-    <pre class="md:text-sm" data-prefix={showLines ? lineNumber + 1 : ''}>
-{#if line.length == 1}
-        {@html sanitize(line[0])}
-      {:else}
-        {#each line as gapLine, gapLineIndex (gapLineIndex)}
-          {#if gapLine.type}
-            <span class="input rounded-sm input-xs min-w-1 min-h-1"
-              >{gapValues[gapLine.value] || ''}</span
-            >
-          {:else}
-            {@html sanitize(gapLine.element)}
-          {/if}
-        {/each}
-      {/if}
-</pre>
+    <pre
+      class="md:text-sm"
+      data-prefix={showLines ? lineNumber + 1 : ''}>{#if line.length == 1}{@html sanitize(
+          line[0]
+        )}{:else}{#each line as gapLine, gapLineIndex (gapLineIndex)}{#if gapLine.type}<span
+              class="input gap-input rounded-sm">{gapValues[gapLine.value] || ''}</span
+            >{:else}{@html sanitize(gapLine.element)}{/if}{/each}{/if}</pre>
   {:else}
     <span class="loading loading-spinner loading-md m-5"></span>
   {/each}
@@ -227,8 +218,23 @@
     margin-bottom: 1;
   }
 
-  .input {
+  .gap-input {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 3rem;
+    height: 1.35em;
+    padding: 0 0.35rem;
+    margin: 0 0.1rem;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0.2rem;
+    background-color: rgba(255, 255, 255, 0.75);
     color: black;
-    background-color: rgba(255, 255, 255, 0.7);
+    font-size: inherit;
+    line-height: 1;
+    vertical-align: baseline;
+    white-space: nowrap;
   }
 </style>

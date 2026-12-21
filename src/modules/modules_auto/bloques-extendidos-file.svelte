@@ -13,11 +13,12 @@
   </p>
   <blockquote>
     <Message type="IMPORTANT">
-      Si, por un casual, quieres utilizar el bloque `File` dentro de otro bloque `File` para mostrar
-      cómo se vería el bloque (_inception_) y debido a incompatibilidades con los _tokens_ a la hora
-      de procesar el fichero Markdown, es necesario escapar las comillas iniciales (`'`). Revisa el
-      fichero `modules_auto.md` de la carpeta `docs` para obtener más información sobre cómo está
-      representado esto. ⬇️
+      Si, por un casual, quieres utilizar el bloque <code>File</code> dentro de otro bloque
+      <code>File</code>
+      para mostrar cómo se vería el bloque (<em>inception</em>) y debido a incompatibilidades con
+      los <em>tokens</em> a la hora de procesar el fichero Markdown, es necesario escapar las
+      comillas iniciales (<code>&#39;</code>). Revisa el fichero <code>modules_auto.md</code> de la
+      carpeta <code>docs</code> para obtener más información sobre cómo está representado esto. ⬇️
     </Message>
   </blockquote>
   <!-- prettier-ignore -->
@@ -42,8 +43,10 @@ for(let i = 0; i &lt; 10; i++) &#123;
 </File>
   <blockquote>
     <Message type="NOTE">
-      Es el bloque más inestable; puede que, si le falta alguno de los parámetros, como `codeLang`,
-      `name`, `route` o `icon`, falle y no se visualice bien.
+      Es el bloque más inestable; puede que, si le falta alguno de los parámetros, como <code>
+        codeLang
+      </code>, <code>name</code>, <code>route</code> o <code>icon</code>, falle y no se visualice
+      bien.
     </Message>
   </blockquote>
 </Page>

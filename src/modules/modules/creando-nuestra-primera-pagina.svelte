@@ -46,8 +46,9 @@ export const levels = [
   </p>
   <blockquote>
     <Message type="NOTE">
-      Recuerda: La etiqueta `html` está pensada para _pequeños_ mensajes (pequeñísimos) o por si no
-      quieres disponer de un fichero `index.svelte` para la página principal por un motivo u otro.
+      Recuerda: La etiqueta <code>html</code> está pensada para <em>pequeños</em> mensajes
+      (pequeñísimos) o por si no quieres disponer de un fichero <code>index.svelte</code> para la página
+      principal por un motivo u otro.
     </Message>
   </blockquote>
   <ModalImage
@@ -116,8 +117,8 @@ export const levels = [
   </p>
   <blockquote>
     <Message type="IMPORTANT">
-      El fichero **no** debe llamarse `test.svelte`, ya que entra en conflicto con la ruta `/test`
-      asignada para los tests del módulo.
+      El fichero <strong>no</strong> debe llamarse <code>test.svelte</code>, ya que entra en
+      conflicto con la ruta <code>/test</code> asignada para los tests del módulo.
     </Message>
   </blockquote>
   <p>Ejemplo:</p>

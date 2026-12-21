@@ -18,12 +18,14 @@
     }
 
     if (tech === undefined) return;
-    techTitle = tech
-      .split('_')
-      .map((word) => word.toLowerCase())
-      .map((word, index) => (index === 0 ? word.charAt(0).toUpperCase() + word.slice(1) : word))
-      .join(' ');
+    techTitle = formatLabel(tech.replaceAll('_', ' '));
   });
+
+  function formatLabel(value) {
+    const text = sanitize(value);
+    const normalized = !/\s/.test(text) && text.includes('-') ? text.split('-').join(' ') : text;
+    return normalized.replace(/\p{L}/u, (letter) => letter.toUpperCase());
+  }
 </script>
 
 <div class="text-sm breadcrumbs mt-1">
@@ -57,13 +59,7 @@
       <li>
         <a class="inline-flex items-center min-h-6 px-1" href={linksTo ? resolve(linksTo) : '#'}>
           <span class="inline-flex gap-2 items-center">
-            {@html sanitize(title)
-              .split('-')
-              .map((word) => word.toLowerCase())
-              .map((word, index) =>
-                index === 0 ? word.charAt(0).toUpperCase() + word.slice(1) : word
-              )
-              .join(' ')}
+            {@html formatLabel(title)}
           </span>
         </a>
       </li>
@@ -73,13 +69,7 @@
       <li>
         <a class="inline-flex items-center min-h-6 px-1" href={linksTo ? resolve(linksTo) : '#'}>
           <span class="inline-flex gap-2 items-center">
-            {@html sanitize(subpage)
-              .split('-')
-              .map((word) => word.toLowerCase())
-              .map((word, index) =>
-                index === 0 ? word.charAt(0).toUpperCase() + word.slice(1) : word
-              )
-              .join(' ')}
+            {@html formatLabel(subpage)}
           </span>
         </a>
       </li>

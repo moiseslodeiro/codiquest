@@ -205,7 +205,7 @@ const n = $numero$;
 
     const page = sandbox.readFile('src/modules/modulo_prueba/rellenar.svelte');
     expect(page).toContain("import FillCode from '#lib/templates/FillCode.svelte';");
-    expect(page).toContain("const title = 'Rellenar';");
+    expect(page).not.toContain("const title = 'Rellenar';");
     expect(page).toContain("const codeLang = 'js';");
     expect(page).toContain('const codeBlock = `const n = $numero$;`;');
     expect(page).toContain('<p>Completa:</p>');

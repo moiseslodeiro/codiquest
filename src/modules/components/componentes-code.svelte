@@ -19,9 +19,10 @@
   </p>
   <blockquote>
     <Message type="NOTE">
-      Aunque lo mencionaremos más adelante, en este segmento también importamos el template `Page`,
-      que servirá para añadir algo de estilo a esa página en concreto y, además, añadir, de forma
-      automática, componentes como los botones para avanzar o retroceder de página.
+      Aunque lo mencionaremos más adelante, en este segmento también importamos el template <code>
+        Page
+      </code>, que servirá para añadir algo de estilo a esa página en concreto y, además, añadir, de
+      forma automática, componentes como los botones para avanzar o retroceder de página.
     </Message>
   </blockquote>
   <!-- prettier-ignore -->
@@ -59,10 +60,12 @@
   </p>
   <blockquote>
     <Message type="IMPORTANT">
-      Hasta la fecha, solo es necesario reemplazar `&#123;` por `&amp;#123;` o `&amp;lbrace;`,
-      `&#125;` por `&amp;#125;` o `&amp;rbrace;`, `&lt;` por `&amp;#60;` o `&amp;lt;` y `&gt;` por
-      `&amp;#62;` o `&amp;gt;`. Si algún otro carácter causa problemas, habría que encontrar una
-      solución similar.
+      Hasta la fecha, solo es necesario reemplazar <code>&#123;</code> por <code>&amp;#123;</code> o
+      <code>&amp;lbrace;</code>, <code>&#125;</code> por <code>&amp;#125;</code> o
+      <code>&amp;rbrace;</code>, <code>&lt;</code> por <code>&amp;#60;</code> o
+      <code>&amp;lt;</code>
+      y <code>&gt;</code> por <code>&amp;#62;</code> o <code>&amp;gt;</code>. Si algún otro carácter
+      causa problemas, habría que encontrar una solución similar.
     </Message>
   </blockquote>
   <p>
@@ -149,8 +152,9 @@ if (suma(1, 2) &lt; 4) &#123;
   <blockquote>
     <Message type="TIP">
       Aquí lo único que hay que tener en cuenta es que se debe tener cuidado con las comillas de
-      acento grave (backtick) (`), debido a que es el carácter que se utiliza como inicio y fin de
-      una `string` multilínea.
+      acento grave (backtick) (<code>
+        ), debido a que es el carácter que se utiliza como inicio y fin de una
+      </code>string` multilínea.
     </Message>
   </blockquote>
   <h2>Añadiendo lenguajes al resaltado de sintaxis</h2>
@@ -705,7 +709,7 @@ Prism.languages.smali=&#123;comment:/#.*/,string:&#123;pattern:/"(?:[^\r\n\\"]|\
   }
 
   ol {
-    padding-left: 1.5rem;
+    padding-left: 2.5rem;
     margin-left: 0;
     margin-bottom: 10px;
   }

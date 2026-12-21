@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { renderCodeBlock, renderLink, renderMessageHtml } from '../markdown-renderer.js';
+import { marked } from 'marked';
+import {
+  configureMarked,
+  renderCodeBlock,
+  renderLink,
+  renderMessageHtml
+} from '../markdown-renderer.js';
 
 describe('renderCodeBlock', () => {
   it('renders a fenced code block as a Code component with escaped braces', () => {
@@ -40,5 +46,14 @@ describe('renderMessageHtml', () => {
     expect(renderMessageHtml('NOTE', 'Hola <x> {y}')).toBe(
       '<Message type="NOTE">Hola &lt;x&gt; &#123;y&#125;</Message>'
     );
+  });
+
+  it('renders inline markdown inside blockquote messages', () => {
+    configureMarked(marked);
+    const html = marked.parse('> [!NOTE]\n> Hola _mundo_ y `codigo`');
+
+    expect(html).toContain('<Message type="NOTE">');
+    expect(html).toContain('<em>mundo</em>');
+    expect(html).toContain('<code>codigo</code>');
   });
 });
