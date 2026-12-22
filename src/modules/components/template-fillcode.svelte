@@ -17,8 +17,8 @@
   <blockquote>
     <Message type="IMPORTANT">
       Ten en cuenta que no hay una validación de código como tal, sino que se comprueba que el
-      código original (eliminando las coincidencias `$x$`) sea el mismo que el resultante tras haber
-      rellenado los huecos.
+      código original (eliminando las coincidencias <code>$x$</code>) sea el mismo que el resultante
+      tras haber rellenado los huecos.
     </Message>
   </blockquote>
   <!-- prettier-ignore -->

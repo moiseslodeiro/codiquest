@@ -36,7 +36,7 @@
           <tr>
             <th class="w-10">#</th>
             <th class="text-info-content">Título</th>
-            <th class="w-1/5 text-info-content">Labels</th>
+            <th class="w-1/3 text-info-content">Labels</th>
           </tr>
         </thead>
         <tbody>
@@ -58,7 +58,7 @@
                     </a>
                   </p>
                 </td>
-                <td class="w-1/5">
+                <td class="w-1/3">
                   {#if level.labels}
                     {#each level.labels as label (label)}
                       <span class="badge mr-1">{label}</span>

@@ -26,7 +26,7 @@
 
 <style>
   ol {
-    padding-left: 1.5rem;
+    padding-left: 2.5rem;
     margin-left: 0;
     margin-bottom: 10px;
   }

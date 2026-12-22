@@ -31,4 +31,17 @@ describe('Gap', () => {
     expect(container.querySelectorAll('span.input')[0].textContent.trim()).toBe('');
     expect(optionButtons[0].disabled).toBe(false);
   });
+
+  it('preserves leading indentation in rendered code lines', () => {
+    const { container } = render(Gap, {
+      props: {
+        codeBlock: 'function saludo() {\n  return $valor$;\n}',
+        codeLang: 'js',
+        shuffle: false
+      }
+    });
+
+    const lines = [...container.querySelectorAll('.mockup-code pre')];
+    expect(lines[1].textContent).toContain('  return ');
+  });
 });

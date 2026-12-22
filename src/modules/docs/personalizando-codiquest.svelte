@@ -178,10 +178,10 @@ a.link::after &#123;
 </File>
   <blockquote>
     <Message type="TIP">
-      Por defecto, el tema que trae precargado Codiquest es `synthwave` de DaisyUI. Puedes
-      modificarlo tanto en el propio fichero `app.html` (a nivel de cabecera) como en la
-      configuración de DaisyUI en `app.css`. Consulta la documentación de DaisyUI para más
-      información.
+      Por defecto, el tema que trae precargado Codiquest es <code>synthwave</code> de DaisyUI.
+      Puedes modificarlo tanto en el propio fichero <code>app.html</code> (a nivel de cabecera) como
+      en la configuración de DaisyUI en <code>app.css</code>. Consulta la documentación de DaisyUI
+      para más información.
     </Message>
   </blockquote>
   <h3>Animación de entrada</h3>
@@ -327,7 +327,7 @@ out:fly=&#123;&#123; duration: 300 &#125;&#125;
   }
 
   ol {
-    padding-left: 1.5rem;
+    padding-left: 2.5rem;
     margin-left: 0;
     margin-bottom: 10px;
   }

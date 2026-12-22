@@ -110,9 +110,9 @@ Done in 2.1s using pnpm v10.17.0
 </Code>
   <blockquote>
     <Message type="IMPORTANT">
-      Si ejecutas `pnpm audit` pueden aparecer avisos de vulnerabilidades en dependencias de
-      desarrollo. Esas dependencias no forman parte del sitio estático final, así que no afectan al
-      entorno de producción.
+      Si ejecutas <code>pnpm audit</code> pueden aparecer avisos de vulnerabilidades en dependencias de
+      desarrollo. Esas dependencias no forman parte del sitio estático final, así que no afectan al entorno
+      de producción.
     </Message>
   </blockquote>
   <h2>Ejecutando Codiquest en local</h2>
@@ -197,14 +197,15 @@ pnpm run preview
 </Code>
   <blockquote>
     <Message type="NOTE">
-      Por defecto, el servidor (a diferencia de `pnpm run dev`, que se ejecutaba en el puerto 5173)
-      se ejecutará en el puerto **4173** y, posiblemente, en una ruta `/codiquest`.
+      Por defecto, el servidor (a diferencia de <code>pnpm run dev</code>, que se ejecutaba en el
+      puerto 5173) se ejecutará en el puerto <strong>4173</strong> y, posiblemente, en una ruta
+      <code>/codiquest</code>.
     </Message>
   </blockquote>
   <blockquote>
     <Message type="IMPORTANT">
       Cualquier cambio que ahora hagas a nivel de código NO se mostrará automáticamente en esta
-      previsualización, ya que necesita volver a compilarse con `pnpm run build`.
+      previsualización, ya que necesita volver a compilarse con <code>pnpm run build</code>.
     </Message>
   </blockquote>
   <h2>Comprobaciones y tests</h2>

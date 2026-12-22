@@ -78,7 +78,7 @@ function renderListStyles(used) {
     rules.push('ul { padding-left: 1.5rem; margin-left: 0; margin-bottom: 10px; }');
   }
   if (used.ol) {
-    rules.push('ol { padding-left: 1.5rem; margin-left: 0; margin-bottom: 10px; }');
+    rules.push('ol { padding-left: 2.5rem; margin-left: 0; margin-bottom: 10px; }');
   }
   if (used.olLi) {
     rules.push('ol > li { list-style-type: decimal-leading-zero; }');
@@ -179,8 +179,11 @@ ${introBody}
 ${styleBlock}`.trim();
 }
 
-export function renderFillCodeFile({ title, codeLang, codeBlock, before, after }) {
+export function renderFillCodeFile({ codeLang, codeBlock, before, after }) {
   const imports = ["import FillCode from '#lib/templates/FillCode.svelte';"];
+  if (/<Code[\s>]/.test(`${before}\n${after}`)) {
+    imports.push("import Code from '#lib/components/Code.svelte';");
+  }
   if (/<Message[\s>]/.test(`${before}\n${after}`)) {
     imports.push("import Message from '#lib/components/Message.svelte';");
   }
@@ -196,7 +199,6 @@ export function renderFillCodeFile({ title, codeLang, codeBlock, before, after }
 <script>
 ${imports.join('\n')}
 
-  const title = ${JSON.stringify(title)};
   const codeLang = ${JSON.stringify(codeLang)};
   const shuffle = true;
   const codeBlock = \`${codeBlock.replace(/`/g, '\\`')}\`;

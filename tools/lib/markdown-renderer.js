@@ -124,7 +124,7 @@ export function configureMarked(marked) {
           }
         },
         renderer(token) {
-          return renderMessageHtml(token.messageType, token.text);
+          return `<Message type="${token.messageType}">${marked.parseInline(token.text)}</Message>`;
         }
       }
     ]

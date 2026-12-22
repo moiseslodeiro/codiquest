@@ -27,10 +27,12 @@ node tools/module.js &lt;/ruta/entrada.md&gt; [nombre] [público]
 </Code>
   <blockquote>
     <Message type="TIP">
-      Aunque no es necesario, sí es recomendable establecer los ficheros markdown en la carpeta
-      `/src/raw` con un formato de `&lt;modulo&gt;.module.md` para si luego quieres usar la
-      instalación parcial o ejecutar el comando `pnpm run module:all` lo tengas todo compilado y
-      actualizado de una 😉
+      Aunque no es necesario, sí es recomendable establecer los ficheros markdown en la carpeta <code>
+        /src/raw
+      </code>
+      con un formato de <code>&lt;modulo&gt;.module.md</code> para si luego quieres usar la
+      instalación parcial o ejecutar el comando <code>pnpm run module:all</code> lo tengas todo compilado
+      y actualizado de una 😉
     </Message>
   </blockquote>
   <p>Siendo los parámetros:</p>
@@ -53,11 +55,11 @@ node tools/module.js &lt;/ruta/entrada.md&gt; [nombre] [público]
   </ul>
   <blockquote>
     <Message type="IMPORTANT">
-      El _parser_ no es perfecto; he tenido que lidiar con algunas (muchas) excepciones y me he
-      encontrado con muchos problemas por el camino. Es un kraken de 1000 cabezas, sin arquitectura
-      hexagonal, ni microservicios (what?), ni nada. Pero es mi kraken, y funciona en mayor o menor
-      medida. Se pide paciencia y, si algo no funciona, por favor, abre un _issue_ en el
-      repositorio. :-)
+      El <em>parser</em> no es perfecto; he tenido que lidiar con algunas (muchas) excepciones y me
+      he encontrado con muchos problemas por el camino. Es un kraken de 1000 cabezas, sin
+      arquitectura hexagonal, ni microservicios (what?), ni nada. Pero es mi kraken, y funciona en
+      mayor o menor medida. Se pide paciencia y, si algo no funciona, por favor, abre un
+      <em>issue</em> en el repositorio. :-)
     </Message>
   </blockquote>
   <p>
@@ -177,18 +179,20 @@ export &#123; levels, questions &#125;;
   </p>
   <blockquote>
     <Message type="IMPORTANT">
-      La herramienta `tools/module.js` solo actualiza el contenido del módulo y el fichero
-      `levels.auto.js`, no el `questions.auto.js`. Para eso, ya veremos el equivalente para las
-      preguntas. De esta forma, siempre que quieras actualizar el contenido de tu módulo, podrás
-      usar `tools/module.js` como herramienta sin temor a modificar el resto.
+      La herramienta <code>tools/module.js</code> solo actualiza el contenido del módulo y el
+      fichero <code>levels.auto.js</code>, no el <code>questions.auto.js</code>. Para eso, ya
+      veremos el equivalente para las preguntas. De esta forma, siempre que quieras actualizar el
+      contenido de tu módulo, podrás usar <code>tools/module.js</code> como herramienta sin temor a modificar
+      el resto.
     </Message>
   </blockquote>
   <hr />
   <h2>A considerar</h2>
   <blockquote>
     <Message type="CAUTION">
-      Es **muy** importante que cada sección tenga un **nombre diferente**. Es decir, no es válido
-      tener dos secciones (`#`) con el mismo nombre (por ejemplo, `Variables`).
+      Es <strong>muy</strong> importante que cada sección tenga un
+      <strong>nombre diferente</strong>. Es decir, no es válido tener dos secciones (<code>#</code>)
+      con el mismo nombre (por ejemplo, <code>Variables</code>).
     </Message>
   </blockquote>
   <p>
@@ -210,7 +214,7 @@ export &#123; levels, questions &#125;;
   }
 
   ol {
-    padding-left: 1.5rem;
+    padding-left: 2.5rem;
     margin-left: 0;
     margin-bottom: 10px;
   }

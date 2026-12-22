@@ -96,14 +96,14 @@
   </p>
   <blockquote>
     <Message type="IMPORTANT">
-      A estas alturas, es necesario que ya hayas ejecutado `pnpm run build` y que tengas la carpeta
-      `build` en tu directorio. 😊
+      A estas alturas, es necesario que ya hayas ejecutado <code>pnpm run build</code> y que tengas
+      la carpeta <code>build</code> en tu directorio. 😊
     </Message>
   </blockquote>
   <blockquote>
     <Message type="NOTE">
-      Se asume que tu remoto se llama, por convención, `origin` y que tu rama actual es `main`.
-      Cámbialo según tus necesidades.
+      Se asume que tu remoto se llama, por convención, <code>origin</code> y que tu rama actual es
+      <code>main</code>. Cámbialo según tus necesidades.
     </Message>
   </blockquote>
   <!-- prettier-ignore -->
@@ -143,15 +143,15 @@ git branch -D gh-pages # Borramos la rama gh-pages
   <blockquote>
     <Message type="IMPORTANT">
       Si la rama remota ya existe, puede que este comando dé problemas. Para asegurarte, borra la
-      rama remota ejecutando `git push origin --delete gh-pages` antes de lanzar `pnpm run
-      publish:gh`.
+      rama remota ejecutando <code>git push origin --delete gh-pages</code> antes de lanzar
+      <code>pnpm run publish:gh</code>.
     </Message>
   </blockquote>
 </Page>
 
 <style>
   ol {
-    padding-left: 1.5rem;
+    padding-left: 2.5rem;
     margin-left: 0;
     margin-bottom: 10px;
   }

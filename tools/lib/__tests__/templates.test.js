@@ -166,6 +166,19 @@ describe('renderFillCodeFile', () => {
 
     expect(output).toContain("import Message from '#lib/components/Message.svelte';");
   });
+
+  it('imports Code when the surrounding content contains a rendered code block', () => {
+    const output = renderFillCodeFile({
+      title: 'Rellenar',
+      codeLang: 'js',
+      codeBlock: 'const x = $valor$;',
+      before: '<Code codeLang="bash">terraform init</Code>',
+      after: ''
+    });
+
+    expect(output).toContain("import Code from '#lib/components/Code.svelte';");
+    expect(output).not.toContain('const title');
+  });
 });
 
 describe('buildLevelsArray', () => {

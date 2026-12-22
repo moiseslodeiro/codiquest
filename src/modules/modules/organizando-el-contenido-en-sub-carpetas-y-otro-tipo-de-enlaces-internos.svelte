@@ -54,15 +54,17 @@ export const levels = [
   </p>
   <blockquote>
     <Message type="TIP">
-      Hay un comando dentro del proyecto que es `pnpm run newmodule &lt;nombre&gt;` para crear
+      Hay un comando dentro del proyecto que es <code>pnpm run newmodule &lt;nombre&gt;</code> para crear
       módulos con mayor facilidad 😇 (igual debí haber puesto esto antes...).
     </Message>
   </blockquote>
   <blockquote>
     <Message type="IMPORTANT">
       Por limitaciones de la propia app y de cómo se hace el prerrenderizado estático, solo sería
-      posible establecer un nivel de jerarquía. Es decir, `src/modules/dummy/basic/helloworld` sí es
-      posible, mientras que `src/modules/dummy/basic/otronivel/helloworld` no.
+      posible establecer un nivel de jerarquía. Es decir, <code>
+        src/modules/dummy/basic/helloworld
+      </code>
+      sí es posible, mientras que <code>src/modules/dummy/basic/otronivel/helloworld</code> no.
     </Message>
   </blockquote>
   <h2>Otros tipos de enlaces</h2>
@@ -126,9 +128,9 @@ export const levels = [
   </ul>
   <blockquote>
     <Message type="TIP">
-      En el caso del ejemplo donde se enlaza al módulo `chuchu`, suelo configurar este como `public:
-      false` para que no se muestre en el listado principal de módulos. Sigue siendo accesible, pero
-      no es visible a simple vista.
+      En el caso del ejemplo donde se enlaza al módulo <code>chuchu</code>, suelo configurar este
+      como <code>public: false</code> para que no se muestre en el listado principal de módulos. Sigue
+      siendo accesible, pero no es visible a simple vista.
     </Message>
   </blockquote>
 </Page>

@@ -163,8 +163,8 @@ resource "google_compute_instance" "codivm" &#123;
 
   <blockquote>
     <Message type="WARNING">
-      La ruta que se utiliza por defecto para la página de los cuestionarios es `test`, de forma que
-      ninguna de nuestras secciones o páginas debe llamarse así.
+      La ruta que se utiliza por defecto para la página de los cuestionarios es <code>test</code>,
+      de forma que ninguna de nuestras secciones o páginas debe llamarse así.
     </Message>
   </blockquote>
 </Page>

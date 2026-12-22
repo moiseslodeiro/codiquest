@@ -86,9 +86,10 @@
   <blockquote>
     <Message type="CAUTION">
       Aunque el contenido es estático y no recibe entradas de usuarios, estás incluyendo HTML dentro
-      del Markdown. Codiquest lo limpia con una lista blanca (`src/lib/services/sanitize.js`) que
-      elimina scripts, manejadores de eventos, `iframe`, `svg` y esquemas peligrosos, pero conviene
-      usar solo etiquetas y atributos permitidos.
+      del Markdown. Codiquest lo limpia con una lista blanca (<code>
+        src/lib/services/sanitize.js
+      </code>) que elimina scripts, manejadores de eventos, <code>iframe</code>, <code>svg</code> y esquemas
+      peligrosos, pero conviene usar solo etiquetas y atributos permitidos.
     </Message>
   </blockquote>
   <h2>Atributos</h2>

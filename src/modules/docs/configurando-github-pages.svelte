@@ -173,14 +173,14 @@ npx gh-pages -d build -f -t -r git@github.com:TU_USUARIO/TU_REPO_PUBLICO.git
   </p>
   <blockquote>
     <Message type="IMPORTANT">
-      Es importante que el fichero esté presente en la raíz (`/`) de la rama donde se va a desplegar
-      el contenido estático.
+      Es importante que el fichero esté presente en la raíz (<code>/</code>) de la rama donde se va
+      a desplegar el contenido estático.
     </Message>
   </blockquote>
   <blockquote>
     <Message type="CAUTION">
-      Si se borra el fichero `CNAME`, GitHub revertirá los cambios del dominio a
-      `usuario.github.io`.
+      Si se borra el fichero <code>CNAME</code>, GitHub revertirá los cambios del dominio a
+      <code>usuario.github.io</code>.
     </Message>
   </blockquote>
   <p>

@@ -64,8 +64,9 @@ export const levels = [
 </File>
   <blockquote>
     <Message type="NOTE">
-      Aunque suene repetitivo, no hay que olvidar escapar las llaves (`&#123;&#125;` y `&#125;`) y
-      los símbolos de menor/mayor que (`&lt;` y `&gt;`).
+      Aunque suene repetitivo, no hay que olvidar escapar las llaves (<code>&#123;&#125;</code> y
+      <code>&#125;</code>) y los símbolos de menor/mayor que (<code>&lt;</code> y
+      <code>&gt;</code>).
     </Message>
   </blockquote>
   <h2>Atributos</h2>

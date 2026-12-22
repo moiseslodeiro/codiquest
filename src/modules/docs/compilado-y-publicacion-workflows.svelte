@@ -26,7 +26,7 @@
   </p>
   <blockquote>
     <Message type="NOTE">
-      Para que te hagas una idea, el _workflow_ que he preparado no debería tardar más de 1 minuto
+      Para que te hagas una idea, el <em>workflow</em> que he preparado no debería tardar más de 1 minuto
       en ejecutarse (aproximadamente).
     </Message>
   </blockquote>
@@ -110,7 +110,7 @@
   }
 
   ol {
-    padding-left: 1.5rem;
+    padding-left: 2.5rem;
     margin-left: 0;
     margin-bottom: 10px;
   }
